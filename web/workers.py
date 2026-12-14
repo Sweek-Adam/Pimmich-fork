@@ -1093,6 +1093,43 @@ def tv_remote_action(code):
     return action
 
 
+_touch_wake = {"at": float("-inf")}
+
+
+def touch_wake():
+    """Doigt posé sur l'écran tactile : réveille le cadre en veille (en marche, le diaporama s'en occupe)."""
+    from web.routes_slideshow import toggle_sleep
+    from utils import touch_screen
+    if is_slideshow_running():
+        return None
+    now = time.monotonic()
+    if now - _touch_wake["at"] < touch_screen.WAKE_COOLDOWN:
+        return None  # diaporama en train de démarrer : un deuxième toucher ne le relance pas
+    _touch_wake["at"] = now
+    logger.info("[Écran tactile] Toucher : réveil du cadre.")
+    threading.Thread(target=toggle_sleep, daemon=True, name="touch-wake").start()
+    return "wake"
+
+
+def touch_worker():
+    """Écran tactile : un toucher réveille le cadre en veille (l'écran peut être branché plus tard)."""
+    from utils import touch_screen
+    while True:
+        device, name = touch_screen.find_device()
+        touch_screen.STATE.update(device=device, name=name)
+        if not device:
+            time.sleep(60)
+            continue
+        logger.info(f"[Écran tactile] {name} ({device})")
+        try:
+            touch_screen.listen_touches(device, touch_wake)
+        except OSError as e:
+            if touch_screen.STATE.get("error") != str(e):
+                logger.warning(f"[Écran tactile] {device} : {e}")
+            touch_screen.STATE["error"] = str(e)
+        time.sleep(10)
+
+
 def tv_remote_worker():
     """Télécommande de la TV par HDMI-CEC : clavier « vc4-hdmi » lu en continu (réglage tv_remote_enabled)."""
     from utils import cec, tv_remote

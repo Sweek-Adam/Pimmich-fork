@@ -212,7 +212,7 @@ def handle_slideshow_events(screen_width):
         elif event.type == pygame.MOUSEBUTTONDOWN:
             # On ne gère que le clic gauche (bouton 1), qui correspond à un appui sur l'écran tactile
             if event.button == 1:
-                pos = pygame.mouse.get_pos()
+                pos = event.pos  # position du toucher lui-même (pas celle, parfois en retard, du pointeur caché)
                 if pos[0] < screen_width / 3:
                     logger.info("📸 Zone gauche de l'écran touchée -> Photo précédente")
                     previous_photo_requested = True
@@ -2835,6 +2835,8 @@ def display_video(screen, video_path, screen_width, screen_height, config, main_
             command.append('--ontop')
 
         from utils.platform_info import desktop
+        if not desktop():
+            command.append('--input-cursor=no')  # écran tactile : un double toucher ne fait pas sortir la vidéo du plein écran
         if desktop():
             # Ordinateur : décodage matériel du système, sur l'écran choisi pour le diaporama
             from slideshow.display import desktop_screen

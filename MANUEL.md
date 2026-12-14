@@ -160,6 +160,20 @@ SimpLink…) et que la télé est sur l'entrée du cadre :
 
 Réglage : **Écran › Affichage › Télévision**.
 
+### L'écran tactile
+Avec un écran tactile, on pilote le cadre du bout du doigt :
+
+| Toucher | Action |
+|---|---|
+| tiers **gauche** de l'écran | photo précédente |
+| tiers **droit** | photo suivante |
+| **milieu** | pause / reprise |
+| n'importe où (cadre en veille) | réveil |
+
+Rien à régler. Sur un écran portable, reliez son **second port USB-C** au Raspberry Pi avec un câble de données
+(USB-A → USB-C pour un Raspberry Pi 3) : c'est ce câble qui transmet le toucher, l'image passe toujours par le HDMI.
+Laissez le chargeur de l'écran sur son autre port.
+
 ### Le détecteur de mouvement
 Un petit capteur infrarouge (HC-SR501, quelques euros) branché sur le Raspberry Pi : l'écran **s'éteint** quand
 personne n'est passé devant le cadre depuis quelques minutes, et **se rallume** dès que quelqu'un entre dans la pièce.

@@ -150,6 +150,20 @@ TV is on the frame's input:
 
 Setting: **Screen › Display › Television**.
 
+### The touch screen
+With a touch screen, control the frame with a fingertip:
+
+| Touch | Action |
+|---|---|
+| **left** third of the screen | previous photo |
+| **right** third | next photo |
+| **middle** | pause / resume |
+| anywhere (frame asleep) | wake up |
+
+Nothing to set up. On a portable screen, connect its **second USB-C port** to the Raspberry Pi with a data cable
+(USB-A → USB-C for a Raspberry Pi 3): this cable carries the touches, the picture still goes through HDMI. Keep the
+screen's charger on its other port.
+
 ### The motion sensor
 A small infrared sensor (HC-SR501, a few euros) plugged into the Raspberry Pi: the screen **turns off** when nobody has
 walked past the frame for a few minutes, and **turns back on** as soon as someone comes into the room. Wiring and
