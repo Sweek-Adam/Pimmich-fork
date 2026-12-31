@@ -15,8 +15,47 @@ HEAVY_DEFAULT_MB = 50
 STATE_FILE = Path("cache") / "night_work.json"
 
 
+def _start_time(config, day):
+    key = "active_start_weekend" if day.weekday() >= 5 else "active_start_weekday"
+    return datetime.strptime(config.get(key, config.get("active_start", "07:00")), "%H:%M").time()
+
+
+def next_start(config, now=None):
+    """Prochain allumage prévu par les horaires (secondes) : l'affichage forcé dure jusque-là."""
+    now = now or datetime.now()
+    for days in range(3):
+        day = now + timedelta(days=days)
+        try:
+            start = datetime.combine(day.date(), _start_time(config, day))
+        except (TypeError, ValueError):
+            break
+        if start > now:
+            return start.timestamp()
+    return (now + timedelta(hours=24)).timestamp()
+
+
+def forced(config, now=None):
+    """Affichage forcé depuis l'accueil, même en dehors des heures (une mise en veille l'annule)."""
+    try:
+        until = float(config.get("display_forced_until") or 0)
+    except (TypeError, ValueError):
+        return False
+    return until > (now or datetime.now()).timestamp() and config.get("manual_override") != "stop"
+
+
 def active_now(config, now=None):
-    """Vrai si l'heure actuelle est dans la plage d'affichage du diaporama (semaine / week-end).
+    """Le diaporama doit-il s'afficher : horaires désactivés, affichage forcé, ou heure dans la plage d'affichage."""
+    return not config.get("schedule_enabled", True) or forced(config, now) or in_hours(config, now)
+
+
+def quiet_now(config, now=None):
+    """Heures creuses, pour les travaux lourds : hors de la plage d'affichage (même si les horaires sont désactivés,
+    sinon ces travaux ne se feraient jamais), sauf si l'affichage est forcé."""
+    return not in_hours(config, now) and not forced(config, now)
+
+
+def in_hours(config, now=None):
+    """Vrai si l'heure actuelle est dans la plage d'affichage réglée (semaine / week-end).
     Heure pas encore synchronisée (démarrage sans Internet) : toujours vrai, pour ne pas rester éteint par erreur."""
     if now is None:
         from utils import clock_sync
@@ -34,7 +73,7 @@ def active_now(config, now=None):
         end_t = datetime.strptime(end_str, "%H:%M").time()
     except (TypeError, ValueError):
         return True
-    now_t = now.time()
+    now_t = now.time().replace(second=0, microsecond=0)  # la minute de fin compte en entier : 00:00-23:59 = toute la journée
     return (start_t <= now_t <= end_t) if start_t <= end_t else (now_t >= start_t or now_t <= end_t)
 
 
@@ -62,7 +101,7 @@ def is_heavy(path, config):
 
 def heavy_allowed(config, now=None):
     """Les grosses vidéos peuvent-elles être préparées maintenant ? (la nuit, ou réglage désactivé)"""
-    return heavy_limit(config) is None or not active_now(config, now)
+    return heavy_limit(config) is None or quiet_now(config, now)
 
 
 def night_key(now=None):
@@ -140,9 +179,9 @@ def run_once(config, width, height, now=None, prepare=None, notify=None, still_n
     """
     from utils import prepare_all_photos as prep
     prepare = prepare or prep.prepare_media
-    still_night = still_night or (lambda: heavy_allowed(config) if heavy_limit(config) is not None else not active_now(config))
+    still_night = still_night or (lambda: heavy_allowed(config) if heavy_limit(config) is not None else quiet_now(config))
     done = {"heavy": 0, "retried": 0, "notified": []}
-    night = not active_now(config, now)
+    night = quiet_now(config, now)
     heavy, failed = pending(config, width, height)
     if heavy and heavy_allowed(config, now):
         _prepare_group(heavy, width, height, prepare, still_night)

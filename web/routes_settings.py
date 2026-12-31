@@ -20,6 +20,7 @@ TRANSITIONS = ["fade", "fade_black", "zoom", "slide_left", "slide_right", "slide
 SETTINGS = {
     # Affichage
     "display_duration": ("int", (3, 3600), 10),
+    "schedule_enabled": ("bool", None, True),
     "active_start_weekday": ("time", None, "07:00"),
     "active_end_weekday": ("time", None, "22:00"),
     "active_start_weekend": ("time", None, "07:00"),

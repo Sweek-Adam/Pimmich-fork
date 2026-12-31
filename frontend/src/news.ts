@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 31, date: "2026-12-31", icon: "fa-bolt", title: () => t("Forcer l'affichage"),
+    text: () => t("Sur l'accueil : un bouton garde le cadre allumé en dehors des heures, jusqu'au prochain allumage. Et une case dans Affichage permet de ne plus suivre les heures du tout."), route: "/affichage" },
   { id: 30, date: "2026-12-31", icon: "fa-eye", title: () => t("Combien de fois chaque image a été affichée"),
     text: () => t("Dans la bibliothèque : le nombre d'affichages sur chaque image, la date du dernier, et un tri des plus aux moins affichées."), route: "/bibliotheque" },
   { id: 29, date: "2026-12-31", icon: "fa-dice", title: () => t("Dix-sept jeux sans photos"),

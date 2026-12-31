@@ -162,7 +162,7 @@ def switch_to_pimmich():
 def ping():
     """Endpoint simple pour vérifier que le serveur est disponible."""
     # Calcul de la plage d'activité pour informer la page d'update
-    is_active = is_active_hours(load_config())
+    is_active = is_display_expected(load_config())
 
     return jsonify({
         "status": "ok",

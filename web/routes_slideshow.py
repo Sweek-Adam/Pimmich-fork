@@ -118,13 +118,59 @@ def restart_standard_slideshow():
 
 def toggle_sleep():
     """Met le cadre en veille s'il tourne, le réveille sinon (accueil et bouton physique) : "asleep" ou "awake"."""
+    config = dict(load_config())
     if is_slideshow_running():
         logger.info("Veille : diaporama en cours -> arrêt.")
+        config["manual_override"] = "stop"  # sinon le planning le rallumerait dans la minute
+        config.pop("display_forced_until", None)
+        save_config(config)
         stop_slideshow()
         return "asleep"
     logger.info("Veille : diaporama arrêté -> démarrage.")
+    config["manual_override"] = None if is_active_hours(dict(config, manual_override=None)) else "start"  # hors des heures : le planning l'éteindrait aussitôt
+    save_config(config)
+    set_display_power(on=True)
     start_slideshow()
     return "awake"
+
+
+def force_display(on):
+    """Affichage forcé jusqu'au prochain allumage prévu, même en dehors des heures ; ou retour aux horaires."""
+    from utils import night, night_work
+    from utils.display_manager import set_software_display_power
+    config = dict(load_config())
+    config["manual_override"] = None
+    if on:
+        config["display_forced_until"] = night_work.next_start(config)
+    else:
+        config.pop("display_forced_until", None)
+    save_config(config)
+    wanted = is_active_hours(config) or night.clock_at_night(config)
+    logger.info(f"Affichage forcé : {'oui' if on else 'non, retour aux horaires'}.")
+    if wanted:
+        if is_slideshow_running():
+            set_software_display_power(True)  # l'écran seul a pu être éteint (détecteur de mouvement)
+        else:
+            set_display_power(on=True)
+            start_slideshow()
+    elif is_slideshow_running():
+        stop_slideshow()
+    return config
+
+
+@app.route('/api/slideshow/force', methods=['POST'])
+@login_or_internal_required
+def force_display_api():
+    on = (request.get_json(silent=True) or {}).get("on")
+    if not isinstance(on, bool):
+        return jsonify({"success": False, "message": _("Action inconnue.")}), 400
+    try:
+        until = force_display(on).get("display_forced_until")
+    except Exception as e:
+        logger.error(f"Affichage forcé impossible : {e}", exc_info=True)
+        return jsonify({"success": False, "message": str(e)}), 500
+    message = _("Affichage forcé jusqu'à %(time)s.", time=datetime.fromtimestamp(until).strftime("%H:%M")) if until else _("Le cadre suit de nouveau ses horaires.")
+    return jsonify({"success": True, "message": message})
 
 
 @app.route('/api/slideshow/toggle_sleep', methods=['POST'])
@@ -188,9 +234,7 @@ def play_source_as_playlist(source_name):
         with open(CUSTOM_PLAYLIST_FILE, 'w', encoding='utf-8') as f:
             json.dump(playlist_data, f)
         
-        stop_slideshow()
-        time.sleep(1.5) # Donner un peu plus de temps pour l'arrêt
-        start_slideshow()
+        restart_slideshow_for_update(force_start=True)  # sans éteindre l'écran
         
         return jsonify({"success": True, "message": f"Lancement du diaporama pour la source '{source_name}'."})
     except Exception as e:
@@ -257,11 +301,7 @@ def set_slideshow_duration():
         save_config(config)
         
         # Redémarrer le diaporama pour appliquer la nouvelle durée
-        if is_slideshow_running():
-            stop_slideshow()
-            time.sleep(1) # Laisser le temps au processus de se terminer
-        
-        start_slideshow()
+        restart_slideshow_process(force_start=True)  # sans éteindre l'écran
         
         return jsonify({"success": True, "message": f"Durée d'affichage réglée à {duration} secondes."})
     except Exception as e:
@@ -308,15 +348,18 @@ def toggle_notifications_api():
 @app.route('/api/slideshow/status')
 @login_or_internal_required
 def slideshow_status():
+    from utils import night_work
+    config = load_config()
+    display = {"schedule": bool(config.get("schedule_enabled", True)),
+               "forced_until": config.get("display_forced_until") if night_work.forced(config) else None}
     if not is_slideshow_running():
-        return jsonify({"running": False, "paused": False})
+        return jsonify({"running": False, "paused": False, **display})
     try:
         with open(str(tmp_path("pimmich_slideshow_status.json")), "r") as f:
             status = json.load(f)
-        config = load_config()
-        return jsonify({"running": True, "notifications_enabled": config.get("display_telegram_notification_overlay", True), **status})
+        return jsonify({"running": True, "notifications_enabled": config.get("display_telegram_notification_overlay", True), **status, **display})
     except (FileNotFoundError, json.JSONDecodeError):
-        return jsonify({"running": True, "paused": False, "notifications_enabled": True})
+        return jsonify({"running": True, "paused": False, "notifications_enabled": True, **display})
 
 
 @app.route('/api/get_available_resolutions')
@@ -382,8 +425,7 @@ def set_resolution():
 
         # Redémarrer le diaporama pour qu'il prenne en compte la nouvelle résolution
         if is_slideshow_running():
-            stop_slideshow()
-            start_slideshow()
+            restart_slideshow_process(force_start=True)  # sans éteindre l'écran
             message = _("Résolution appliquée : %(width)sx%(height)s. Le diaporama a été redémarré.", width=width, height=height)
         else:
             message = _("Résolution appliquée : %(width)sx%(height)s. Le diaporama n'était pas en cours.", width=width, height=height)

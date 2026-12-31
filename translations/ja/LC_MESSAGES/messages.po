@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 12:32+0100\n"
+"POT-Creation-Date: 2026-12-31 23:48+0100\n"
 "PO-Revision-Date: 2026-05-17 14:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -18,183 +18,183 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: local_slideshow.py:1232
+#: local_slideshow.py:1208
 msgid "Photos & messages"
 msgstr "写真とメッセージ"
 
-#: local_slideshow.py:1269
+#: local_slideshow.py:1245
 #, python-format
 msgid "Wi-Fi : %(name)s"
 msgstr "Wi-Fi：%(name)s"
 
-#: local_slideshow.py:1288
+#: local_slideshow.py:1264
 msgid "Envoyez vos photos !"
 msgstr "写真を送ってね！"
 
-#: local_slideshow.py:1300
+#: local_slideshow.py:1276
 #, python-format
 msgid "Photo de %(name)s"
 msgstr "%(name)sさんの写真"
 
-#: local_slideshow.py:1333
+#: local_slideshow.py:1309
 msgid "Pas de réseau Wi-Fi connu"
 msgstr "既知の Wi-Fi がありません"
 
-#: local_slideshow.py:1334
+#: local_slideshow.py:1310
 #, python-format
 msgid "1. Connectez votre téléphone au Wi-Fi « %(ssid)s »"
 msgstr "1. スマホを Wi-Fi「%(ssid)s」に接続"
 
-#: local_slideshow.py:1335
+#: local_slideshow.py:1311
 #, python-format
 msgid "Mot de passe : %(password)s"
 msgstr "パスワード：%(password)s"
 
-#: local_slideshow.py:1336
+#: local_slideshow.py:1312
 #, python-format
 msgid "2. Ouvrez http://%(address)s puis Système > Réseau"
 msgstr "2. http://%(address)s を開き、システム > ネットワーク へ"
 
-#: local_slideshow.py:1568
+#: local_slideshow.py:1544
 #, python-format
 msgid "Il y a %(num)d an"
 msgstr "%(num)d 年前"
 
-#: local_slideshow.py:1568
+#: local_slideshow.py:1544
 #, python-format
 msgid "Il y a %(num)d ans"
 msgstr "%(num)d 年前"
 
-#: local_slideshow.py:1569 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1545 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:708 utils/photo_book.py:34
 #: utils/themed_compositions_extra.py:556
 #: utils/themed_compositions_extra.py:609
 msgid "janvier"
 msgstr "1月"
 
-#: local_slideshow.py:1569 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1545 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:708 utils/photo_book.py:34
 #: utils/themed_compositions_extra.py:556
 #: utils/themed_compositions_extra.py:609
 msgid "février"
 msgstr "2月"
 
-#: local_slideshow.py:1569 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1545 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:708 utils/photo_book.py:34
 #: utils/themed_compositions_extra.py:556
 #: utils/themed_compositions_extra.py:609
 msgid "mars"
 msgstr "3月"
 
-#: local_slideshow.py:1569 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1545 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:708 utils/photo_book.py:34
 #: utils/themed_compositions_extra.py:556
 #: utils/themed_compositions_extra.py:609
 msgid "avril"
 msgstr "4月"
 
-#: local_slideshow.py:1569 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1545 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:708 utils/photo_book.py:34
 #: utils/themed_compositions_extra.py:556
 #: utils/themed_compositions_extra.py:609
 msgid "mai"
 msgstr "5月"
 
-#: local_slideshow.py:1569 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1545 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:708 utils/photo_book.py:34
 #: utils/themed_compositions_extra.py:556
 #: utils/themed_compositions_extra.py:609
 msgid "juin"
 msgstr "6月"
 
-#: local_slideshow.py:1569 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1545 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:708 utils/photo_book.py:34
 #: utils/themed_compositions_extra.py:556
 #: utils/themed_compositions_extra.py:609
 msgid "juillet"
 msgstr "7月"
 
-#: local_slideshow.py:1569 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1545 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:708 utils/photo_book.py:34
 #: utils/themed_compositions_extra.py:556
 #: utils/themed_compositions_extra.py:609
 msgid "août"
 msgstr "8月"
 
-#: local_slideshow.py:1570 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1546 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:709 utils/photo_book.py:35
 #: utils/themed_compositions_extra.py:557
 #: utils/themed_compositions_extra.py:610
 msgid "septembre"
 msgstr "9月"
 
-#: local_slideshow.py:1570 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1546 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:709 utils/photo_book.py:35
 #: utils/themed_compositions_extra.py:557
 #: utils/themed_compositions_extra.py:610
 msgid "octobre"
 msgstr "10月"
 
-#: local_slideshow.py:1570 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1546 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:709 utils/photo_book.py:35
 #: utils/themed_compositions_extra.py:557
 #: utils/themed_compositions_extra.py:610
 msgid "novembre"
 msgstr "11月"
 
-#: local_slideshow.py:1570 templates/configure/_playlist_builder.html.jinja:42
+#: local_slideshow.py:1546 templates/configure/_playlist_builder.html.jinja:42
 #: utils/family_game.py:709 utils/photo_book.py:35
 #: utils/themed_compositions_extra.py:557
 #: utils/themed_compositions_extra.py:610
 msgid "décembre"
 msgstr "12月"
 
-#: local_slideshow.py:1897
+#: local_slideshow.py:1873
 msgid "Données de marée non disponibles"
 msgstr "潮汐データは利用できません"
 
-#: local_slideshow.py:1980
+#: local_slideshow.py:1956
 #, python-format
 msgid "(Anniversaire) Il y a %(num)d an"
 msgstr "(誕生日) %(num)d 年前"
 
-#: local_slideshow.py:1980
+#: local_slideshow.py:1956
 #, python-format
 msgid "(Anniversaire) Il y a %(num)d ans"
 msgstr "(誕生日) %(num)d 年前"
 
-#: local_slideshow.py:2336
+#: local_slideshow.py:2312
 #, python-format
 msgid "%(name)s pense à vous"
 msgstr "%(name)sがあなたを想っています"
 
-#: local_slideshow.py:2336
+#: local_slideshow.py:2312
 msgid "On pense à vous"
 msgstr "あなたを想っています"
 
-#: local_slideshow.py:3410
+#: local_slideshow.py:3398
 msgid "Aucune photo trouvée."
 msgstr "写真が見つかりませんでした。"
 
-#: local_slideshow.py:3411
+#: local_slideshow.py:3399
 #, python-format
 msgid "Configurez sur : http://%(ip)s"
 msgstr "http://%(ip)s で設定します。"
 
-#: local_slideshow.py:3412
+#: local_slideshow.py:3400
 msgid "(Identifiants dans credentials.json à la racine de la SD)"
 msgstr "(SD のルートにある credentials.json 内の認証情報)"
 
-#: local_slideshow.py:3413
+#: local_slideshow.py:3401
 #, python-format
 msgid "Résolution de l'écran : [%(w)s x %(h)s]"
 msgstr "画面解像度: [%(w)s x %(h)s]"
 
-#: local_slideshow.py:3414
+#: local_slideshow.py:3402
 msgid "Nouvelle tentative dans 60 secondes..."
 msgstr "60 秒後に新たな試みが行われます..."
 
-#: local_slideshow.py:3440
+#: local_slideshow.py:3428
 msgid "Scannez pour configurer"
 msgstr "スキャンして設定する"
 
@@ -282,7 +282,7 @@ msgstr "送信状況"
 msgid "Sources"
 msgstr "情報源"
 
-#: frontend/src/nav.ts:30 frontend/src/news.ts:55
+#: frontend/src/nav.ts:30 frontend/src/news.ts:57
 msgid "Préparation des médias"
 msgstr "メディアの準備"
 
@@ -290,7 +290,7 @@ msgstr "メディアの準備"
 msgid "Bibliothèque"
 msgstr "ライブラリ"
 
-#: frontend/src/nav.ts:32 frontend/src/views/HomeView.vue:173
+#: frontend/src/nav.ts:32 frontend/src/views/HomeView.vue:190
 #: frontend/src/views/QueueView.vue:86 templates/configure.html.jinja:148
 #: templates/configure/tab_accueil.html.jinja:59
 msgid "À suivre"
@@ -413,281 +413,292 @@ msgstr "統計"
 msgid "Journaux"
 msgstr "ログ"
 
-#: frontend/src/news.ts:7
+#: frontend/src/news.ts:7 frontend/src/views/HomeView.vue:181
+msgid "Forcer l'affichage"
+msgstr "強制表示"
+
+#: frontend/src/news.ts:8
+msgid ""
+"Sur l'accueil : un bouton garde le cadre allumé en dehors des heures, "
+"jusqu'au prochain allumage. Et une case dans Affichage permet de ne plus "
+"suivre les heures du tout."
+msgstr "ホームのボタンで、時間外でも次の点灯時刻までフレームをつけておけます。また、「表示」のチェックボックスで表示時間を使わないようにできます。"
+
+#: frontend/src/news.ts:9
 msgid "Combien de fois chaque image a été affichée"
 msgstr "各画像の表示回数"
 
-#: frontend/src/news.ts:8
+#: frontend/src/news.ts:10
 msgid ""
 "Dans la bibliothèque : le nombre d'affichages sur chaque image, la date "
 "du dernier, et un tri des plus aux moins affichées."
 msgstr "ライブラリーで、各画像の表示回数と最後の表示日時を確認でき、表示回数順に並べ替えられます。"
 
-#: frontend/src/news.ts:9
+#: frontend/src/news.ts:11
 msgid "Dix-sept jeux sans photos"
 msgstr "写真を使わない17のゲーム"
 
-#: frontend/src/news.ts:10
+#: frontend/src/news.ts:12
 msgid ""
 "Quiz, petit bac, dessine et devine, le menteur, loup-garou, blind test..."
 " toujours depuis les téléphones, avec le cadre comme plateau."
 msgstr "クイズ、お絵かき当て、うそつき、人狼、イントロ当てなど。スマートフォンで遊び、フレームがボードになります。"
 
-#: frontend/src/news.ts:11
+#: frontend/src/news.ts:13
 msgid "Envoyer beaucoup de photos d'un coup"
 msgstr "たくさんの写真をまとめて送信"
 
-#: frontend/src/news.ts:12
+#: frontend/src/news.ts:14
 msgid ""
 "Les fichiers partent un par un, sans limite de poids. Une page montre ce "
 "qu'il reste à envoyer, et garde les échecs pour les relancer."
 msgstr "ファイルは1つずつ、サイズ制限なしで送信されます。残りのファイルを確認でき、失敗したものは後から再送信できます。"
 
-#: frontend/src/news.ts:13
+#: frontend/src/news.ts:15
 msgid "Coloriser les photos noir et blanc"
 msgstr "白黒写真のカラー化"
 
-#: frontend/src/news.ts:14
+#: frontend/src/news.ts:16
 msgid ""
 "Les vieilles photos noir et blanc retrouvent des couleurs, calculées sur "
 "le cadre (une copie, l'original ne change pas). À installer une fois dans"
 " Importer."
 msgstr "古い白黒写真に色をつけます（フレーム上で計算、コピーを作成し元写真はそのまま）。取り込みで一度導入してください。"
 
-#: frontend/src/components/AutoCaptionsCard.vue:25 frontend/src/news.ts:15
+#: frontend/src/components/AutoCaptionsCard.vue:25 frontend/src/news.ts:17
 msgid "Légendes proposées automatiquement"
 msgstr "自動キャプション提案"
 
-#: frontend/src/news.ts:16
+#: frontend/src/news.ts:18
 msgid ""
 "Une courte description et des mots-clés pour chaque photo, pour la "
 "recherche ; à adopter en un clic (Immich, ou Claude en option)."
 msgstr "写真ごとに短い説明とキーワード（検索用）。ワンクリックで採用（Immich、またはオプションでClaude）。"
 
-#: frontend/src/components/CastCard.vue:40 frontend/src/news.ts:17
+#: frontend/src/components/CastCard.vue:40 frontend/src/news.ts:19
 msgid "Diffuser sur une télé"
 msgstr "テレビにキャスト"
 
-#: frontend/src/news.ts:18
+#: frontend/src/news.ts:20
 msgid "Le diaporama ou le film de l'année sur une télé Chromecast, sans câble."
 msgstr "スライドショーや1年のムービーをChromecastテレビにケーブルなしで。"
 
-#: frontend/src/news.ts:19
+#: frontend/src/news.ts:21
 msgid "Plus proches"
 msgstr "もっと身近に"
 
-#: frontend/src/news.ts:20
+#: frontend/src/news.ts:22
 msgid ""
 "« Je pense à vous » fait s'envoler des cœurs sur les autres cadres ; "
 "commentaires des invités sur la photo affichée ; rappels d'anniversaire ;"
 " bilan du mois par e-mail."
 msgstr "「想っています」で他のフレームにハートが飛びます。表示中の写真へのゲストのコメント、誕生日のお知らせ、月間レポートのメール。"
 
-#: frontend/src/news.ts:21
+#: frontend/src/news.ts:23
 msgid "Photos oubliées et extraits vidéo"
 msgstr "忘れられた写真と動画の抜粋"
 
-#: frontend/src/news.ts:22
+#: frontend/src/news.ts:24
 msgid ""
 "Les photos rarement montrées reviennent plus souvent ; les longues vidéos"
 " n'en montrent que le passage le plus animé."
 msgstr "あまり表示されない写真がより頻繁に登場し、長い動画はいちばん動きのある部分だけを表示します。"
 
-#: frontend/src/news.ts:23
+#: frontend/src/news.ts:25
 msgid "Scanner, souvenirs vocaux, Ken Burns"
 msgstr "スキャナー、音声メモ、ケン・バーンズ"
 
-#: frontend/src/news.ts:24
+#: frontend/src/news.ts:26
 msgid ""
 "Numérisez les tirages papier avec le téléphone, racontez une photo de "
 "vive voix, et laissez le cadre zoomer lentement vers les visages."
 msgstr "紙のプリントをスマホでデジタル化、写真の思い出を声で語り、顔へのゆっくりズームも。"
 
-#: frontend/src/news.ts:25
+#: frontend/src/news.ts:27
 msgid "Livre, calendrier et film de l'année"
 msgstr "1年のブック・カレンダー・ムービー"
 
-#: frontend/src/news.ts:26
+#: frontend/src/news.ts:28
 msgid ""
 "Un livre photo prêt à imprimer, un calendrier avec les anniversaires et "
 "un petit film en musique, en bas de la bibliothèque."
 msgstr "印刷できるフォトブック、誕生日入りカレンダー、音楽付きの短いムービー（ライブラリの下部）。"
 
-#: frontend/src/news.ts:27
+#: frontend/src/news.ts:29
 msgid "Photomaton et mur de cadres"
 msgstr "フォトブースとフレームウォール"
 
-#: frontend/src/news.ts:28
+#: frontend/src/news.ts:30
 msgid ""
 "Pendant une fête, les invités impriment la photo affichée ; plusieurs "
 "cadres côte à côte montrent ensemble une grande photo."
 msgstr "パーティー中、ゲストが表示中の写真を印刷。並べた複数のフレームで1枚の大きな写真を表示。"
 
-#: frontend/src/components/SimpleModeCard.vue:34 frontend/src/news.ts:29
+#: frontend/src/components/SimpleModeCard.vue:34 frontend/src/news.ts:31
 msgid "Mode grands-parents"
 msgstr "おじいちゃん・おばあちゃんモード"
 
-#: frontend/src/news.ts:30
+#: frontend/src/news.ts:32
 msgid ""
 "Une page à très gros boutons pour le téléphone de ceux qui n'aiment pas "
 "les applications, ouverte par un QR code."
 msgstr "アプリが苦手な人のスマホ向けの大きなボタンのページ。QRコードで開きます。"
 
-#: frontend/src/news.ts:31
+#: frontend/src/news.ts:33
 msgid "Télécommande de la télé et détecteur de mouvement"
 msgstr "テレビのリモコンと人感センサー"
 
-#: frontend/src/news.ts:32
+#: frontend/src/news.ts:34
 msgid ""
 "Pilotez le cadre avec la télécommande de la télé (HDMI-CEC) ; avec un "
 "petit capteur, l'écran s'éteint quand personne n'est là."
 msgstr "テレビのリモコン（HDMI-CEC）でフレームを操作。小さなセンサーで、誰もいないと画面がオフに。"
 
-#: frontend/src/components/DailyPhotoCard.vue:33 frontend/src/news.ts:33
+#: frontend/src/components/DailyPhotoCard.vue:33 frontend/src/news.ts:35
 msgid "Photo du jour par e-mail"
 msgstr "今日の写真をメールで"
 
-#: frontend/src/news.ts:34
+#: frontend/src/news.ts:36
 msgid ""
 "Pour les proches sans cadre : une photo par jour, un souvenir « ce "
 "jour-là » de préférence."
 msgstr "フレームのない家族へ：1日1枚、できれば「この日」の思い出を。"
 
-#: frontend/src/news.ts:35
+#: frontend/src/news.ts:37
 msgid "Sauvegarde automatique chaque semaine"
 msgstr "毎週の自動バックアップ"
 
-#: frontend/src/news.ts:36
+#: frontend/src/news.ts:38
 msgid ""
 "Photos, réglages et messages copiés chaque semaine sur un disque USB ou "
 "un NAS, la nuit."
 msgstr "写真・設定・メッセージを毎週夜にUSBドライブやNASへコピー。"
 
-#: frontend/src/news.ts:37
+#: frontend/src/news.ts:39
 msgid "Pimmich sur un ordinateur"
 msgstr "パソコンでPimmich"
 
-#: frontend/src/news.ts:38
+#: frontend/src/news.ts:40
 msgid ""
 "Édition « événement » pour un mariage ou une fête : Pimmich sur un Mac ou"
 " un PC, le diaporama sur une télé ou un vidéoprojecteur (voir "
 "EVENEMENT.md sur GitHub)."
 msgstr "結婚式やパーティー向け「イベント」版：MacやPCでPimmichを動かし、テレビやプロジェクターでスライドショー（GitHubのEVENT_en.mdを参照）。"
 
-#: frontend/src/news.ts:39
+#: frontend/src/news.ts:41
 msgid "Le cadre parle votre langue"
 msgstr "フレームがあなたの言語に"
 
-#: frontend/src/news.ts:40
+#: frontend/src/news.ts:42
 msgid ""
 "Les textes affichés sur le cadre (jeux, fête, compositions) suivent la "
 "langue choisie dans Affichage."
 msgstr "フレームの文字（ゲーム、パーティー、組み合わせ表示）は「表示」で選んだ言語になります。"
 
-#: frontend/src/news.ts:41
+#: frontend/src/news.ts:43
 msgid "Menu Jeux"
 msgstr "ゲームメニュー"
 
-#: frontend/src/news.ts:42
+#: frontend/src/news.ts:44
 msgid ""
 "Onze jeux de famille joués depuis les téléphones : lancez une partie, "
 "suivez-la en direct et réglez les temps."
 msgstr "スマートフォンで遊ぶ11の家族ゲーム：開始、ライブ確認、時間設定。"
 
-#: frontend/src/news.ts:43
+#: frontend/src/news.ts:45
 msgid "Recherche par contenu"
 msgstr "内容で検索"
 
-#: frontend/src/news.ts:44
+#: frontend/src/news.ts:46
 msgid ""
 "Avec un serveur Immich : cherchez « plage », « chien »... dans la "
 "bibliothèque."
 msgstr "Immichサーバーがあれば、ライブラリで「海」「犬」などを検索できます。"
 
-#: frontend/src/news.ts:45 frontend/src/views/GuestsView.vue:176
+#: frontend/src/news.ts:47 frontend/src/views/GuestsView.vue:176
 msgid "Mode fête"
 msgstr "パーティーモード"
 
-#: frontend/src/news.ts:46
+#: frontend/src/news.ts:48
 msgid ""
 "Un grand QR code à l'écran : les photos des invités s'affichent tout de "
 "suite, puis dans le Mur de la fête."
 msgstr "画面に大きなQRコード：ゲストの写真がすぐに表示され、パーティーウォールに並びます。"
 
-#: frontend/src/news.ts:47 frontend/src/views/MaintenanceView.vue:220
+#: frontend/src/news.ts:49 frontend/src/views/MaintenanceView.vue:220
 msgid "Profil matériel"
 msgstr "ハードウェアプロファイル"
 
-#: frontend/src/news.ts:48
+#: frontend/src/news.ts:50
 msgid ""
 "Pimmich s'adapte à votre Raspberry Pi (2, 3, 4 ou 5) et propose des "
 "réglages conseillés."
 msgstr "PimmichがRaspberry Pi（2・3・4・5）に合わせ、おすすめ設定を提案します。"
 
-#: frontend/src/news.ts:49
+#: frontend/src/news.ts:51
 msgid "Photos animées et courtes vidéos"
 msgstr "動く写真と短い動画"
 
-#: frontend/src/news.ts:50
+#: frontend/src/news.ts:52
 msgid ""
 "Les photos animées des téléphones s'animent comme des GIF ; les courtes "
 "vidéos tournent en boucle dans les dispositions."
 msgstr "スマートフォンの動く写真がGIFのように動き、短い動画はレイアウト内でループします。"
 
-#: frontend/src/news.ts:51 frontend/src/views/MediaView.vue:184
+#: frontend/src/news.ts:53 frontend/src/views/MediaView.vue:184
 msgid "Gagner de la place"
 msgstr "空き容量を増やす"
 
-#: frontend/src/news.ts:52
+#: frontend/src/news.ts:54
 msgid ""
 "Les très gros originaux déjà prêts peuvent être remplacés par une version"
 " réduite."
 msgstr "準備済みのとても大きな元ファイルを縮小版に置き換えられます。"
 
-#: frontend/src/news.ts:53
+#: frontend/src/news.ts:55
 msgid "Le travail lourd la nuit"
 msgstr "重い処理は夜に"
 
-#: frontend/src/news.ts:54
+#: frontend/src/news.ts:56
 msgid ""
 "Les grosses vidéos sont préparées quand le cadre est éteint ; les échecs "
 "sont réessayés chaque nuit."
 msgstr "大きな動画はフレームが消えている間に準備し、失敗は毎晩再試行します。"
 
-#: frontend/src/news.ts:56
+#: frontend/src/news.ts:58
 msgid ""
 "Tous les médias, préparés ou non, avec un bouton pour rattraper ceux "
 "restés de côté ; détails de l'import en cours."
 msgstr "準備済み・未準備のすべてのメディアと取りこぼしを戻すボタン、取り込みの詳細。"
 
-#: frontend/src/news.ts:57
+#: frontend/src/news.ts:59
 msgid "Zone de dessin en plein écran"
 msgstr "全画面のお絵かき"
 
-#: frontend/src/news.ts:58
+#: frontend/src/news.ts:60
 msgid ""
 "Feutre fluo, texte, autocollants, gomme, fonds, pression du stylet : la "
 "page invités a été améliorée."
 msgstr "蛍光ペン、文字、ステッカー、消しゴム、背景、筆圧：ゲストページが改良されました。"
 
-#: frontend/src/components/sources/CloudCards.vue:121 frontend/src/news.ts:59
+#: frontend/src/components/sources/CloudCards.vue:121 frontend/src/news.ts:61
 #: frontend/src/views/NetworkView.vue:144
 #: frontend/src/views/NetworkView.vue:194
 #: templates/configure/tab_sources.html.jinja:529
 msgid "Adresse du cadre"
 msgstr "フレームのアドレス"
 
-#: frontend/src/news.ts:60
+#: frontend/src/news.ts:62
 msgid ""
 "cadre-photo.local, .home ou Tailscale : plus besoin de connaître "
 "l'adresse IP."
 msgstr "cadre-photo.local、.home、Tailscale：IPアドレスを知る必要はありません。"
 
-#: frontend/src/news.ts:61
+#: frontend/src/news.ts:63
 msgid "GIF animés"
 msgstr "アニメーションGIF"
 
-#: frontend/src/news.ts:62
+#: frontend/src/news.ts:64
 msgid ""
 "Acceptés par tous les imports et animés à l'écran, en photo seule comme "
 "dans les dispositions."
@@ -878,7 +889,7 @@ msgid "{done} photo(s) avec des propositions, dont {described} décrite(s)"
 msgstr "提案のある写真 {done}枚（説明付き {described}枚）"
 
 #: frontend/src/components/ButtonCard.vue:24
-#: frontend/src/views/DisplayView.vue:146
+#: frontend/src/views/DisplayView.vue:150
 msgid "Bouton physique"
 msgstr "物理ボタン"
 
@@ -1182,7 +1193,7 @@ msgstr "全体のスタイルに戻す"
 
 #: frontend/src/components/CaptionEditor.vue:188
 #: frontend/src/components/SmartAlbumEditor.vue:126
-#: frontend/src/views/HomeView.vue:244 frontend/src/views/PlaylistsView.vue:201
+#: frontend/src/views/HomeView.vue:261 frontend/src/views/PlaylistsView.vue:201
 #: frontend/src/views/TripsView.vue:283
 #: templates/configure/tab_carte.html.jinja:20
 #: templates/configure/tab_legendes.html.jinja:122
@@ -1464,7 +1475,7 @@ msgid "Envoyer le bilan du mois dernier maintenant"
 msgstr "先月のレポートを今すぐ送る"
 
 #: frontend/src/components/MotionCard.vue:24
-#: frontend/src/views/DisplayView.vue:152
+#: frontend/src/views/DisplayView.vue:156
 msgid "Détecteur de mouvement"
 msgstr "人感センサー"
 
@@ -2218,11 +2229,11 @@ msgid "Favoris uniquement"
 msgstr "お気に入りのみ"
 
 #: frontend/src/components/SmartAlbumEditor.vue:114
-#: frontend/src/views/CaptionsView.vue:11 frontend/src/views/HomeView.vue:168
+#: frontend/src/views/CaptionsView.vue:11 frontend/src/views/HomeView.vue:185
 #: frontend/src/views/LibraryView.vue:135
 #: templates/configure/_smart_albums.html.jinja:44
 #: templates/configure/tab_apercu.html.jinja:10
-#: templates/configure/tab_legendes.html.jinja:7 web/routes_slideshow.py:606
+#: templates/configure/tab_legendes.html.jinja:7 web/routes_slideshow.py:648
 msgid "Photos et vidéos"
 msgstr "写真と動画"
 
@@ -2233,9 +2244,9 @@ msgid "Photos seulement"
 msgstr "写真のみ"
 
 #: frontend/src/components/SmartAlbumEditor.vue:116
-#: frontend/src/views/HomeView.vue:170
+#: frontend/src/views/HomeView.vue:187
 #: templates/configure/_smart_albums.html.jinja:46
-#: templates/configure/tab_apercu.html.jinja:10 web/routes_slideshow.py:606
+#: templates/configure/tab_apercu.html.jinja:10 web/routes_slideshow.py:648
 msgid "Vidéos seulement"
 msgstr "動画のみ"
 
@@ -2271,7 +2282,7 @@ msgid "Statut Home Assistant :"
 msgstr "Home Assistant の状態："
 
 #: frontend/src/components/SpotifyCard.vue:36
-#: frontend/src/views/HomeView.vue:221
+#: frontend/src/views/HomeView.vue:238
 #: templates/configure/_son_spotify.html.jinja:100
 #: templates/configure/tab_accueil.html.jinja:73
 msgid "Ambiance"
@@ -3572,176 +3583,192 @@ msgid ""
 msgstr "画面の下部がフレームで隠れる場合、写真は高さのこの部分だけを使います。"
 
 #: frontend/src/views/DisplayView.vue:41
+msgid "Heures d'affichage"
+msgstr "表示時間"
+
+#: frontend/src/views/DisplayView.vue:42
+msgid "Suivre les heures d'affichage"
+msgstr "表示時間に従う"
+
+#: frontend/src/views/DisplayView.vue:43
+msgid ""
+"Décoché : le cadre reste allumé jour et nuit. Les travaux lourds (grosses"
+" vidéos, sauvegarde) se font quand même pendant les heures d'extinction "
+"ci-dessous. Pour l'allumer une seule fois en dehors des heures, utilisez "
+"« Forcer l'affichage » sur l'accueil."
+msgstr "オフにすると、フレームは昼も夜もついたままになります。重い処理（大きな動画、バックアップ）は、下の消灯時間中に行われます。時間外に一度だけつけるには、ホームの「強制表示」を使ってください。"
+
+#: frontend/src/views/DisplayView.vue:45
 #: templates/configure/tab_affichage.html.jinja:64
 msgid "Horaires Semaine (Lun-Ven)"
 msgstr "週間営業時間 (月曜～金曜)"
 
-#: frontend/src/views/DisplayView.vue:42 frontend/src/views/DisplayView.vue:46
+#: frontend/src/views/DisplayView.vue:46 frontend/src/views/DisplayView.vue:50
 #: templates/configure/tab_affichage.html.jinja:65
 #: templates/configure/tab_affichage.html.jinja:72
 msgid "Allumage :"
 msgstr "点火："
 
-#: frontend/src/views/DisplayView.vue:43 frontend/src/views/DisplayView.vue:47
+#: frontend/src/views/DisplayView.vue:47 frontend/src/views/DisplayView.vue:51
 #: templates/configure/tab_affichage.html.jinja:67
 #: templates/configure/tab_affichage.html.jinja:74
 msgid "Extinction :"
 msgstr "絶滅 :"
 
-#: frontend/src/views/DisplayView.vue:45
+#: frontend/src/views/DisplayView.vue:49
 #: templates/configure/tab_affichage.html.jinja:71
 msgid "Horaires Weekend (Sam-Dim)"
 msgstr "週末の営業時間（土～日）"
 
-#: frontend/src/views/DisplayView.vue:49
+#: frontend/src/views/DisplayView.vue:53
 #: templates/configure/tab_affichage.html.jinja:81
 msgid "Le soir et la nuit"
 msgstr "夕方と夜"
 
-#: frontend/src/views/DisplayView.vue:50
+#: frontend/src/views/DisplayView.vue:54
 #: templates/configure/tab_affichage.html.jinja:83
 msgid "Baisser la luminosité le soir"
 msgstr "夕方に明るさを下げる"
 
-#: frontend/src/views/DisplayView.vue:50
+#: frontend/src/views/DisplayView.vue:54
 #: templates/configure/tab_affichage.html.jinja:100
 msgid "La baisse se fait en douceur (45 minutes) et dure jusqu'au matin."
 msgstr "45分かけてゆっくり暗くなり、朝まで続きます。"
 
-#: frontend/src/views/DisplayView.vue:51
+#: frontend/src/views/DisplayView.vue:55
 #: templates/configure/tab_affichage.html.jinja:86
 msgid "À partir de :"
 msgstr "開始："
 
-#: frontend/src/views/DisplayView.vue:52
+#: frontend/src/views/DisplayView.vue:56
 #: templates/configure/tab_affichage.html.jinja:89
 msgid "Une heure précise"
 msgstr "指定した時刻"
 
-#: frontend/src/views/DisplayView.vue:52
+#: frontend/src/views/DisplayView.vue:56
 #: templates/configure/tab_affichage.html.jinja:90
 msgid "Le coucher du soleil"
 msgstr "日没"
 
-#: frontend/src/views/DisplayView.vue:53
+#: frontend/src/views/DisplayView.vue:57
 #: templates/configure/tab_affichage.html.jinja:96
 msgid "Luminosité du soir :"
 msgstr "夕方の明るさ："
 
-#: frontend/src/views/DisplayView.vue:54
+#: frontend/src/views/DisplayView.vue:58
 #: templates/configure/tab_affichage.html.jinja:101
 msgid "En dehors des heures d'affichage :"
 msgstr "表示時間外："
 
-#: frontend/src/views/DisplayView.vue:55
+#: frontend/src/views/DisplayView.vue:59
 #: templates/configure/tab_affichage.html.jinja:104
 msgid "Écran éteint"
 msgstr "画面オフ"
 
-#: frontend/src/views/DisplayView.vue:55
+#: frontend/src/views/DisplayView.vue:59
 #: templates/configure/tab_affichage.html.jinja:105
 msgid "Horloge de nuit (l'heure seule, en couleur douce)"
 msgstr "夜間時計（時刻のみ、やさしい色で）"
 
-#: frontend/src/views/DisplayView.vue:56
+#: frontend/src/views/DisplayView.vue:60
 #: templates/configure/tab_affichage.html.jinja:109
 msgid "Luminosité :"
 msgstr "明るさ："
 
-#: frontend/src/views/DisplayView.vue:57
+#: frontend/src/views/DisplayView.vue:61
 #: templates/configure/tab_affichage.html.jinja:113
 msgid "Couleur :"
 msgstr "色："
 
-#: frontend/src/views/DisplayView.vue:58
+#: frontend/src/views/DisplayView.vue:62
 #: templates/configure/tab_affichage.html.jinja:116
 msgid "Ambre"
 msgstr "アンバー"
 
-#: frontend/src/views/DisplayView.vue:58
+#: frontend/src/views/DisplayView.vue:62
 #: templates/configure/tab_affichage.html.jinja:116 utils/free_games.py:64
 msgid "Rouge"
 msgstr "赤"
 
-#: frontend/src/views/DisplayView.vue:58
+#: frontend/src/views/DisplayView.vue:62
 #: templates/configure/tab_affichage.html.jinja:116
 #: templates/upload.html.jinja:371
 msgid "Blanc"
 msgstr "白"
 
-#: frontend/src/views/DisplayView.vue:58
+#: frontend/src/views/DisplayView.vue:62
 #: templates/configure/tab_affichage.html.jinja:116 utils/free_games.py:64
 msgid "Bleu"
 msgstr "青"
 
-#: frontend/src/views/DisplayView.vue:59
+#: frontend/src/views/DisplayView.vue:63
 #: templates/configure/tab_affichage.html.jinja:121
 msgid "Afficher la date"
 msgstr "日付を表示"
 
-#: frontend/src/views/DisplayView.vue:61
+#: frontend/src/views/DisplayView.vue:65
 msgid "Transitions et mouvement"
 msgstr "切り替え効果と動き"
 
-#: frontend/src/views/DisplayView.vue:62
+#: frontend/src/views/DisplayView.vue:66
 #: templates/configure/tab_affichage.html.jinja:186
 msgid "Activer l'effet de transition entre les photos"
 msgstr "写真間のトランジション効果を有効にする"
 
-#: frontend/src/views/DisplayView.vue:63
+#: frontend/src/views/DisplayView.vue:67
 #: templates/configure/tab_affichage.html.jinja:195
 msgid "Type de transition :"
 msgstr "遷移タイプ:"
 
-#: frontend/src/views/DisplayView.vue:64
+#: frontend/src/views/DisplayView.vue:68
 #: templates/configure/tab_affichage.html.jinja:190
 msgid "Durée de transition (secondes) :"
 msgstr "移行時間 (秒):"
 
-#: frontend/src/views/DisplayView.vue:65
+#: frontend/src/views/DisplayView.vue:69
 #: templates/configure/tab_affichage.html.jinja:210
 msgid "Caler le rythme sur la musique de fond (changement de photo sur le temps)"
 msgstr "BGMのリズムに合わせる（拍に合わせて写真を切り替え）"
 
-#: frontend/src/views/DisplayView.vue:66
+#: frontend/src/views/DisplayView.vue:70
 #: templates/configure/tab_affichage.html.jinja:214
 msgid "Fréquence d'images (FPS) :"
 msgstr "フレームレート（FPS）："
 
-#: frontend/src/views/DisplayView.vue:67
+#: frontend/src/views/DisplayView.vue:71
 #: templates/configure/tab_affichage.html.jinja:216
 msgid "Automatique (30 FPS sur Pi 3, 60 FPS sinon)"
 msgstr "自動（Pi 3 では 30 FPS、それ以外は 60 FPS）"
 
-#: frontend/src/views/DisplayView.vue:68
+#: frontend/src/views/DisplayView.vue:72
 #: templates/configure/tab_affichage.html.jinja:176
 msgid "Activer l'effet Pan/Zoom sur les photos"
 msgstr "写真のパン/ズーム効果を有効にする"
 
-#: frontend/src/views/DisplayView.vue:69
+#: frontend/src/views/DisplayView.vue:73
 msgid "Amplitude du zoom"
 msgstr "ズームの強さ"
 
-#: frontend/src/views/DisplayView.vue:70
+#: frontend/src/views/DisplayView.vue:74
 msgid "Mouvement"
 msgstr "動き"
 
-#: frontend/src/views/DisplayView.vue:71
+#: frontend/src/views/DisplayView.vue:75
 msgid "Ken Burns : zoom lent vers les visages"
 msgstr "ケン・バーンズ：顔へゆっくりズーム"
 
-#: frontend/src/views/DisplayView.vue:71
+#: frontend/src/views/DisplayView.vue:75
 msgid "Glissement d'un bord à l'autre"
 msgstr "端から端へスライド"
 
-#: frontend/src/views/DisplayView.vue:73 frontend/src/views/HomeView.vue:232
+#: frontend/src/views/DisplayView.vue:77 frontend/src/views/HomeView.vue:249
 #: templates/configure/tab_accueil.html.jinja:66
 #: templates/configure/tab_affichage.html.jinja:239
 #: utils/themed_compositions_extra.py:558
 msgid "Ce jour-là"
 msgstr "あの日"
 
-#: frontend/src/views/DisplayView.vue:74
+#: frontend/src/views/DisplayView.vue:78
 #: templates/configure/tab_affichage.html.jinja:240
 msgid ""
 "Les photos prises un jour comme aujourd'hui, les années précédentes "
@@ -3749,150 +3776,150 @@ msgid ""
 " WhatsApp et les téléphones)."
 msgstr "過去の今日に撮影された写真（すべてのソース：カメラの日付、または WhatsApp やスマートフォンのファイル名から）。"
 
-#: frontend/src/views/DisplayView.vue:76
+#: frontend/src/views/DisplayView.vue:80
 #: templates/configure/tab_affichage.html.jinja:242
 msgid "Ruban « Il y a 5 ans » sur ces photos"
 msgstr "これらの写真に「5 年前」のリボンを表示"
 
-#: frontend/src/views/DisplayView.vue:77
+#: frontend/src/views/DisplayView.vue:81
 msgid "Composition « Ce jour-là » (une photo par année)"
 msgstr "「この日」コラージュ（1年に1枚）"
 
-#: frontend/src/views/DisplayView.vue:78 frontend/src/views/DisplayView.vue:91
-#: frontend/src/views/DisplayView.vue:97
+#: frontend/src/views/DisplayView.vue:82 frontend/src/views/DisplayView.vue:95
+#: frontend/src/views/DisplayView.vue:101
 msgid "Toutes les (minutes)"
 msgstr "間隔（分）"
 
-#: frontend/src/views/DisplayView.vue:79
+#: frontend/src/views/DisplayView.vue:83
 #: templates/configure/tab_affichage.html.jinja:231
 msgid "Activer le boost pour les photos à leur date anniversaire de prise de vue"
 msgstr "撮影記念日に写真のブーストを有効にする"
 
-#: frontend/src/views/DisplayView.vue:80
+#: frontend/src/views/DisplayView.vue:84
 #: templates/configure/tab_affichage.html.jinja:235
 msgid "Facteur de boost anniversaire :"
 msgstr "誕生日ブースト係数:"
 
-#: frontend/src/views/DisplayView.vue:81
+#: frontend/src/views/DisplayView.vue:85
 #: templates/configure/tab_affichage.html.jinja:222
 msgid ""
 "Fréquence des favoris (nombre d'ajouts supplémentaires dans la liste de "
 "lecture) :"
 msgstr "お気に入りの頻度 (プレイリストへの追加の数):"
 
-#: frontend/src/views/DisplayView.vue:82
+#: frontend/src/views/DisplayView.vue:86
 #: templates/configure/tab_affichage.html.jinja:225
 msgid "Ex: 0 = pas de boost, 2 = 3x plus de chances d'apparaître."
 msgstr "例: 0 = ブーストなし、2 = 出現確率が 3 倍になります。"
 
-#: frontend/src/views/DisplayView.vue:83
+#: frontend/src/views/DisplayView.vue:87
 msgid "Faire revenir les photos oubliées (jamais ou rarement montrées)"
 msgstr "忘れられた写真を表示（一度も・ほとんど表示されていない写真）"
 
-#: frontend/src/views/DisplayView.vue:84
+#: frontend/src/views/DisplayView.vue:88
 msgid ""
 "Le cadre compte les passages de chaque photo : celles qui ne sont jamais "
 "passées, ou parmi les moins vues, reviennent plus souvent."
 msgstr "フレームは各写真の表示回数を数えています。一度も表示されていない写真や表示の少ない写真がより頻繁に表示されます。"
 
-#: frontend/src/views/DisplayView.vue:85
+#: frontend/src/views/DisplayView.vue:89
 msgid "Passages en plus pour une photo jamais montrée"
 msgstr "未表示の写真の追加表示回数"
 
-#: frontend/src/views/DisplayView.vue:87
+#: frontend/src/views/DisplayView.vue:91
 msgid "Agenda « Cette semaine »"
 msgstr "「今週」の予定"
 
-#: frontend/src/views/DisplayView.vue:88
+#: frontend/src/views/DisplayView.vue:92
 msgid ""
 "Les événements des 7 prochains jours et vos comptes à rebours (réglés "
 "dans Horloge & météo)."
 msgstr "今後7日間の予定とカウントダウン（「時計と天気」で設定）。"
 
-#: frontend/src/views/DisplayView.vue:90
+#: frontend/src/views/DisplayView.vue:94
 #: templates/configure/tab_heure.html.jinja:5
 msgid "Afficher la diapositive « Cette semaine »"
 msgstr "「今週」のスライドを表示"
 
-#: frontend/src/views/DisplayView.vue:93
+#: frontend/src/views/DisplayView.vue:97
 msgid "« Votre semaine sur le cadre »"
 msgstr "「フレームの1週間」"
 
-#: frontend/src/views/DisplayView.vue:94
+#: frontend/src/views/DisplayView.vue:98
 msgid ""
 "Le dimanche soir (à partir de 17 h), une diapositive résume la semaine : "
 "les nouvelles photos et qui les a envoyées, les messages et les cœurs "
 "envoyés depuis les téléphones."
 msgstr "日曜の夕方（17時から）、1週間をまとめたスライドを表示：新しい写真と送った人、メッセージ、スマホから届いたハート。"
 
-#: frontend/src/views/DisplayView.vue:96
+#: frontend/src/views/DisplayView.vue:100
 msgid "Afficher le résumé de la semaine"
 msgstr "1週間のまとめを表示"
 
-#: frontend/src/views/DisplayView.vue:99 templates/configure.html.jinja:127
+#: frontend/src/views/DisplayView.vue:103 templates/configure.html.jinja:127
 msgid "Langue"
 msgstr "言語"
 
-#: frontend/src/views/DisplayView.vue:100
+#: frontend/src/views/DisplayView.vue:104
 msgid "Langue des textes affichés sur le cadre"
 msgstr "フレームに表示する文字の言語"
 
-#: frontend/src/views/DisplayView.vue:102
+#: frontend/src/views/DisplayView.vue:106
 msgid ""
 "Date, jeux, mode fête, compositions, citations... L'interface "
 "d'administration suit la langue de votre navigateur."
 msgstr "日付、ゲーム、パーティーモード、組み合わせ表示、名言など。管理画面はブラウザの言語に従います。"
 
-#: frontend/src/views/DisplayView.vue:104
+#: frontend/src/views/DisplayView.vue:108
 #: frontend/src/views/LibraryView.vue:137
 msgid "Vidéos"
 msgstr "動画"
 
-#: frontend/src/views/DisplayView.vue:105
+#: frontend/src/views/DisplayView.vue:109
 #: templates/configure/tab_affichage.html.jinja:248
 msgid "Afficher les vidéos dans le diaporama"
 msgstr "ビデオをスライドショーで表示する"
 
-#: frontend/src/views/DisplayView.vue:106
+#: frontend/src/views/DisplayView.vue:110
 #: templates/configure/tab_affichage.html.jinja:253
 msgid "Activer le son pour les vidéos"
 msgstr "ビデオのサウンドを有効にする"
 
-#: frontend/src/views/DisplayView.vue:107
+#: frontend/src/views/DisplayView.vue:111
 #: templates/configure/tab_affichage.html.jinja:264
 msgid "Sortie audio :"
 msgstr "オーディオ出力:"
 
-#: frontend/src/views/DisplayView.vue:108
+#: frontend/src/views/DisplayView.vue:112
 #: templates/configure/tab_affichage.html.jinja:267
 msgid "Automatique"
 msgstr "自動"
 
-#: frontend/src/views/DisplayView.vue:108
+#: frontend/src/views/DisplayView.vue:112
 #: templates/configure/tab_affichage.html.jinja:269
 msgid "HDMI"
 msgstr "HDMI"
 
-#: frontend/src/views/DisplayView.vue:108
+#: frontend/src/views/DisplayView.vue:112
 #: templates/configure/tab_affichage.html.jinja:271
 msgid "Jack 3.5mm (Casque)"
 msgstr "3.5mmジャック（ヘッドフォン）"
 
-#: frontend/src/views/DisplayView.vue:109 frontend/src/views/VoiceView.vue:32
+#: frontend/src/views/DisplayView.vue:113 frontend/src/views/VoiceView.vue:32
 #: templates/configure/tab_affichage.html.jinja:276
 msgid "Volume :"
 msgstr "音量 ："
 
-#: frontend/src/views/DisplayView.vue:110
+#: frontend/src/views/DisplayView.vue:114
 #: templates/configure/tab_affichage.html.jinja:286
 msgid "Baisser la musique pendant les vidéos (elle revient ensuite)"
 msgstr "動画の間は音楽を下げる（終了後に戻す）"
 
-#: frontend/src/views/DisplayView.vue:111
+#: frontend/src/views/DisplayView.vue:115
 msgid "Animer les photos animées des téléphones"
 msgstr "スマートフォンの動く写真を再生する"
 
-#: frontend/src/views/DisplayView.vue:112
+#: frontend/src/views/DisplayView.vue:116
 msgid ""
 "Photos animées Samsung et Google, Live Photos d'iPhone : leur courte "
 "vidéo est rejouée sur la photo, comme un GIF. Les animations sont créées "
@@ -3901,25 +3928,25 @@ msgstr ""
 "SamsungとGoogleのモーションフォト、iPhoneのLive "
 "Photos：短い動画をGIFのように写真の上で再生します。アニメーションは夜に作成されます（「メディアの準備」からすぐに作成も可能）。"
 
-#: frontend/src/views/DisplayView.vue:113
+#: frontend/src/views/DisplayView.vue:117
 msgid "Courtes vidéos dans les dispositions (en boucle, sans le son)"
 msgstr "短い動画をレイアウトに入れる（ループ、無音）"
 
-#: frontend/src/views/DisplayView.vue:114
+#: frontend/src/views/DisplayView.vue:118
 msgid ""
 "Une courte vidéo peut prendre place dans une composition, comme un GIF ; "
 "les autres vidéos restent seules à l'écran, avec le son."
 msgstr "短い動画はGIFのように組み合わせ表示に入ります。それ以外の動画は音声付きで単独表示のままです。"
 
-#: frontend/src/views/DisplayView.vue:115
+#: frontend/src/views/DisplayView.vue:119
 msgid "Courte vidéo : au plus (secondes)"
 msgstr "短い動画：最大（秒）"
 
-#: frontend/src/views/DisplayView.vue:116
+#: frontend/src/views/DisplayView.vue:120
 msgid "Préparer les grosses vidéos la nuit seulement"
 msgstr "大きな動画は夜だけ準備する"
 
-#: frontend/src/views/DisplayView.vue:117
+#: frontend/src/views/DisplayView.vue:121
 msgid ""
 "Pendant la journée, le cadre prépare d'abord les photos et les petites "
 "vidéos ; les grosses attendent que l'écran soit éteint (le Raspberry Pi "
@@ -3929,45 +3956,45 @@ msgstr ""
 "日中は写真と小さな動画を先に準備し、大きな動画は画面が消えるまで待ちます（Raspberry "
 "Piが快適なまま）。「メディアの準備」ページの「準備」ボタンはいつでもすぐに実行します。"
 
-#: frontend/src/views/DisplayView.vue:118
+#: frontend/src/views/DisplayView.vue:122
 msgid "Grosse vidéo à partir de (Mo)"
 msgstr "大きな動画とみなすサイズ（MB以上）"
 
-#: frontend/src/views/DisplayView.vue:119
+#: frontend/src/views/DisplayView.vue:123
 msgid "Encodage allégé des vidéos à partir de (Mo)"
 msgstr "軽量エンコードにする動画のサイズ（MB以上）"
 
-#: frontend/src/views/DisplayView.vue:120
+#: frontend/src/views/DisplayView.vue:124
 msgid ""
 "Les vidéos plus lourdes sont préparées en 720p (30 images/s au plus) : "
 "bien plus rapide et moins gourmand sur un Raspberry Pi, toujours en plein"
 " écran. 0 = jamais."
 msgstr "これより大きい動画は720p（最大30fps）で準備します。Raspberry Piでずっと速く軽く、全画面表示のままです。0 = しない。"
 
-#: frontend/src/views/DisplayView.vue:121
+#: frontend/src/views/DisplayView.vue:125
 msgid "Longues vidéos : ne montrer que le passage le plus animé"
 msgstr "長い動画：いちばん動きのある部分だけ表示"
 
-#: frontend/src/views/DisplayView.vue:122
+#: frontend/src/views/DisplayView.vue:126
 msgid ""
 "Au lieu de toute la vidéo, le cadre en montre le meilleur moment (là où "
 "ça bouge le plus). La vidéo complète reste dans la bibliothèque."
 msgstr "動画全体ではなく、いちばん動きのある場面を表示します。完全な動画はライブラリに残ります。"
 
-#: frontend/src/views/DisplayView.vue:123
+#: frontend/src/views/DisplayView.vue:127
 msgid "Durée de l'extrait (secondes)"
 msgstr "抜粋の長さ（秒）"
 
-#: frontend/src/views/DisplayView.vue:124
+#: frontend/src/views/DisplayView.vue:128
 msgid "Pour les vidéos de plus de (secondes)"
 msgstr "この長さ（秒）を超える動画"
 
-#: frontend/src/views/DisplayView.vue:125
+#: frontend/src/views/DisplayView.vue:129
 #: templates/configure/tab_affichage.html.jinja:258
 msgid "Activer le décodage vidéo matériel (plus fluide, mais peut être instable)"
 msgstr "ハードウェア ビデオ デコードを有効にする (スムーズですが、不安定になる可能性があります)"
 
-#: frontend/src/views/DisplayView.vue:126
+#: frontend/src/views/DisplayView.vue:130
 #: templates/configure/tab_affichage.html.jinja:260
 msgid ""
 "Cochez cette case pour une lecture plus fluide sur les Raspberry Pi. "
@@ -3976,16 +4003,16 @@ msgstr ""
 "Raspberry Pi "
 "での再生をよりスムーズにするには、このボックスをチェックします。ビデオの後にブルースクリーンやブラックスクリーンが発生する場合は、チェックを外します。"
 
-#: frontend/src/views/DisplayView.vue:128
+#: frontend/src/views/DisplayView.vue:132
 msgid "Télévision"
 msgstr "テレビ"
 
-#: frontend/src/views/DisplayView.vue:129
+#: frontend/src/views/DisplayView.vue:133
 #: templates/configure/tab_affichage.html.jinja:411
 msgid "Piloter la télévision par HDMI-CEC"
 msgstr "HDMI-CEC でテレビを操作"
 
-#: frontend/src/views/DisplayView.vue:130
+#: frontend/src/views/DisplayView.vue:134
 #: templates/configure/tab_affichage.html.jinja:412
 msgid ""
 "Avec une TV : elle s'allume sur l'entrée du cadre au réveil et se met en "
@@ -3995,11 +4022,11 @@ msgstr ""
 "テレビの場合：フォトフレームの起動時にフレームの入力でテレビが点き、一緒にスタンバイになります。テレビの設定で「HDMI-"
 "CEC」（Anynet+、Bravia Sync、SimpLink など）も有効にしてください。"
 
-#: frontend/src/views/DisplayView.vue:131
+#: frontend/src/views/DisplayView.vue:135
 msgid "Piloter le cadre avec la télécommande de la TV"
 msgstr "テレビのリモコンでフレームを操作"
 
-#: frontend/src/views/DisplayView.vue:132
+#: frontend/src/views/DisplayView.vue:136
 msgid ""
 "Quand la TV est sur l'entrée du cadre : ▶ / ◀ photo suivante ou "
 "précédente, OK pause, ▲ ou touche rouge ❤️ sur la photo, touche bleue « "
@@ -4011,12 +4038,12 @@ msgstr ""
 "または赤ボタンで写真に❤️、青ボタンで家族の他のフレームに「想っています」、停止または戻るでスリープ。どのキーでも復帰します。テレビのHDMI-"
 "CECを有効にしてください。"
 
-#: frontend/src/views/DisplayView.vue:134
+#: frontend/src/views/DisplayView.vue:138
 #: templates/configure/tab_affichage.html.jinja:333
 msgid "Gestion de l'alimentation (Prise Connectée)"
 msgstr "電源管理 (接続されたソケット)"
 
-#: frontend/src/views/DisplayView.vue:135
+#: frontend/src/views/DisplayView.vue:139
 #: templates/configure/tab_affichage.html.jinja:335
 msgid ""
 "Si votre écran ne se met pas complètement en veille, vous pouvez utiliser"
@@ -4026,70 +4053,70 @@ msgstr ""
 "画面が完全にスリープ状態にならない場合は、接続されているコンセント (Wi-Fi) を使用して電源をオフにすることができます。 Pimmich "
 "は、指定した URL に単純な HTTP リクエストを送信します。"
 
-#: frontend/src/views/DisplayView.vue:137
+#: frontend/src/views/DisplayView.vue:141
 msgid "Activer le contrôle par prise connectée"
 msgstr "スマートプラグで制御する"
 
-#: frontend/src/views/DisplayView.vue:138
+#: frontend/src/views/DisplayView.vue:142
 msgid "URL pour ALLUMER la prise :"
 msgstr "プラグをオンにする URL："
 
-#: frontend/src/views/DisplayView.vue:139
+#: frontend/src/views/DisplayView.vue:143
 msgid "URL pour ÉTEINDRE la prise :"
 msgstr "プラグをオフにする URL："
 
-#: frontend/src/views/DisplayView.vue:140
+#: frontend/src/views/DisplayView.vue:144
 msgid "Délai après allumage (secondes) :"
 msgstr "電源投入後の待機時間（秒）："
 
-#: frontend/src/views/DisplayView.vue:141
+#: frontend/src/views/DisplayView.vue:145
 #: templates/configure/tab_affichage.html.jinja:462
 msgid ""
 "Temps d'attente pour que l'écran s'initialise avant de forcer la "
 "résolution. Augmentez si la résolution est toujours incorrecte."
 msgstr "解像度を強制する前に画面が初期化されるまで待機する時間。解像度がまだ正しくない場合は、値を増やします。"
 
-#: frontend/src/views/DisplayView.vue:142
+#: frontend/src/views/DisplayView.vue:146
 msgid "URL de Statut (Optionnel) :"
 msgstr "状態の URL（任意）："
 
-#: frontend/src/views/DisplayView.vue:143
+#: frontend/src/views/DisplayView.vue:147
 #: templates/configure/tab_affichage.html.jinja:477
 msgid "Token d'accès Home Assistant (si URL de statut HA) :"
 msgstr "ホーム アシスタント アクセス トークン (HA ステータス URL の場合):"
 
-#: frontend/src/views/DisplayView.vue:144
+#: frontend/src/views/DisplayView.vue:148
 #: templates/configure/tab_affichage.html.jinja:490
 msgid "Créez un \"Token d'accès longue durée\" dans votre profil Home Assistant."
 msgstr "ホーム アシスタント プロファイルに「長期アクセス トークン」を作成します。"
 
-#: frontend/src/views/DisplayView.vue:147
+#: frontend/src/views/DisplayView.vue:151
 msgid ""
 "Un bouton branché sur le Raspberry Pi : un appui met le cadre en veille, "
 "un autre le réveille."
 msgstr "Raspberry Pi につないだボタン：1 回押すとスリープ、もう 1 回でスリープ解除します。"
 
-#: frontend/src/views/DisplayView.vue:149
+#: frontend/src/views/DisplayView.vue:153
 msgid "Activer le bouton physique"
 msgstr "物理ボタンを有効にする"
 
-#: frontend/src/views/DisplayView.vue:150
-#: frontend/src/views/DisplayView.vue:156
+#: frontend/src/views/DisplayView.vue:154
+#: frontend/src/views/DisplayView.vue:160
 msgid "Broche GPIO (numérotation BCM)"
 msgstr "GPIO ピン（BCM 番号）"
 
-#: frontend/src/views/DisplayView.vue:153
+#: frontend/src/views/DisplayView.vue:157
 msgid ""
 "Un petit capteur infrarouge (PIR) branché sur le Raspberry Pi : l'écran "
 "s'éteint quand personne n'est passé devant le cadre depuis un moment, et "
 "se rallume dès que quelqu'un entre dans la pièce."
 msgstr "Raspberry Piにつないだ小さな赤外線（PIR）センサー：しばらく誰も前を通らないと画面が消え、誰かが部屋に入るとすぐに点きます。"
 
-#: frontend/src/views/DisplayView.vue:155
+#: frontend/src/views/DisplayView.vue:159
 msgid "Activer le détecteur de mouvement"
 msgstr "人感センサーを有効にする"
 
-#: frontend/src/views/DisplayView.vue:157
+#: frontend/src/views/DisplayView.vue:161
 msgid "Éteindre l'écran après (minutes sans personne)"
 msgstr "画面を消すまで（誰もいない分数）"
 
@@ -4456,7 +4483,7 @@ msgid "Commencer"
 msgstr "スタート"
 
 #: frontend/src/views/GamesView.vue:155 templates/configure/_tour.html.jinja:9
-#: utils/free_games.py:855
+#: utils/free_games.py:862
 msgid "Passer"
 msgstr "スキップ"
 
@@ -4829,7 +4856,7 @@ msgstr "スリープ"
 msgid "Allumer"
 msgstr "オンにする"
 
-#: frontend/src/views/GuestsView.vue:244 frontend/src/views/HomeView.vue:158
+#: frontend/src/views/GuestsView.vue:244 frontend/src/views/HomeView.vue:168
 #: templates/configure/tab_accueil.html.jinja:24
 #: templates/configure/tab_actions.html.jinja:37
 #: templates/configure/tab_invites.html.jinja:185
@@ -4930,86 +4957,101 @@ msgstr "このフレームを操作する側のフレームで入力します。
 msgid "Créer un code"
 msgstr "コードを作成"
 
-#: frontend/src/views/HomeView.vue:115
+#: frontend/src/views/HomeView.vue:125
 msgid ""
 "Éteindre complètement le Raspberry Pi ? Il faudra débrancher puis "
 "rebrancher l'alimentation pour le rallumer."
 msgstr "Raspberry Pi を完全にシャットダウンしますか？再び起動するには電源を抜いて差し直す必要があります。"
 
-#: frontend/src/views/HomeView.vue:144
+#: frontend/src/views/HomeView.vue:154
 #, python-brace-format
 msgid "{count} nouveauté(s) sur le cadre"
 msgstr "フレームの新着{count}件"
 
-#: frontend/src/views/HomeView.vue:151
+#: frontend/src/views/HomeView.vue:161
 msgid "Le cadre est en veille"
 msgstr "フレームはスリープ中です"
 
-#: frontend/src/views/HomeView.vue:154
+#: frontend/src/views/HomeView.vue:164
 #: templates/configure/tab_accueil.html.jinja:22
 #: templates/configure/tab_actions.html.jinja:27
 #: templates/configure/tab_playlists.html.jinja:20
 msgid "Photo précédente"
 msgstr "前の写真"
 
-#: frontend/src/views/HomeView.vue:156
+#: frontend/src/views/HomeView.vue:166
 msgid "Reprendre"
 msgstr "再開"
 
-#: frontend/src/views/HomeView.vue:156 templates/simple.html.jinja:42
+#: frontend/src/views/HomeView.vue:166 templates/simple.html.jinja:42
 msgid "Pause"
 msgstr "一時停止"
 
-#: frontend/src/views/HomeView.vue:162
+#: frontend/src/views/HomeView.vue:172
 msgid "Mettre en veille"
 msgstr "スリープにする"
 
-#: frontend/src/views/HomeView.vue:162 templates/simple.html.jinja:76
+#: frontend/src/views/HomeView.vue:172 templates/simple.html.jinja:76
 msgid "Allumer le cadre"
 msgstr "フレームをオンにする"
 
-#: frontend/src/views/HomeView.vue:163
+#: frontend/src/views/HomeView.vue:173
 msgid "Éteindre le Raspberry Pi"
 msgstr "Raspberry Pi をシャットダウン"
 
-#: frontend/src/views/HomeView.vue:164
+#: frontend/src/views/HomeView.vue:174
 msgid "Éteindre"
 msgstr "シャットダウン"
 
-#: frontend/src/views/HomeView.vue:182
+#: frontend/src/views/HomeView.vue:178
+#, python-brace-format
+msgid "Affichage forcé jusqu'à {time}, puis retour aux heures d'affichage."
+msgstr "{time} まで表示を続け、その後は表示時間に戻ります。"
+
+#: frontend/src/views/HomeView.vue:179
+msgid ""
+"Allumer le cadre et le garder allumé, même en dehors des heures "
+"d'affichage."
+msgstr "表示時間外でもフレームをつけて、そのままにします。"
+
+#: frontend/src/views/HomeView.vue:181
+msgid "Reprendre les horaires"
+msgstr "スケジュールに戻る"
+
+#: frontend/src/views/HomeView.vue:199
 #: templates/configure/tab_accueil.html.jinja:39
 msgid "État du cadre"
 msgstr "フォトフレームの状態"
 
-#: frontend/src/views/HomeView.vue:189
+#: frontend/src/views/HomeView.vue:206
 msgid "Ouvrir"
 msgstr "開く"
 
-#: frontend/src/views/HomeView.vue:195
+#: frontend/src/views/HomeView.vue:212
 #: templates/configure/tab_accueil.html.jinja:5
 msgid "Bien démarrer"
 msgstr "はじめに"
 
-#: frontend/src/views/HomeView.vue:196
+#: frontend/src/views/HomeView.vue:213
 #: templates/configure/scripts_app.html.jinja:23
 #: templates/configure/tab_accueil.html.jinja:6
 msgid "Masquer"
 msgstr "非表示"
 
-#: frontend/src/views/HomeView.vue:236 web/routes_trips.py:114
+#: frontend/src/views/HomeView.vue:253 web/routes_trips.py:114
 msgid "Il y a un an"
 msgstr "1年前"
 
-#: frontend/src/views/HomeView.vue:236
+#: frontend/src/views/HomeView.vue:253
 #, python-brace-format
 msgid "Il y a {n} ans"
 msgstr "{n}年前"
 
-#: frontend/src/views/HomeView.vue:243
+#: frontend/src/views/HomeView.vue:260
 msgid "Dernières actions"
 msgstr "最近の操作"
 
-#: frontend/src/views/HomeView.vue:246
+#: frontend/src/views/HomeView.vue:263
 #: templates/configure/tab_accueil.html.jinja:277
 msgid "Rien pour l'instant."
 msgstr "まだありません。"
@@ -5257,7 +5299,7 @@ msgid ""
 "moment-là)"
 msgstr "季節のテーマは期間中のみ表示（その期間はより頻繁に表示）"
 
-#: frontend/src/views/LayoutsView.vue:58 web/routes_settings.py:424
+#: frontend/src/views/LayoutsView.vue:58 web/routes_settings.py:425
 msgid "Gardez au moins une disposition."
 msgstr "レイアウトを少なくとも1つ残してください。"
 
@@ -5550,37 +5592,37 @@ msgid "Déplacer les photos de « {source} » vers « {target} » ?"
 msgstr "「{source}」の写真を「{target}」に移動しますか？"
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1378
+#: utils/themed_compositions_extra.py:608 web/workers.py:1350
 msgid "lundi"
 msgstr "月曜日"
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1378
+#: utils/themed_compositions_extra.py:608 web/workers.py:1350
 msgid "mardi"
 msgstr "火曜日"
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1378
+#: utils/themed_compositions_extra.py:608 web/workers.py:1350
 msgid "mercredi"
 msgstr "水曜日"
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1378
+#: utils/themed_compositions_extra.py:608 web/workers.py:1350
 msgid "jeudi"
 msgstr "木曜日"
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1378
+#: utils/themed_compositions_extra.py:608 web/workers.py:1350
 msgid "vendredi"
 msgstr "金曜日"
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1378
+#: utils/themed_compositions_extra.py:608 web/workers.py:1350
 msgid "samedi"
 msgstr "土曜日"
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1378
+#: utils/themed_compositions_extra.py:608 web/workers.py:1350
 msgid "dimanche"
 msgstr "日曜日"
 
@@ -5614,7 +5656,7 @@ msgstr "サーバーとの通信エラー。"
 #: frontend/src/views/MaintenanceView.vue:131
 #: templates/configure/tab_maintenance.html.jinja:144 web/routes_frames.py:121
 #: web/routes_frames.py:305 web/routes_guests.py:100 web/routes_guests.py:105
-#: web/routes_imports.py:654 web/routes_imports.py:692 web/routes_system.py:923
+#: web/routes_imports.py:654 web/routes_imports.py:696 web/routes_system.py:923
 msgid "Aucun fichier sélectionné."
 msgstr "ファイルが選択されていません。"
 
@@ -5760,7 +5802,7 @@ msgstr "このプロファイルのおすすめ設定："
 msgid "Appliquer les réglages conseillés"
 msgstr "おすすめ設定を適用"
 
-#: frontend/src/views/MaintenanceView.vue:241 web/routes_settings.py:583
+#: frontend/src/views/MaintenanceView.vue:241 web/routes_settings.py:584
 msgid "Les réglages sont déjà ceux conseillés."
 msgstr "設定はすでにおすすめどおりです。"
 
@@ -8425,9 +8467,9 @@ msgstr "参加者"
 msgid "Regardez bien l'écran du cadre !"
 msgstr "フレームの画面をよく見てね！"
 
-#: templates/game.html.jinja:69 utils/free_games.py:804 utils/free_games.py:808
-#: utils/free_games.py:812 utils/free_games.py:823 utils/free_games.py:866
-#: utils/free_games.py:871
+#: templates/game.html.jinja:69 utils/free_games.py:811 utils/free_games.py:815
+#: utils/free_games.py:819 utils/free_games.py:830 utils/free_games.py:873
+#: utils/free_games.py:878
 msgid "Valider"
 msgstr "決定"
 
@@ -8452,7 +8494,7 @@ msgstr "この問題は未回答です。"
 msgid "Classement final"
 msgstr "最終順位"
 
-#: templates/game.html.jinja:75 utils/free_games.py:775
+#: templates/game.html.jinja:75 utils/free_games.py:782
 msgid "La partie a commencé : vous pourrez jouer à la prochaine."
 msgstr "ゲームは始まっています。次回参加してね。"
 
@@ -9131,7 +9173,7 @@ msgstr "ダウンロード"
 msgid "photos préparées"
 msgstr "枚の写真を準備済み"
 
-#: templates/configure/scripts_app.html.jinja:22 web/workers.py:686
+#: templates/configure/scripts_app.html.jinja:22 web/workers.py:658
 msgid "Import terminé"
 msgstr "インポート完了"
 
@@ -9152,9 +9194,9 @@ msgid "Enregistrement…"
 msgstr "保存中…"
 
 #: templates/configure/scripts_app.html.jinja:139 web/routes_config.py:288
-#: web/routes_settings.py:369 web/routes_settings.py:434
-#: web/routes_settings.py:456 web/routes_settings.py:516
-#: web/routes_settings.py:540 web/routes_settings.py:550
+#: web/routes_settings.py:370 web/routes_settings.py:435
+#: web/routes_settings.py:457 web/routes_settings.py:517
+#: web/routes_settings.py:541 web/routes_settings.py:551
 msgid "Enregistré"
 msgstr "保存しました"
 
@@ -11600,7 +11642,7 @@ msgstr "一般常識クイズ"
 msgid "Quiz des enfants"
 msgstr "子どもクイズ"
 
-#: utils/free_games.py:31 utils/free_games.py:677
+#: utils/free_games.py:31 utils/free_games.py:684
 msgid "Tu préfères ?"
 msgstr "どっちがいい?"
 
@@ -11620,15 +11662,15 @@ msgstr "絵文字ミステリー"
 msgid "Le juste chiffre"
 msgstr "ぴったり数字"
 
-#: utils/free_games.py:33 utils/free_games.py:677
+#: utils/free_games.py:33 utils/free_games.py:684
 msgid "Petit bac"
 msgstr "頭文字ゲーム"
 
-#: utils/free_games.py:33 utils/free_games.py:677
+#: utils/free_games.py:33 utils/free_games.py:684
 msgid "Le menteur"
 msgstr "うそつき"
 
-#: utils/free_games.py:33 utils/free_games.py:678
+#: utils/free_games.py:33 utils/free_games.py:685
 msgid "L'imposteur"
 msgstr "偽者は誰"
 
@@ -11636,11 +11678,11 @@ msgstr "偽者は誰"
 msgid "Qui de nous ?"
 msgstr "私たちの中で誰?"
 
-#: utils/free_games.py:34 utils/free_games.py:678
+#: utils/free_games.py:34 utils/free_games.py:685
 msgid "Dessine et devine"
 msgstr "お絵かき当て"
 
-#: utils/free_games.py:34 utils/free_games.py:679
+#: utils/free_games.py:34 utils/free_games.py:686
 msgid "Téléphone dessiné"
 msgstr "お絵かき伝言"
 
@@ -11648,11 +11690,11 @@ msgstr "お絵かき伝言"
 msgid "Le mot en ballons"
 msgstr "風船の言葉"
 
-#: utils/free_games.py:35 utils/free_games.py:678
+#: utils/free_games.py:35 utils/free_games.py:685
 msgid "Mot interdit"
 msgstr "禁止ワード"
 
-#: utils/free_games.py:35 utils/free_games.py:65 utils/free_games.py:679
+#: utils/free_games.py:35 utils/free_games.py:65 utils/free_games.py:686
 msgid "Loup-garou"
 msgstr "人狼"
 
@@ -11860,388 +11902,388 @@ msgstr "うそ"
 msgid "Quel est ce morceau ?"
 msgstr "この曲は何?"
 
-#: utils/free_games.py:522
+#: utils/free_games.py:528
 msgid "C'est la vraie réponse ! Inventez-en une fausse."
 msgstr "それは本当の答えです。うその答えを考えてください。"
 
-#: utils/free_games.py:535
+#: utils/free_games.py:541
 msgid "Votre indice ne doit pas contenir le mot secret."
 msgstr "ヒントに秘密の言葉を入れることはできません。"
 
-#: utils/free_games.py:549
+#: utils/free_games.py:555
 msgid "Presque !"
 msgstr "惜しい!"
 
-#: utils/free_games.py:549
+#: utils/free_games.py:555
 msgid "Non, essayez encore."
 msgstr "違います。もう一度どうぞ。"
 
-#: utils/free_games.py:677
+#: utils/free_games.py:684
 msgid "Réflexes : attendez le vert !"
 msgstr "反射神経:緑になるまで待って!"
 
-#: utils/free_games.py:678
+#: utils/free_games.py:685
 msgid "Trouvez le mot ensemble"
 msgstr "みんなで言葉を当てよう"
 
-#: utils/free_games.py:686
+#: utils/free_games.py:693
 msgid "Qui de nous..."
 msgstr "私たちの中で…"
 
-#: utils/free_games.py:706
+#: utils/free_games.py:713
 #, python-format
 msgid "Cette nuit, %(name)s a été dévoré(e)... C'était : %(role)s."
 msgstr "昨夜、%(name)sさんが襲われました。役職:%(role)s"
 
-#: utils/free_games.py:707
+#: utils/free_games.py:714
 msgid "Personne n'a été dévoré cette nuit !"
 msgstr "昨夜は誰も襲われませんでした!"
 
-#: utils/free_games.py:709
+#: utils/free_games.py:716
 #, python-format
 msgid "%(name)s est éliminé(e) par le village. C'était : %(role)s."
 msgstr "%(name)sさんが投票で追放されました。役職:%(role)s"
 
-#: utils/free_games.py:711
+#: utils/free_games.py:718
 msgid "Égalité : personne n'est éliminé."
 msgstr "同数のため、誰も追放されません。"
 
-#: utils/free_games.py:714
+#: utils/free_games.py:721
 msgid "Le village a gagné !"
 msgstr "村の勝利!"
 
-#: utils/free_games.py:714
+#: utils/free_games.py:721
 msgid "Les loups-garous ont gagné !"
 msgstr "人狼の勝利!"
 
-#: utils/free_games.py:715
+#: utils/free_games.py:722
 #, python-format
 msgid "Les loups étaient : %(names)s"
 msgstr "人狼:%(names)s"
 
-#: utils/free_games.py:743
+#: utils/free_games.py:750
 #, python-format
 msgid "« %(text)s » de %(name)s : %(count)s piégé(s)"
 msgstr "%(name)sさんの「%(text)s」:%(count)s人がだまされました"
 
-#: utils/free_games.py:747
+#: utils/free_games.py:754
 msgid "L'imposteur est démasqué !"
 msgstr "偽者を見破りました!"
 
-#: utils/free_games.py:747
+#: utils/free_games.py:754
 msgid "L'imposteur s'en sort !"
 msgstr "偽者は逃げ切りました!"
 
-#: utils/free_games.py:747
+#: utils/free_games.py:754
 #, python-format
 msgid "Le mot secret : %(word)s"
 msgstr "秘密の言葉:%(word)s"
 
-#: utils/free_games.py:749 utils/free_games.py:958
+#: utils/free_games.py:756 utils/free_games.py:965
 #, python-format
 msgid "%(count)s joueur(s) ont trouvé"
 msgstr "%(count)s人が正解"
 
-#: utils/free_games.py:751
+#: utils/free_games.py:758
 msgid "Bravo, vous avez trouvé !"
 msgstr "正解です!"
 
-#: utils/free_games.py:751
+#: utils/free_games.py:758
 msgid "Raté pour cette fois !"
 msgstr "今回は残念!"
 
-#: utils/free_games.py:754
+#: utils/free_games.py:761
 msgid "mots trouvés"
 msgstr "正解数"
 
-#: utils/free_games.py:754 utils/free_games.py:965
+#: utils/free_games.py:761 utils/free_games.py:972
 #, python-format
 msgid "Fautes : %(count)s"
 msgstr "反則:%(count)s"
 
-#: utils/free_games.py:773
+#: utils/free_games.py:780
 msgid "C'est noté ! Regardez le cadre."
 msgstr "受け付けました。フレームを見てください。"
 
-#: utils/free_games.py:787
+#: utils/free_games.py:794
 msgid "Vous êtes éliminé : regardez la suite sur le cadre !"
 msgstr "脱落しました。続きはフレームでどうぞ!"
 
-#: utils/free_games.py:792
+#: utils/free_games.py:799
 msgid "Attendez..."
 msgstr "待って…"
 
-#: utils/free_games.py:792
+#: utils/free_games.py:799
 msgid "Touchez !"
 msgstr "タップ!"
 
-#: utils/free_games.py:798
+#: utils/free_games.py:805
 msgid "Et la majorité, que préfère-t-elle ?"
 msgstr "では、多数派はどちら?"
 
-#: utils/free_games.py:808
+#: utils/free_games.py:815
 msgid "Cochez les réponses que vous refusez :"
 msgstr "認めない答えを選んでください:"
 
-#: utils/free_games.py:812
+#: utils/free_games.py:819
 msgid "Votre fausse réponse"
 msgstr "うその答え"
 
-#: utils/free_games.py:815 utils/free_games.py:945
+#: utils/free_games.py:822 utils/free_games.py:952
 msgid "Quelle est la vraie réponse ?"
 msgstr "本当の答えはどれ?"
 
-#: utils/free_games.py:819
+#: utils/free_games.py:826
 msgid "Vous êtes l'imposteur ! Faites semblant de connaître le mot."
 msgstr "あなたが偽者です!言葉を知っているふりをしましょう。"
 
-#: utils/free_games.py:819
+#: utils/free_games.py:826
 #, python-format
 msgid "Catégorie : %(name)s"
 msgstr "カテゴリー:%(name)s"
 
-#: utils/free_games.py:821
+#: utils/free_games.py:828
 msgid "Le mot secret (ne le montrez pas) :"
 msgstr "秘密の言葉(見せないで):"
 
-#: utils/free_games.py:823
+#: utils/free_games.py:830
 msgid "Votre indice, en un ou deux mots"
 msgstr "ヒントを1〜2語で"
 
-#: utils/free_games.py:828 utils/free_games.py:950
+#: utils/free_games.py:835 utils/free_games.py:957
 msgid "Qui est l'imposteur ?"
 msgstr "偽者は誰?"
 
-#: utils/free_games.py:833
+#: utils/free_games.py:840
 msgid "Dessinez ce mot, sans écrire de lettres :"
 msgstr "文字を書かずに、この言葉を描いてください:"
 
-#: utils/free_games.py:835
+#: utils/free_games.py:842
 msgid "Trouvé, bravo !"
 msgstr "正解!"
 
-#: utils/free_games.py:836
+#: utils/free_games.py:843
 #, python-format
 msgid "%(name)s dessine : regardez le cadre."
 msgstr "%(name)sさんが描いています。フレームを見てください。"
 
-#: utils/free_games.py:836
+#: utils/free_games.py:843
 msgid "Votre réponse"
 msgstr "あなたの答え"
 
-#: utils/free_games.py:837
+#: utils/free_games.py:844
 msgid "Proposer"
 msgstr "答える"
 
-#: utils/free_games.py:841
+#: utils/free_games.py:848
 #, python-format
 msgid "Ballons restants : %(count)s"
 msgstr "残りの風船:%(count)s"
 
-#: utils/free_games.py:844 utils/free_games.py:966
+#: utils/free_games.py:851 utils/free_games.py:973
 msgid "Équipe rouge"
 msgstr "赤チーム"
 
-#: utils/free_games.py:844 utils/free_games.py:966
+#: utils/free_games.py:851 utils/free_games.py:973
 msgid "Équipe bleue"
 msgstr "青チーム"
 
-#: utils/free_games.py:848
+#: utils/free_games.py:855
 msgid "À vous de faire deviner ! Prêt ?"
 msgstr "あなたが説明する番です。準備はいい?"
 
-#: utils/free_games.py:848
+#: utils/free_games.py:855
 msgid "Je suis prêt"
 msgstr "準備OK"
 
-#: utils/free_games.py:849
+#: utils/free_games.py:856
 #, python-format
 msgid "%(name)s va faire deviner des mots."
 msgstr "%(name)sさんが言葉を説明します。"
 
-#: utils/free_games.py:853
+#: utils/free_games.py:860
 msgid "Devinez à voix haute !"
 msgstr "声に出して答えて!"
 
-#: utils/free_games.py:854
+#: utils/free_games.py:861
 #, python-format
 msgid "Interdit : %(words)s"
 msgstr "禁止:%(words)s"
 
-#: utils/free_games.py:855
+#: utils/free_games.py:862
 msgid "Trouvé !"
 msgstr "正解!"
 
-#: utils/free_games.py:856
+#: utils/free_games.py:863
 msgid "Buzz ! Mot interdit prononcé"
 msgstr "ブザー!禁止ワード"
 
-#: utils/free_games.py:860
+#: utils/free_games.py:866
 msgid "Regardez le cadre !"
 msgstr "フレームを見て!"
 
-#: utils/free_games.py:866
+#: utils/free_games.py:873
 msgid "Écrivez une phrase drôle à dessiner :"
 msgstr "絵にする面白い文を書いてください:"
 
-#: utils/free_games.py:868
+#: utils/free_games.py:875
 msgid "Dessinez cette phrase :"
 msgstr "この文を絵にしてください:"
 
-#: utils/free_games.py:868
+#: utils/free_games.py:875
 msgid "J'ai fini"
 msgstr "できた"
 
-#: utils/free_games.py:870
+#: utils/free_games.py:877
 msgid "Que voyez-vous sur ce dessin ?"
 msgstr "この絵は何に見えますか?"
 
-#: utils/free_games.py:870
+#: utils/free_games.py:877
 msgid "Votre description"
 msgstr "あなたの説明"
 
-#: utils/free_games.py:878
+#: utils/free_games.py:885
 msgid "Vous êtes éliminé : gardez le secret !"
 msgstr "脱落しました。秘密は守って!"
 
-#: utils/free_games.py:879
+#: utils/free_games.py:886
 #, python-format
 msgid "Votre rôle : %(role)s"
 msgstr "あなたの役職:%(role)s"
 
-#: utils/free_games.py:884
+#: utils/free_games.py:891
 #, python-format
 msgid "Avec vous : %(names)s"
 msgstr "仲間:%(names)s"
 
-#: utils/free_games.py:888
+#: utils/free_games.py:895
 #, python-format
 msgid "%(name)s est : %(role)s"
 msgstr "%(name)sさんの役職:%(role)s"
 
-#: utils/free_games.py:889
+#: utils/free_games.py:896
 msgid "Fermez les yeux jusqu'au matin."
 msgstr "朝まで目を閉じてください。"
 
-#: utils/free_games.py:890
+#: utils/free_games.py:897
 msgid "Qui dévorer cette nuit ?"
 msgstr "今夜は誰を襲う?"
 
-#: utils/free_games.py:890
+#: utils/free_games.py:897
 msgid "De qui voulez-vous voir le rôle ?"
 msgstr "誰の役職を占いますか?"
 
-#: utils/free_games.py:890
+#: utils/free_games.py:897
 msgid "Qui protéger cette nuit ?"
 msgstr "今夜は誰を守る?"
 
-#: utils/free_games.py:891
+#: utils/free_games.py:898
 msgid "Qui soupçonnez-vous ? (votre choix reste secret)"
 msgstr "誰が怪しい?(選択は秘密です)"
 
-#: utils/free_games.py:899 utils/free_games.py:985
+#: utils/free_games.py:906 utils/free_games.py:991
 msgid "Débattez : qui est un loup-garou ?"
 msgstr "議論しましょう。人狼は誰?"
 
-#: utils/free_games.py:900
+#: utils/free_games.py:907
 msgid "En attente des autres..."
 msgstr "他の人を待っています…"
 
-#: utils/free_games.py:900
+#: utils/free_games.py:907
 msgid "Prêt à voter"
 msgstr "投票の準備OK"
 
-#: utils/free_games.py:902
+#: utils/free_games.py:909
 msgid "Qui éliminer ?"
 msgstr "誰を追放する?"
 
-#: utils/free_games.py:913 utils/game_screen.py:247
+#: utils/free_games.py:920 utils/game_screen.py:247
 #, python-format
 msgid "%(done)s / %(count)s ont répondu"
 msgstr "%(count)s人中%(done)s人が回答"
 
-#: utils/free_games.py:930
+#: utils/free_games.py:937
 #, python-format
 msgid "Encore en course : %(names)s"
 msgstr "残っている人:%(names)s"
 
-#: utils/free_games.py:932
+#: utils/free_games.py:939
 msgid "Touchez votre téléphone dès qu'il devient vert !"
 msgstr "画面が緑になったらすぐタップ!"
 
-#: utils/free_games.py:943
+#: utils/free_games.py:950
 msgid "Refusez les réponses fausses sur votre téléphone"
 msgstr "間違った答えをスマートフォンで選んでください"
 
-#: utils/free_games.py:945
+#: utils/free_games.py:952
 msgid "Inventez une fausse réponse"
 msgstr "うその答えを考えよう"
 
-#: utils/free_games.py:950
+#: utils/free_games.py:957
 msgid "Regardez votre mot secret"
 msgstr "秘密の言葉を確認"
 
-#: utils/free_games.py:950
+#: utils/free_games.py:957
 msgid "Écrivez votre indice"
 msgstr "ヒントを書こう"
 
-#: utils/free_games.py:957
+#: utils/free_games.py:964
 #, python-format
 msgid "%(name)s dessine..."
 msgstr "%(name)sさんが描いています…"
 
-#: utils/free_games.py:961
+#: utils/free_games.py:968
 #, python-format
 msgid "Lettres ratées : %(letters)s"
 msgstr "外れた文字:%(letters)s"
 
-#: utils/free_games.py:964
+#: utils/free_games.py:971
 msgid "fait deviner des mots à l'équipe rouge"
 msgstr "が赤チームに説明中"
 
-#: utils/free_games.py:964
+#: utils/free_games.py:971
 msgid "fait deviner des mots à l'équipe bleue"
 msgstr "が青チームに説明中"
 
-#: utils/free_games.py:965
+#: utils/free_games.py:972
 #, python-format
 msgid "Trouvés : %(count)s"
 msgstr "正解:%(count)s"
 
-#: utils/free_games.py:976
+#: utils/free_games.py:982
 msgid "Écrivez une phrase drôle"
 msgstr "面白い文を書こう"
 
-#: utils/free_games.py:976
+#: utils/free_games.py:982
 msgid "Dessinez la phrase reçue"
 msgstr "届いた文を絵にしよう"
 
-#: utils/free_games.py:976
+#: utils/free_games.py:982
 msgid "Décrivez le dessin reçu"
 msgstr "届いた絵を説明しよう"
 
-#: utils/free_games.py:979
+#: utils/free_games.py:985
 #, python-format
 msgid "En vie : %(names)s"
 msgstr "生存者:%(names)s"
 
-#: utils/free_games.py:981
+#: utils/free_games.py:987
 msgid "La nuit tombe sur le village..."
 msgstr "村に夜が訪れます…"
 
-#: utils/free_games.py:981
+#: utils/free_games.py:987
 msgid "Chacun fait son choix en secret sur son téléphone."
 msgstr "各自、スマートフォンでこっそり選びます。"
 
-#: utils/free_games.py:983
+#: utils/free_games.py:989
 msgid "Le jour se lève"
 msgstr "夜が明けました"
 
-#: utils/free_games.py:987
+#: utils/free_games.py:993
 msgid "Votez pour éliminer un suspect"
 msgstr "投票で容疑者を追放しよう"
 
-#: utils/free_games_screen.py:144
+#: utils/free_games_screen.py:147
 msgid "Regardez les émojis sur votre téléphone"
 msgstr "絵文字はスマートフォンで見てください"
 
@@ -12417,7 +12459,7 @@ msgstr "スライドショーが停止しています"
 msgid "Il devrait tourner à cette heure-ci. Relancez-le depuis l'accueil."
 msgstr "この時間帯は再生中のはずです。ホームから再開してください。"
 
-#: utils/health.py:100 web/workers.py:662
+#: utils/health.py:100 web/workers.py:634
 msgid "Problème de synchronisation"
 msgstr "同期の問題"
 
@@ -12721,7 +12763,7 @@ msgstr "フォトフレームの問題（電源、熱、ディスク）"
 msgid "Imports terminés"
 msgstr "完了したインポート"
 
-#: utils/notify.py:23 web/workers.py:1300
+#: utils/notify.py:23 web/workers.py:1272
 msgid "Médias impossibles à préparer"
 msgstr "準備できないメディア"
 
@@ -13096,23 +13138,23 @@ msgstr "名前入り誕生日"
 msgid "Rentrée"
 msgstr "新学期"
 
-#: web/core.py:963
+#: web/core.py:983
 msgid "Code d'invitation invalide."
 msgstr "招待コードが無効です。"
 
-#: web/core.py:969
+#: web/core.py:989
 msgid "Ce code d'invitation a expiré."
 msgstr "この招待コードの有効期限は切れています。"
 
-#: web/core.py:975
+#: web/core.py:995
 msgid "Vous êtes déjà autorisé. Envoyez-moi une photo !"
 msgstr "あなたはすでに認可されています。写真を送ってください！"
 
-#: web/core.py:977
+#: web/core.py:997
 msgid "Ce code d'invitation a déjà été utilisé."
 msgstr "この招待コードはすでに使用されています。"
 
-#: web/core.py:988
+#: web/core.py:1008
 #, python-format
 msgid ""
 "Félicitations %(name)s ! Vous pouvez maintenant envoyer des cartes "
@@ -13232,7 +13274,7 @@ msgid "Style enregistré : visible dès la photo suivante."
 msgstr "スタイルを保存しました：次の写真から反映されます。"
 
 #: web/routes_captions.py:112 web/routes_colorize.py:76
-#: web/routes_guests.py:597 web/routes_imports.py:846 web/routes_imports.py:855
+#: web/routes_guests.py:597 web/routes_imports.py:850 web/routes_imports.py:859
 #: web/routes_photos.py:285
 msgid "Photo introuvable."
 msgstr "写真が見つかりません。"
@@ -13310,13 +13352,13 @@ msgid ""
 "précédente est conservée."
 msgstr "イミッチ写真制限の値が無効です。以前の値が保持されます。"
 
-#: web/routes_config.py:253 web/routes_settings.py:549
+#: web/routes_config.py:253 web/routes_settings.py:550
 #, python-format
 msgid "Clé Google Drive non enregistrée : %(error)s"
 msgstr "Google Drive のキーが保存されませんでした：%(error)s"
 
-#: web/routes_config.py:281 web/routes_settings.py:364
-#: web/routes_settings.py:432 web/routes_settings.py:514
+#: web/routes_config.py:281 web/routes_settings.py:365
+#: web/routes_settings.py:433 web/routes_settings.py:515
 msgid "Réglages modifiés"
 msgstr "設定を変更"
 
@@ -13383,8 +13425,8 @@ msgstr "送信できません：%(error)s"
 msgid "Photo envoyée à %(count)s adresse(s)."
 msgstr "%(count)s件のアドレスに写真を送りました。"
 
-#: web/routes_family.py:26 web/routes_settings.py:421
-#: web/routes_settings.py:534 web/routes_system.py:320
+#: web/routes_family.py:26 web/routes_settings.py:422
+#: web/routes_settings.py:535 web/routes_system.py:320
 msgid "Liste invalide."
 msgstr "リストが無効です。"
 
@@ -13398,7 +13440,7 @@ msgid "Autre cadre"
 msgstr "他のフレーム"
 
 #: web/routes_frames.py:110 web/routes_frames.py:310 web/routes_guests.py:365
-#: web/routes_simple.py:102
+#: web/routes_simple.py:102 web/routes_slideshow.py:166
 msgid "Action inconnue."
 msgstr "アクションは不明。"
 
@@ -13457,7 +13499,7 @@ msgstr "完了しました。"
 msgid "Ce cadre a refusé la demande."
 msgstr "このフレームが要求を拒否しました。"
 
-#: web/routes_frames.py:405 web/routes_party.py:109 web/routes_settings.py:451
+#: web/routes_frames.py:405 web/routes_party.py:109 web/routes_settings.py:452
 msgid "Valeur invalide."
 msgstr "無効な値です。"
 
@@ -13542,11 +13584,11 @@ msgstr "ありがとうございます！%(count)s枚送信しました。まも
 msgid "%(count)s photo(s) d'invité"
 msgstr "ゲストの写真%(count)s枚"
 
-#: web/routes_guests.py:157 web/routes_imports.py:738
+#: web/routes_guests.py:157 web/routes_imports.py:742
 msgid "Nouvelle photo d'invité"
 msgstr "ゲストの新しい写真"
 
-#: web/routes_guests.py:157 web/routes_imports.py:738
+#: web/routes_guests.py:157 web/routes_imports.py:742
 #, python-format
 msgid "%(count)s photo(s) à valider sur le cadre."
 msgstr "フォトフレームで承認待ちの写真が %(count)s 枚あります。"
@@ -13734,7 +13776,7 @@ msgid "Ambiance « %(name)s » appliquée."
 msgstr "ムード「%(name)s」を適用しました。"
 
 #: web/routes_home.py:129 web/routes_playlists.py:94
-#: web/routes_slideshow.py:517
+#: web/routes_slideshow.py:559
 msgid "Disposition inconnue."
 msgstr "不明なレイアウトです。"
 
@@ -13810,7 +13852,7 @@ msgstr "カレンダーを保存しました。"
 msgid "Alerte de la maison"
 msgstr "家からのお知らせ"
 
-#: web/routes_homeassistant.py:101 web/routes_imports.py:786
+#: web/routes_homeassistant.py:101 web/routes_imports.py:790
 msgid "Port invalide."
 msgstr "ポートが無効です。"
 
@@ -13890,37 +13932,41 @@ msgstr "まずトークのエクスポートをアップロードしてくださ
 msgid "Import lancé : suivez-le dans la notification en bas de l'écran."
 msgstr "インポートを開始しました：画面下部の通知で進行状況を確認できます。"
 
-#: web/routes_imports.py:712
+#: web/routes_imports.py:692 web/routes_uploads.py:79
+msgid "Plus assez de place sur le cadre."
+msgstr "フレームの空き容量が足りません。"
+
+#: web/routes_imports.py:716
 #, python-format
 msgid "%(count)s fichier(s) reçu(s) : ils arrivent sur le cadre."
 msgstr "%(count)s件のファイルを受け取りました：まもなくフレームに表示されます。"
 
-#: web/routes_imports.py:794
+#: web/routes_imports.py:798
 msgid "Réglages de l'e-mail enregistrés."
 msgstr "メールの設定を保存しました。"
 
-#: web/routes_imports.py:806 web/routes_system.py:310
+#: web/routes_imports.py:810 web/routes_system.py:310
 #, python-format
 msgid "Connexion impossible : %(error)s"
 msgstr "接続できません：%(error)s"
 
-#: web/routes_imports.py:807
+#: web/routes_imports.py:811
 #, python-format
 msgid "Connexion réussie : %(count)s messages dans la boîte."
 msgstr "接続しました：メールボックスに%(count)s件のメッセージがあります。"
 
-#: web/routes_imports.py:815
+#: web/routes_imports.py:819
 msgid "Activez d'abord la réception par e-mail."
 msgstr "まずメール受信を有効にしてください。"
 
-#: web/routes_imports.py:820
+#: web/routes_imports.py:824
 #, python-format
 msgid ""
 "%(accepted)s photo(s) ajoutée(s), %(pending)s à valider, %(ignored)s "
 "ignorée(s)."
 msgstr "%(accepted)s枚追加、%(pending)s枚承認待ち、%(ignored)s枚無視しました。"
 
-#: web/routes_imports.py:858
+#: web/routes_imports.py:862
 msgid "Photo supprimée du cadre."
 msgstr "写真をフレームから削除しました。"
 
@@ -14025,7 +14071,7 @@ msgid ""
 " Forcer la mise à jour »."
 msgstr "潮汐データはまだありません。スライドショーが取得するか、「強制更新」を使ってください。"
 
-#: web/routes_media.py:74 web/routes_media.py:105 web/routes_settings.py:507
+#: web/routes_media.py:74 web/routes_media.py:105 web/routes_settings.py:508
 #: web/routes_storage.py:114
 msgid "Source inconnue."
 msgstr "不明なソースです。"
@@ -14617,33 +14663,33 @@ msgstr "プレビューが見つかりません。やり直してください。
 msgid "Photo ajoutée au cadre."
 msgstr "写真をフレームに追加しました。"
 
-#: web/routes_settings.py:339
+#: web/routes_settings.py:340
 msgid "Aucun réglage à enregistrer."
 msgstr "保存する設定がありません。"
 
-#: web/routes_settings.py:343
+#: web/routes_settings.py:344
 #, python-format
 msgid "Réglage inconnu : %(key)s"
 msgstr "不明な設定：%(key)s"
 
-#: web/routes_settings.py:347
+#: web/routes_settings.py:348
 #, python-format
 msgid "Valeur invalide pour « %(key)s »."
 msgstr "「%(key)s」の値が無効です。"
 
-#: web/routes_settings.py:456
+#: web/routes_settings.py:457
 msgid "Supprimé."
 msgstr "削除しました。"
 
-#: web/routes_settings.py:564
+#: web/routes_settings.py:565
 msgid "Ordinateur (pas un Raspberry Pi)"
 msgstr "パソコン（Raspberry Piではありません）"
 
-#: web/routes_settings.py:587
+#: web/routes_settings.py:588
 msgid "Réglages conseillés appliqués"
 msgstr "おすすめ設定を適用しました"
 
-#: web/routes_settings.py:589
+#: web/routes_settings.py:590
 #, python-format
 msgid "%(count)s réglage(s) adapté(s) au Raspberry Pi."
 msgstr "%(count)s件の設定をRaspberry Piに合わせました。"
@@ -14681,63 +14727,72 @@ msgstr "メッセージがフレームに表示されます。"
 msgid "Votre message sera lu par le cadre."
 msgstr "フレームがメッセージを再生します。"
 
-#: web/routes_slideshow.py:136
+#: web/routes_slideshow.py:172
+#, python-format
+msgid "Affichage forcé jusqu'à %(time)s."
+msgstr "%(time)s まで表示を続けます。"
+
+#: web/routes_slideshow.py:172
+msgid "Le cadre suit de nouveau ses horaires."
+msgstr "フレームは再び表示時間に従います。"
+
+#: web/routes_slideshow.py:182
 msgid "Diaporama mis en veille."
 msgstr "スライドショーをスリープにしました。"
 
-#: web/routes_slideshow.py:136
+#: web/routes_slideshow.py:182
 msgid "Diaporama réveillé."
 msgstr "スライドショーを再開しました。"
 
-#: web/routes_slideshow.py:387
+#: web/routes_slideshow.py:429
 #, python-format
 msgid "Résolution appliquée : %(width)sx%(height)s. Le diaporama a été redémarré."
 msgstr "適用される解像度: %(width)sx%(height)s。スライドショーを再開しました。"
 
-#: web/routes_slideshow.py:389
+#: web/routes_slideshow.py:431
 #, python-format
 msgid ""
 "Résolution appliquée : %(width)sx%(height)s. Le diaporama n'était pas en "
 "cours."
 msgstr "適用される解像度: %(width)sx%(height)s。スライドショーは進行中ではありませんでした。"
 
-#: web/routes_slideshow.py:480
+#: web/routes_slideshow.py:522
 msgid "Composition"
 msgstr "組み写真"
 
-#: web/routes_slideshow.py:491 web/routes_slideshow.py:496
+#: web/routes_slideshow.py:533 web/routes_slideshow.py:538
 msgid "Ordre invalide."
 msgstr "無効な順番です。"
 
-#: web/routes_slideshow.py:501
+#: web/routes_slideshow.py:543
 msgid "Nouvel ordre enregistré."
 msgstr "新しい順番を保存しました。"
 
-#: web/routes_slideshow.py:523
+#: web/routes_slideshow.py:565
 msgid "Disposition appliquée au diaporama."
 msgstr "レイアウトをスライドショーに適用しました。"
 
-#: web/routes_slideshow.py:553
+#: web/routes_slideshow.py:595
 msgid "Configuration enregistrée."
 msgstr "設定を保存しました。"
 
-#: web/routes_slideshow.py:566
+#: web/routes_slideshow.py:608
 msgid "Configuration activée."
 msgstr "設定を有効にしました。"
 
-#: web/routes_slideshow.py:575
+#: web/routes_slideshow.py:617
 msgid "Configuration supprimée."
 msgstr "設定を削除しました。"
 
-#: web/routes_slideshow.py:600
+#: web/routes_slideshow.py:642
 msgid "Mode inconnu."
 msgstr "不明なモードです。"
 
-#: web/routes_slideshow.py:609
+#: web/routes_slideshow.py:651
 msgid "Le cadre enchaîne maintenant toutes les vidéos."
 msgstr "フレームはすべての動画を続けて再生します。"
 
-#: web/routes_slideshow.py:610
+#: web/routes_slideshow.py:652
 msgid "Retour au diaporama photos et vidéos."
 msgstr "写真と動画のスライドショーに戻りました。"
 
@@ -15148,10 +15203,6 @@ msgstr "送信内容が正しくありません。"
 msgid "Ce type de fichier n'est pas pris en charge par le cadre."
 msgstr "この種類のファイルはフレームに対応していません。"
 
-#: web/routes_uploads.py:79
-msgid "Plus assez de place sur le cadre."
-msgstr "フレームの空き容量が足りません。"
-
 #: web/routes_uploads.py:81
 msgid "Envoi à reprendre."
 msgstr "送信を再開する必要があります。"
@@ -15185,123 +15236,123 @@ msgstr "音声コントロールサービスが無効になっています。"
 msgid "Erreur interne du serveur : %(error)s"
 msgstr "内部サーバー エラー: %(error)s"
 
-#: web/workers.py:175 web/workers.py:286 web/workers.py:381
+#: web/workers.py:147 web/workers.py:258 web/workers.py:353
 msgid "Import initial ignoré."
 msgstr "初期インポートは無視されました。"
 
-#: web/workers.py:188 web/workers.py:299
+#: web/workers.py:160 web/workers.py:271
 #, python-format
 msgid "Mise à jour auto. activée. Intervalle : %(hours)sh."
 msgstr "自動更新。活性化された。間隔: %(hours)sh。"
 
-#: web/workers.py:194
+#: web/workers.py:166
 msgid "Lancement du téléchargement..."
 msgstr "ダウンロードを開始しています..."
 
-#: web/workers.py:227 web/workers.py:320 web/workers.py:398
+#: web/workers.py:199 web/workers.py:292 web/workers.py:370
 msgid "Préparation des photos..."
 msgstr "写真を準備しています..."
 
-#: web/workers.py:243 web/workers.py:344
+#: web/workers.py:215 web/workers.py:316
 msgid "Mise à jour terminée. Redémarrage du diaporama..."
 msgstr "アップデートが完了しました。スライドショーを再開しています..."
 
-#: web/workers.py:248 web/workers.py:349 web/workers.py:417
+#: web/workers.py:220 web/workers.py:321 web/workers.py:389
 msgid "Dernière mise à jour réussie."
 msgstr "最後に成功した更新。"
 
-#: web/workers.py:251 web/workers.py:352 web/workers.py:419
+#: web/workers.py:223 web/workers.py:324 web/workers.py:391
 msgid "Mise à jour terminée avec avertissements/erreurs."
 msgstr "更新は完了しましたが、警告/エラーが発生しました。"
 
-#: web/workers.py:258
+#: web/workers.py:230
 msgid "Mise à jour automatique désactivée."
 msgstr "自動更新が無効になっています。"
 
-#: web/workers.py:305
+#: web/workers.py:277
 msgid "Lancement de l'import..."
 msgstr "インポートの開始..."
 
-#: web/workers.py:358
+#: web/workers.py:330
 msgid "Mise à jour automatique Samba désactivée."
 msgstr "Samba の自動更新が無効になっています。"
 
-#: web/workers.py:385
+#: web/workers.py:357
 msgid "Recherche de nouveautés..."
 msgstr "新着を確認中..."
 
-#: web/workers.py:422
+#: web/workers.py:394
 msgid "Aucune nouveauté."
 msgstr "新着はありません。"
 
-#: web/workers.py:428
+#: web/workers.py:400
 msgid "Mise à jour automatique Google Drive désactivée."
 msgstr "Google Drive の自動更新を無効にしました。"
 
-#: web/workers.py:600
+#: web/workers.py:572
 msgid "vous"
 msgstr "あなた"
 
-#: web/workers.py:611
+#: web/workers.py:583
 #, python-format
 msgid "Bienvenue à la maison, %(name)s !"
 msgstr "おかえりなさい、%(name)s！"
 
-#: web/workers.py:686
+#: web/workers.py:658
 #, python-format
 msgid "%(count)s photo(s) ajoutée(s) depuis %(source)s."
 msgstr "%(source)s から %(count)s 枚の写真を追加しました。"
 
-#: web/workers.py:973
+#: web/workers.py:945
 msgid "Sauvegarde automatique impossible"
 msgstr "自動バックアップに失敗しました"
 
-#: web/workers.py:1252
+#: web/workers.py:1224
 msgid "Diaporama instable"
 msgstr "スライドショーが不安定"
 
-#: web/workers.py:1252
+#: web/workers.py:1224
 #, python-format
 msgid "Il a dû être relancé %(count)s fois en une heure."
 msgstr "1時間に %(count)s 回再起動が必要でした。"
 
-#: web/workers.py:1301
+#: web/workers.py:1273
 #, python-format
 msgid ""
 "%(count)s média(s) n'ont pas pu être préparés malgré un nouvel essai "
 "cette nuit : %(names)s"
 msgstr "今夜再試行しましたが、%(count)s件のメディアを準備できませんでした：%(names)s"
 
-#: web/workers.py:1381
+#: web/workers.py:1353
 #, python-format
 msgid "l'anniversaire de mariage de %(name)s (%(years)s ans)"
 msgstr "%(name)sの結婚記念日（%(years)s年）"
 
-#: web/workers.py:1383
+#: web/workers.py:1355
 #, python-format
 msgid "l'anniversaire de %(name)s (%(years)s ans)"
 msgstr "%(name)sの誕生日（%(years)s歳）"
 
-#: web/workers.py:1383
+#: web/workers.py:1355
 #, python-format
 msgid "l'anniversaire de %(name)s"
 msgstr "%(name)sの誕生日"
 
-#: web/workers.py:1385
+#: web/workers.py:1357
 msgid "C'est aujourd'hui !"
 msgstr "今日です！"
 
-#: web/workers.py:1385
+#: web/workers.py:1357
 #, python-format
 msgid "Aujourd'hui, c'est %(what)s."
 msgstr "今日は%(what)sです。"
 
-#: web/workers.py:1386
+#: web/workers.py:1358
 #, python-format
 msgid "Anniversaire dans %(days)s jours"
 msgstr "あと%(days)s日で誕生日"
 
-#: web/workers.py:1387
+#: web/workers.py:1359
 #, python-format
 msgid ""
 "%(day)s, c'est %(what)s. Enregistrez un message vocal ou écrivez un mot "

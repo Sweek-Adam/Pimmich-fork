@@ -148,7 +148,7 @@ def media_reduce_api():
     items = [i for i in items if i in allowed]  # seulement des candidats (préparés, assez gros) : rien d'autre n'est touché
     if not items:
         return jsonify({"success": False, "message": _("Aucun média à réduire.")}), 400
-    night = not night_work.active_now(load_config())
+    night = night_work.quiet_now(load_config())
     result = space_saver.request(items, now_ok_for_videos=night)
     if result["videos_now"]:
         threading.Thread(target=space_saver.run_videos, args=(result["videos_now"],), daemon=True, name="reduce-videos").start()

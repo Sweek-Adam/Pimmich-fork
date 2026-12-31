@@ -38,6 +38,10 @@ const sections: Section[] = [
     { key: "screen_height_percent", label: () => t("Hauteur utile de l'écran"), type: "range", min: 10, max: 100, step: 1, unit: " %",
       help: () => t("Pour un écran dont le bas est caché par le cadre : les photos n'occupent que cette partie de la hauteur.") },
   ] },
+  { title: () => t("Heures d'affichage"), icon: "fa-clock", fields: [
+    { key: "schedule_enabled", label: () => t("Suivre les heures d'affichage"), type: "toggle",
+      help: () => t("Décoché : le cadre reste allumé jour et nuit. Les travaux lourds (grosses vidéos, sauvegarde) se font quand même pendant les heures d'extinction ci-dessous. Pour l'allumer une seule fois en dehors des heures, utilisez « Forcer l'affichage » sur l'accueil.") },
+  ] },
   { title: () => t("Horaires Semaine (Lun-Ven)"), icon: "fa-calendar-week", fields: [
     { key: "active_start_weekday", label: () => t("Allumage :"), type: "time" },
     { key: "active_end_weekday", label: () => t("Extinction :"), type: "time" },
@@ -51,7 +55,7 @@ const sections: Section[] = [
     { key: "dim_start", label: () => t("À partir de :"), type: "timeOrSunset", showIf: (v) => !!v.dim_enabled,
       options: () => [{ value: "time", label: t("Une heure précise") }, { value: "sunset", label: t("Le coucher du soleil") }] },
     { key: "dim_level", label: () => t("Luminosité du soir :"), type: "range", min: 10, max: 90, step: 5, unit: " %", showIf: (v) => !!v.dim_enabled },
-    { key: "night_mode", label: () => t("En dehors des heures d'affichage :"), type: "select",
+    { key: "night_mode", label: () => t("En dehors des heures d'affichage :"), type: "select", showIf: (v) => v.schedule_enabled !== false,
       options: () => [{ value: "off", label: t("Écran éteint") }, { value: "clock", label: t("Horloge de nuit (l'heure seule, en couleur douce)") }] },
     { key: "night_brightness", label: () => t("Luminosité :"), type: "range", min: 5, max: 100, step: 5, unit: " %", showIf: (v) => v.night_mode === "clock" },
     { key: "night_color", label: () => t("Couleur :"), type: "select", showIf: (v) => v.night_mode === "clock",

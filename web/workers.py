@@ -16,6 +16,12 @@ _samba_first_run_skipped = False
 _gdrive_first_run_skipped = False
 
 
+def scheduled_now(config):
+    """Les horaires demandent-ils l'affichage maintenant (sans tenir compte d'un affichage forcé) ?"""
+    from utils import night_work
+    return not config.get("schedule_enabled", True) or night_work.in_hours(config)
+
+
 def schedule_worker():
     """
     Thread en arrière-plan qui gère le démarrage et l'arrêt du diaporama
@@ -52,29 +58,12 @@ def schedule_worker():
             except Exception as e:
                 logger.error(f"❌ Échec du forçage de la résolution au démarrage : {e}")
         
-        # Calcul des heures actives selon le jour (Semaine vs Weekend)
-        now = datetime.now()
-        is_weekend = now.weekday() >= 5 # 5=Samedi, 6=Dimanche
-        
-        if is_weekend:
-            start_str = config.get("active_start_weekend", config.get("active_start", "07:00"))
-            end_str = config.get("active_end_weekend", config.get("active_end", "23:00"))
-        else:
-            start_str = config.get("active_start_weekday", config.get("active_start", "07:00"))
-            end_str = config.get("active_end_weekday", config.get("active_end", "22:00"))
-
-        now_time = now.time()
-        start_time = datetime.strptime(start_str, "%H:%M").time()
-        end_time = datetime.strptime(end_str, "%H:%M").time()
-        in_schedule_at_boot = (start_time <= end_time and start_time <= now_time <= end_time) or \
-                              (start_time > end_time and (now_time >= start_time or now_time <= end_time))
-        
-        from utils import clock_sync
-        if not clock_sync.trusted():  # démarrage sans Internet : l'heure peut dater du dernier arrêt
-            logger.info("📅 Heure pas encore synchronisée (pas d'Internet ?) : le diaporama démarre quand même.")
-            in_schedule_at_boot = True
+        # Mis en veille à la main puis application relancée (mise à jour) : il reste en veille.
+        # Raspberry Pi tout juste allumé : il s'affiche, c'est ce qu'on attend en le branchant.
+        asleep = config.get("manual_override") == "stop" and time.time() - psutil.boot_time() > 600
+        in_schedule_at_boot = is_active_hours(config) and not asleep
         if in_schedule_at_boot:
-            logger.info(f"📅 Entre {start_str} et {end_str} = Heures actives au démarrage, lancement du diaporama.")
+            logger.info("📅 Heures actives au démarrage, lancement du diaporama.")
             start_slideshow()
     except Exception as e:
         logger.error(f"❌ Erreur critique dans la séquence de démarrage : {e}", exc_info=True)
@@ -83,32 +72,14 @@ def schedule_worker():
     while True:
         try:
             config = load_config()
-            
-            now = datetime.now()
-            is_weekend = now.weekday() >= 5
-            
-            if is_weekend:
-                start_str = config.get("active_start_weekend", config.get("active_start", "07:00"))
-                end_str = config.get("active_end_weekend", config.get("active_end", "23:00"))
-            else:
-                start_str = config.get("active_start_weekday", config.get("active_start", "07:00"))
-                end_str = config.get("active_end_weekday", config.get("active_end", "22:00"))
-
-            now_time = now.time()
-            start_time = datetime.strptime(start_str, "%H:%M").time()
-            end_time = datetime.strptime(end_str, "%H:%M").time()
-
-            if start_time <= end_time:
-                in_schedule = start_time <= now_time <= end_time
-            else:
-                in_schedule = now_time >= start_time or now_time <= end_time
-            from utils import clock_sync
-            if not clock_sync.trusted():
-                in_schedule = True  # heure pas encore synchronisée : on affiche plutôt que de rester éteint par erreur
+            in_schedule = scheduled_now(config)
 
             # Réinitialiser l'override manuel si on change de plage horaire (ex: passage de nuit à jour)
             if last_schedule_state is not None and last_schedule_state != in_schedule:
                 logger.info(f"📅 Changement de planning détecté, réinitialisation de l'override manuel.")
+                config = dict(config)
+                if config.get("manual_override") == "stop":
+                    config.pop("display_forced_until", None)  # mis en veille depuis : l'affichage n'est plus forcé
                 config['manual_override'] = None
                 save_config(config)
             
@@ -116,15 +87,16 @@ def schedule_worker():
             restart_after_imports()  # filet de sécurité : redémarrage reporté pendant un import terminé sans préparation
             manual_override = config.get('manual_override')
             slideshow_is_running = is_slideshow_running()
+            wanted = in_schedule or is_active_hours(config)  # affichage forcé : même en dehors des heures
 
             from utils import night
             night_clock = night.clock_at_night(config)  # la nuit, le diaporama affiche une horloge au lieu de s'arrêter
             # Arrêt auto : uniquement si pas d'override "start"
-            if not in_schedule and slideshow_is_running and manual_override != "start" and not night_clock:
+            if not wanted and slideshow_is_running and manual_override != "start" and not night_clock:
                 logger.info("📅 Heure inactive détectée et diaporama en cours. Arrêt...")
                 stop_slideshow()
             # Démarrage auto : uniquement si pas d'override "stop"
-            elif (in_schedule or night_clock) and not slideshow_is_running and manual_override != "stop":
+            elif (wanted or night_clock) and not slideshow_is_running and manual_override != "stop":
                 logger.info("📅 Heure active mais le diaporama est arrêté. Séquence de démarrage...")
                 # 1. On s'assure que l'écran est allumé (via DPMS si pas de prise)
                 set_display_power(on=True)
@@ -668,7 +640,7 @@ def notify_frame_problems():
     config = load_config()
     if not notify.wants(config, "health"):
         return
-    items = health.checks(dict(config, _active_hours=is_active_hours(config)), is_slideshow_running(), True)
+    items = health.checks(dict(config, _active_hours=is_display_expected(config)), is_slideshow_running(), True)
     today = datetime.now().strftime("%Y-%m-%d")
     for item in items:
         if item.get("level") != "error":
@@ -962,7 +934,7 @@ def auto_backup_worker():
         try:
             config = load_config()
             state = auto_backup.load_state()
-            if auto_backup.due(config, state, night_work.active_now(config)):
+            if auto_backup.due(config, state, not night_work.quiet_now(config)):
                 wanted = auto_backup.settings(config)
                 logger.info("[Sauvegarde] Sauvegarde complète automatique de la semaine...")
                 with app.app_context():
@@ -1039,7 +1011,7 @@ def motion_worker():
                     logger.warning(f"[Mouvement] GPIO {wanted[1]} : {e}")
                 motion_sensor.STATE.update(pin=None, error=str(e))
                 watcher.pin = None
-            active = watcher.pin is not None and is_slideshow_running() and is_active_hours(config)
+            active = watcher.pin is not None and is_slideshow_running() and is_active_hours(config) and not night_work.forced(config)
             reload_at = now + 5
         if watcher.pin is None:
             if idle.off:  # capteur désactivé alors que l'écran était éteint par lui : on le rallume
@@ -1306,7 +1278,7 @@ def night_work_worker():
         try:
             config = load_config()
             busy = any(i.get("active") for i in import_progress.snapshot())
-            if not busy and not night_work.active_now(config):
+            if not busy and night_work.quiet_now(config):
                 width, height = int(config.get("display_width", 1920)), int(config.get("display_height", 1080))
                 done = night_work.run_once(config, width, height, notify=tell)
                 if done["heavy"] or done["retried"]:
@@ -1326,10 +1298,10 @@ def auto_captions_worker():
         try:
             config = load_config()
             night = datetime.now().strftime("%Y-%m-%d")
-            if config.get("auto_captions_enabled") and not night_work.active_now(config) and last_night != night:
+            if config.get("auto_captions_enabled") and night_work.quiet_now(config) and last_night != night:
                 last_night = night
                 from web.routes_auto_captions import run_batch
-                count = run_batch(config, stop=lambda: night_work.active_now(load_config()))
+                count = run_batch(config, stop=lambda: not night_work.quiet_now(load_config()))
                 logger.info(f"[Légendes] {count} photo(s) traitée(s) cette nuit")
         except Exception as e:
             logger.warning(f"[Légendes] {e}")

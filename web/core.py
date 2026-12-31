@@ -1084,8 +1084,14 @@ def get_cpu_temperature():
     return None # Valeur par défaut si toutes les méthodes échouent
 
 
+def is_display_expected(config):
+    """Le diaporama devrait-il tourner maintenant ? (non si quelqu'un l'a mis en veille)"""
+    return is_active_hours(config) and config.get("manual_override") != "stop"
+
+
 def is_active_hours(config, now=None):
-    """Vrai si l'heure actuelle est dans la plage d'affichage du diaporama (semaine / week-end).
+    """Vrai si l'heure actuelle est dans la plage d'affichage du diaporama (semaine / week-end), si l'affichage est forcé
+    ou si les horaires sont désactivés.
     Heure pas encore synchronisée (démarrage sans Internet) : toujours vrai, pour ne pas rester éteint par erreur."""
     from utils import night_work
     return night_work.active_now(config, now)

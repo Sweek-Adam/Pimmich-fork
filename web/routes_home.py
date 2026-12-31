@@ -32,7 +32,7 @@ def _translated(items):
 @login_required
 def health_api():
     config = dict(load_config())
-    config["_active_hours"] = is_active_hours(config)
+    config["_active_hours"] = is_display_expected(config)
     workers = {"Immich": immich_status_manager.get_status().get("status_message"),
                "Samba": samba_status_manager.get_status().get("status_message"),
                "Google Drive": gdrive_status_manager.get_status().get("status_message")}

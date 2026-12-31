@@ -224,6 +224,23 @@ def set_display_power(on=True):
         return set_software_display_power(on)
 
 
+def wake_output():
+    """Rallume la sortie vidéo si elle est éteinte : sans elle, le diaporama s'arrête aussitôt lancé. Vrai si elle l'était."""
+    from utils.platform_info import desktop
+    if desktop():
+        return False
+    try:
+        result = subprocess.run(["swaymsg", "-t", "get_outputs", "-r"], timeout=5, capture_output=True, text=True)
+        outputs = json.loads(result.stdout or "[]")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+    if not outputs or any(o.get("active") and o.get("power", o.get("dpms", True)) for o in outputs):
+        return False
+    set_software_display_power(True)
+    time.sleep(2)  # le temps que l'écran se stabilise
+    return True
+
+
 def set_software_display_power(on=True):
     """Active/désactive DPMS via wlr-randr/swaymsg."""
     from utils.platform_info import desktop

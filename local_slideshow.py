@@ -768,33 +768,9 @@ def perform_transition(screen, old_image_surface, new_image_path, duration, scre
 
 # Vérifie si on est dans les heures actives
 def is_within_active_hours(config):
-    from utils import clock_sync
-    if not clock_sync.trusted():
-        return True  # heure pas encore synchronisée (démarrage sans Internet) : on affiche les photos
-    now = datetime.now()
-    try:
-        if now.weekday() >= 5:
-            start = config.get("active_start_weekend", config.get("active_start", "07:00"))
-            end = config.get("active_end_weekend", config.get("active_end", "22:00"))
-        else:
-            start = config.get("active_start_weekday", config.get("active_start", "07:00"))
-            end = config.get("active_end_weekday", config.get("active_end", "22:00"))
-            
-        start_time = datetime.strptime(start, "%H:%M").time()
-        end_time = datetime.strptime(end, "%H:%M").time()
-        now_time = now.time()
-    except Exception as e:
-        logger.info(f"Erreur format horaire : {e}")
-        return True
-
-    if start_time <= end_time:
-        return start_time <= now_time <= end_time
-    else:
-        return now_time >= start_time or now_time <= end_time
-
-
-
-
+    """Montrer les photos (et non l'horloge de nuit) : heures d'affichage, horaires désactivés, ou affichage demandé à la main."""
+    from utils import night_work
+    return config.get("manual_override") == "start" or night_work.active_now(config)
 
 
 def draw_pause_icon(screen, screen_width, screen_height):
@@ -3202,7 +3178,7 @@ def start_slideshow():
             # Nuit : horloge discrète (si choisie) au lieu des photos ; soir : luminosité réduite
             if not is_within_active_hours(config):
                 from utils import night
-                if night.clock_at_night(config) and config.get("manual_override") != "start":
+                if night.clock_at_night(config):
                     run_night_clock(screen, SCREEN_WIDTH, SCREEN_HEIGHT, config)
                     previous_photo_surface = None
                     continue

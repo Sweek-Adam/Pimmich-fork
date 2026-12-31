@@ -18,7 +18,8 @@ interface HistoryEvent { id: string; at: number; text: string; who: string; undo
 
 const router = useRouter();
 const fresh = unseen();
-const status = ref<{ running: boolean; paused: boolean }>({ running: false, paused: false });
+interface Status { running: boolean; paused: boolean; schedule?: boolean; forced_until?: number | null }
+const status = ref<Status>({ running: false, paused: false });
 const photo = ref<string | null>(null);
 const health = ref<Health[]>([]);
 const setup = ref<{ steps: Step[]; dismissed: boolean; done: number } | null>(null);
@@ -36,7 +37,7 @@ const setupLeft = computed(() => setup.value?.steps.filter((s) => !s.done) ?? []
 
 async function refreshNow() {
   const [s, current, queue] = await Promise.allSettled([
-    get<{ running: boolean; paused: boolean }>("/api/slideshow/status"),
+    get<Status>("/api/slideshow/status"),
     get<{ current_photo: string | null }>("/current_photo_status"),
     get<{ upcoming: QueueItem[] }>("/api/slideshow/queue"),
   ]);
@@ -80,6 +81,15 @@ async function control(action: "previous" | "next" | "toggle_pause" | "toggle_sl
   busy.value = false;
   document.dispatchEvent(new Event("pimmich:status"));
   window.setTimeout(refreshNow, action === "toggle_sleep" ? 2500 : 800);
+}
+
+async function force(on: boolean) {
+  busy.value = true;
+  await run(() => post("/api/slideshow/force", { on }));
+  busy.value = false;
+  document.dispatchEvent(new Event("pimmich:status"));
+  await refreshNow();
+  window.setTimeout(refreshNow, 2500);
 }
 
 async function setMediaMode(mode: string) {
@@ -162,6 +172,13 @@ onUnmounted(() => window.clearInterval(timer));
           <i class="fas fa-moon"></i>{{ status.running ? t("Mettre en veille") : t("Allumer le cadre") }}</button>
         <button v-if="boot.admin" class="btn danger" type="button" :title="t('Éteindre le Raspberry Pi')" @click="shutdown">
           <i class="fas fa-power-off"></i>{{ t("Éteindre") }}</button>
+      </div>
+      <div v-if="status.schedule" class="force" :class="{ on: status.forced_until }">
+        <span class="small">{{ status.forced_until
+          ? t("Affichage forcé jusqu'à {time}, puis retour aux heures d'affichage.", { time: new Date(status.forced_until * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) })
+          : t("Allumer le cadre et le garder allumé, même en dehors des heures d'affichage.") }}</span>
+        <button class="btn" type="button" :disabled="busy" @click="force(!status.forced_until)">
+          <i class="fas" :class="status.forced_until ? 'fa-clock' : 'fa-bolt'"></i>{{ status.forced_until ? t("Reprendre les horaires") : t("Forcer l'affichage") }}</button>
       </div>
       <div class="modes">
         <button type="button" class="mode" :class="{ on: media.mode !== 'videos' }" @click="setMediaMode('all')">
@@ -256,6 +273,8 @@ onUnmounted(() => window.clearInterval(timer));
 </template>
 
 <style scoped>
+.force { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.7rem 1rem; border-top: 1px solid var(--border); }
+.force span { flex: 1 1 220px; }
 .home { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
 .wide { grid-column: 1 / -1; }
 .side { display: grid; gap: 1rem; }

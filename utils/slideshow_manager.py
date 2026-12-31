@@ -8,7 +8,7 @@ import logging
 from pathlib import Path
 from logging.handlers import RotatingFileHandler
 
-from .display_manager import set_display_power
+from .display_manager import set_display_power, wake_output
 from .config_manager import load_config
 from utils.platform_info import tmp_path
 
@@ -155,6 +155,8 @@ def start_slideshow():
         return
 
     # ✅ ÉTAPE 3 : Préparer l'environnement
+    if wake_output():
+        logger.info("📟 L'écran était éteint : rallumé avant de lancer le diaporama")
     python_executable = sys.executable
 
     # ✅ ÉTAPE 4 : Lance le diaporama (méthode simple et fiable)
