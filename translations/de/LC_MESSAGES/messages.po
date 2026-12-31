@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 11:43+0100\n"
+"POT-Creation-Date: 2026-12-31 12:32+0100\n"
 "PO-Revision-Date: 2026-05-16 23:18+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -8138,37 +8138,49 @@ msgstr ""
 msgid "Tester la connexion Samba"
 msgstr "Samba-Verbindung testen"
 
+#: frontend/src/views/StatsView.vue:45
+msgid "Remettre à zéro les vues et les réactions de toutes les images ?"
+msgstr "Aufrufe und Reaktionen aller Bilder zurücksetzen?"
+
 #: frontend/src/views/StatsView.vue:46
+msgid "Remettre à zéro les vues de toutes les images ?"
+msgstr "Aufrufe aller Bilder zurücksetzen?"
+
+#: frontend/src/views/StatsView.vue:46
+msgid "Effacer les réactions de toutes les images ?"
+msgstr "Reaktionen aller Bilder löschen?"
+
+#: frontend/src/views/StatsView.vue:63
 #: templates/configure/tab_stats.html.jinja:5
 msgid "photos et vidéos"
 msgstr "Fotos und Videos"
 
-#: frontend/src/views/StatsView.vue:47
+#: frontend/src/views/StatsView.vue:64
 #: templates/configure/tab_stats.html.jinja:6
 msgid "affichages comptés"
 msgstr "gezählte Anzeigen"
 
-#: frontend/src/views/StatsView.vue:48
+#: frontend/src/views/StatsView.vue:65
 #: templates/configure/tab_stats.html.jinja:7
 msgid "photos déjà vues"
 msgstr "bereits gezeigte Fotos"
 
-#: frontend/src/views/StatsView.vue:54
+#: frontend/src/views/StatsView.vue:71
 #: templates/configure/tab_stats.html.jinja:10
 msgid "Répartition par source"
 msgstr "Verteilung nach Quelle"
 
-#: frontend/src/views/StatsView.vue:67
+#: frontend/src/views/StatsView.vue:84
 #: templates/configure/tab_stats.html.jinja:11
 msgid "Affichages par jour (14 jours)"
 msgstr "Anzeigen pro Tag (14 Tage)"
 
-#: frontend/src/views/StatsView.vue:78
+#: frontend/src/views/StatsView.vue:95
 #: templates/configure/tab_stats.html.jinja:13
 msgid "Les plus vues"
 msgstr "Am häufigsten gezeigt"
 
-#: frontend/src/views/StatsView.vue:79
+#: frontend/src/views/StatsView.vue:96
 msgid ""
 "Le nombre d'affichages de chaque image est dans la bibliothèque, avec un "
 "tri par affichages."
@@ -8176,27 +8188,27 @@ msgstr ""
 "Wie oft jedes Bild gezeigt wurde, steht in der Bibliothek, mit Sortierung"
 " nach Anzeigen."
 
-#: frontend/src/views/StatsView.vue:80
+#: frontend/src/views/StatsView.vue:97
 msgid "Ouvrir la bibliothèque"
 msgstr "Bibliothek öffnen"
 
-#: frontend/src/views/StatsView.vue:81 frontend/src/views/StatsView.vue:90
+#: frontend/src/views/StatsView.vue:98 frontend/src/views/StatsView.vue:107
 #: templates/configure/tab_stats.html.jinja:32
 msgid "Pas encore de données."
 msgstr "Noch keine Daten."
 
-#: frontend/src/views/StatsView.vue:84
+#: frontend/src/views/StatsView.vue:101
 #: templates/configure/tab_stats.html.jinja:32
 #, python-brace-format
 msgid "{n} fois"
 msgstr "{n}×"
 
-#: frontend/src/views/StatsView.vue:89
+#: frontend/src/views/StatsView.vue:106
 #: templates/configure/tab_stats.html.jinja:15
 msgid "Les plus aimées par les invités"
 msgstr "Lieblinge der Gäste"
 
-#: frontend/src/views/StatsView.vue:95
+#: frontend/src/views/StatsView.vue:112
 #: templates/configure/tab_stats.html.jinja:17
 msgid ""
 "Les affichages sont comptés depuis la mise en place de cette fonction ; "
@@ -8204,6 +8216,26 @@ msgid ""
 msgstr ""
 "Anzeigen werden seit Einführung dieser Funktion gezählt und alle 30 "
 "Minuten aktualisiert."
+
+#: frontend/src/views/StatsView.vue:116 frontend/src/views/StatsView.vue:122
+msgid "Remettre à zéro"
+msgstr "Zurücksetzen"
+
+#: frontend/src/views/StatsView.vue:117
+msgid ""
+"Pour toutes les images. Les photos, les favoris et le graphique par jour "
+"ne changent pas. En cas d'erreur : « Annuler » sur la page d'accueil."
+msgstr ""
+"Für alle Bilder. Fotos, Favoriten und das Tagesdiagramm bleiben "
+"unverändert. Bei einem Versehen: „Abbrechen“ auf der Startseite."
+
+#: frontend/src/views/StatsView.vue:119
+msgid "Nombre de vues"
+msgstr "Anzahl der Aufrufe"
+
+#: frontend/src/views/StatsView.vue:120
+msgid "Réactions"
+msgstr "Reaktionen"
 
 #: frontend/src/views/TelegramView.vue:20
 #: templates/configure/tab_telegram.html.jinja:4
@@ -14315,11 +14347,11 @@ msgstr "Die Gästeseite ist aus dem Internet nicht mehr erreichbar."
 msgid "Nouveau lien créé : l'ancien ne fonctionne plus."
 msgstr "Neuer Link erstellt: Der alte funktioniert nicht mehr."
 
-#: web/routes_history.py:78
+#: web/routes_history.py:86
 msgid "Rien à annuler."
 msgstr "Nichts rückgängig zu machen."
 
-#: web/routes_history.py:79
+#: web/routes_history.py:87
 #, python-format
 msgid "Annulé : %(action)s"
 msgstr "Rückgängig gemacht: %(action)s"
@@ -15217,6 +15249,22 @@ msgid ""
 msgstr ""
 "Sprach-Erinnerung gespeichert (%(seconds)s s): Sie wird abgespielt, wenn "
 "das Foto auf dem Rahmen erscheint."
+
+#: web/routes_playlists.py:450
+msgid "Choisissez ce qu'il faut remettre à zéro."
+msgstr "Wählen Sie, was zurückgesetzt werden soll."
+
+#: web/routes_playlists.py:452
+msgid "Vues et réactions remises à zéro"
+msgstr "Aufrufe und Reaktionen zurückgesetzt"
+
+#: web/routes_playlists.py:452
+msgid "Vues remises à zéro"
+msgstr "Aufrufe zurückgesetzt"
+
+#: web/routes_playlists.py:452
+msgid "Réactions remises à zéro"
+msgstr "Reaktionen zurückgesetzt"
 
 #: web/routes_quotes.py:52
 msgid "Citation du jour enregistrée."

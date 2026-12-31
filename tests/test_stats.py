@@ -74,3 +74,26 @@ def test_reset_views_and_reactions(monkeypatch, tmp_path):
     monkeypatch.setattr(history.time, "time", lambda now=time.time(): now + 60)
     history.displayed("prepared/usb/a.jpg")
     assert stats.collect() == 1 and stats.per_image()["views"] == {"usb/a.jpg": 1} and stats.per_image()["since"] == today
+
+
+def test_reset_api_and_undo(admin_client, user_client, monkeypatch, tmp_path):
+    from utils import reactions
+    monkeypatch.setattr(history, "DISPLAYED", tmp_path / "displayed.json")
+    monkeypatch.setattr(history, "STORE", tmp_path / "history.json")
+    monkeypatch.setattr(history, "UNDO_DIR", tmp_path / "undo")
+    monkeypatch.setattr(stats, "STORE", tmp_path / "views.json")
+    monkeypatch.setattr(reactions, "STORE", tmp_path / "reactions.json")
+    monkeypatch.setattr(reactions, "EVENT_FILE", tmp_path / "event.json")
+    stats.STORE.write_text('{"photos": {"usb/a.jpg": 9}, "days": {"2026-10-11": 9}, "until": 5}')
+    reactions.add("prepared/usb/a.jpg", "love")
+    assert user_client.post("/api/stats/reset", json={"views": True}).status_code == 403
+    assert admin_client.post("/api/stats/reset", json={}).status_code == 400
+    assert admin_client.post("/api/stats/reset", json={"views": True}).status_code == 200
+    assert stats.per_image()["views"] == {} and reactions.counts("prepared/usb/a.jpg") == {"love": 1}  # vues seulement
+    assert admin_client.post("/api/history/undo").status_code == 200
+    assert stats.per_image()["views"] == {"usb/a.jpg": 9} and stats.per_image()["since"] == "2026-10-11"
+    assert admin_client.post("/api/stats/reset", json={"views": True, "reactions": True}).status_code == 200
+    assert reactions.most_loved() == []
+    reactions.add("prepared/usb/a.jpg", "love")  # reçue entre-temps : gardée après l'annulation
+    assert admin_client.post("/api/history/undo").status_code == 200
+    assert reactions.counts("prepared/usb/a.jpg") == {"love": 2} and stats.per_image()["views"] == {"usb/a.jpg": 9}

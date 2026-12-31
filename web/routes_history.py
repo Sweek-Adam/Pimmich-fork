@@ -51,7 +51,15 @@ def _restore_message(data):
         restart_slideshow_for_update()
 
 
-history.UNDO_HANDLERS.update(restore_config=_restore_config, delete_playlist=_delete_playlist, restore_playlist=_restore_playlist,
+def _restore_stats(data):
+    from utils import reactions, stats
+    if (data or {}).get("views"):
+        stats.restore(data["views"])
+    if (data or {}).get("reactions"):
+        reactions.restore(data["reactions"])
+
+
+history.UNDO_HANDLERS.update(restore_stats=_restore_stats, restore_config=_restore_config, delete_playlist=_delete_playlist, restore_playlist=_restore_playlist,
                              delete_message=_delete_message, restore_message=_restore_message)
 
 

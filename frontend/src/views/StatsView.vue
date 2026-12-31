@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { get } from "../api";
+import { get, post } from "../api";
 import { currentLang, t } from "../i18n";
+import { run } from "../toast";
 
 interface Thumb { thumb: string; views?: number; reactions?: number }
 interface Stats {
@@ -28,13 +29,29 @@ const total = computed(() => sources.value.reduce((n, s) => n + s.count, 0));
 const maxDay = computed(() => Math.max(1, ...(stats.value?.per_day ?? []).map((d) => d.views)));
 const dayLabel = (day: string) => new Date(day).toLocaleDateString(currentLang(), { day: "numeric", month: "short" });
 
-onMounted(async () => {
+const resetViews = ref(true);
+const resetReactions = ref(true);
+const busy = ref(false);
+
+async function load() {
   try {
     stats.value = await get<Stats>("/api/stats/photos");
   } catch (e) {
     error.value = (e as Error).message;
   }
-});
+}
+
+async function reset() {
+  const question = resetViews.value && resetReactions.value ? t("Remettre à zéro les vues et les réactions de toutes les images ?")
+    : resetViews.value ? t("Remettre à zéro les vues de toutes les images ?") : t("Effacer les réactions de toutes les images ?");
+  if (!window.confirm(question)) return;
+  busy.value = true;
+  const done = await run(() => post<{ message?: string }>("/api/stats/reset", { views: resetViews.value, reactions: resetReactions.value }));
+  if (done) await load();
+  busy.value = false;
+}
+
+onMounted(load);
 </script>
 
 <template>
@@ -94,6 +111,17 @@ onMounted(async () => {
       </div>
       <p class="small muted" style="margin-top: .8rem">{{ t("Les affichages sont comptés depuis la mise en place de cette fonction ; ils sont mis à jour toutes les 30 minutes.") }}</p>
     </section>
+
+    <section class="card">
+      <div class="card-head"><h2><i class="fas fa-undo"></i>{{ t("Remettre à zéro") }}</h2></div>
+      <p class="small muted">{{ t("Pour toutes les images. Les photos, les favoris et le graphique par jour ne changent pas. En cas d'erreur : « Annuler » sur la page d'accueil.") }}</p>
+      <div class="reset">
+        <label><input v-model="resetViews" type="checkbox"> {{ t("Nombre de vues") }}</label>
+        <label><input v-model="resetReactions" type="checkbox"> {{ t("Réactions") }}</label>
+        <button class="btn danger" type="button" :disabled="busy || (!resetViews && !resetReactions)" @click="reset">
+          <i class="fas fa-undo"></i>{{ t("Remettre à zéro") }}</button>
+      </div>
+    </section>
   </template>
 </template>
 
@@ -110,6 +138,8 @@ onMounted(async () => {
 .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; min-width: 0; }
 .bar span { width: 100%; background: var(--accent); border-radius: 6px 6px 2px 2px; min-height: 2px; }
 .bar small { font-size: .62rem; color: var(--muted); white-space: nowrap; overflow: hidden; max-width: 100%; }
+.reset { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: .8rem; }
+.reset label { display: flex; align-items: center; gap: .4rem; }
 .fig { margin: 0; position: relative; }
 .fig figcaption { position: absolute; right: 6px; bottom: 6px; background: rgba(0, 0, 0, .65); color: #fff; font-size: .72rem; padding: 1px 7px; border-radius: 999px; }
 </style>

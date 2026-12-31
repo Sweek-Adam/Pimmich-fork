@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 11:43+0100\n"
+"POT-Creation-Date: 2026-12-31 12:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7653,67 +7653,97 @@ msgstr ""
 msgid "Tester la connexion Samba"
 msgstr ""
 
+#: frontend/src/views/StatsView.vue:45
+msgid "Remettre à zéro les vues et les réactions de toutes les images ?"
+msgstr ""
+
 #: frontend/src/views/StatsView.vue:46
+msgid "Remettre à zéro les vues de toutes les images ?"
+msgstr ""
+
+#: frontend/src/views/StatsView.vue:46
+msgid "Effacer les réactions de toutes les images ?"
+msgstr ""
+
+#: frontend/src/views/StatsView.vue:63
 #: templates/configure/tab_stats.html.jinja:5
 msgid "photos et vidéos"
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:47
+#: frontend/src/views/StatsView.vue:64
 #: templates/configure/tab_stats.html.jinja:6
 msgid "affichages comptés"
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:48
+#: frontend/src/views/StatsView.vue:65
 #: templates/configure/tab_stats.html.jinja:7
 msgid "photos déjà vues"
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:54
+#: frontend/src/views/StatsView.vue:71
 #: templates/configure/tab_stats.html.jinja:10
 msgid "Répartition par source"
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:67
+#: frontend/src/views/StatsView.vue:84
 #: templates/configure/tab_stats.html.jinja:11
 msgid "Affichages par jour (14 jours)"
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:78
+#: frontend/src/views/StatsView.vue:95
 #: templates/configure/tab_stats.html.jinja:13
 msgid "Les plus vues"
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:79
+#: frontend/src/views/StatsView.vue:96
 msgid ""
 "Le nombre d'affichages de chaque image est dans la bibliothèque, avec un "
 "tri par affichages."
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:80
+#: frontend/src/views/StatsView.vue:97
 msgid "Ouvrir la bibliothèque"
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:81 frontend/src/views/StatsView.vue:90
+#: frontend/src/views/StatsView.vue:98 frontend/src/views/StatsView.vue:107
 #: templates/configure/tab_stats.html.jinja:32
 msgid "Pas encore de données."
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:84
+#: frontend/src/views/StatsView.vue:101
 #: templates/configure/tab_stats.html.jinja:32
 #, python-brace-format
 msgid "{n} fois"
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:89
+#: frontend/src/views/StatsView.vue:106
 #: templates/configure/tab_stats.html.jinja:15
 msgid "Les plus aimées par les invités"
 msgstr ""
 
-#: frontend/src/views/StatsView.vue:95
+#: frontend/src/views/StatsView.vue:112
 #: templates/configure/tab_stats.html.jinja:17
 msgid ""
 "Les affichages sont comptés depuis la mise en place de cette fonction ; "
 "ils sont mis à jour toutes les 30 minutes."
+msgstr ""
+
+#: frontend/src/views/StatsView.vue:116 frontend/src/views/StatsView.vue:122
+msgid "Remettre à zéro"
+msgstr ""
+
+#: frontend/src/views/StatsView.vue:117
+msgid ""
+"Pour toutes les images. Les photos, les favoris et le graphique par jour "
+"ne changent pas. En cas d'erreur : « Annuler » sur la page d'accueil."
+msgstr ""
+
+#: frontend/src/views/StatsView.vue:119
+msgid "Nombre de vues"
+msgstr ""
+
+#: frontend/src/views/StatsView.vue:120
+msgid "Réactions"
 msgstr ""
 
 #: frontend/src/views/TelegramView.vue:20
@@ -13482,11 +13512,11 @@ msgstr ""
 msgid "Nouveau lien créé : l'ancien ne fonctionne plus."
 msgstr ""
 
-#: web/routes_history.py:78
+#: web/routes_history.py:86
 msgid "Rien à annuler."
 msgstr ""
 
-#: web/routes_history.py:79
+#: web/routes_history.py:87
 #, python-format
 msgid "Annulé : %(action)s"
 msgstr ""
@@ -14347,6 +14377,22 @@ msgstr ""
 msgid ""
 "Souvenir vocal enregistré (%(seconds)s s) : il sera lu quand la photo "
 "passera sur le cadre."
+msgstr ""
+
+#: web/routes_playlists.py:450
+msgid "Choisissez ce qu'il faut remettre à zéro."
+msgstr ""
+
+#: web/routes_playlists.py:452
+msgid "Vues et réactions remises à zéro"
+msgstr ""
+
+#: web/routes_playlists.py:452
+msgid "Vues remises à zéro"
+msgstr ""
+
+#: web/routes_playlists.py:452
+msgid "Réactions remises à zéro"
 msgstr ""
 
 #: web/routes_quotes.py:52

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 11:43+0100\n"
+"POT-Creation-Date: 2026-12-31 12:32+0100\n"
 "PO-Revision-Date: 2026-05-17 14:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -7737,68 +7737,98 @@ msgstr "スライドショーに含める写真のソースを選択します。
 msgid "Tester la connexion Samba"
 msgstr "Samba 接続をテスト"
 
+#: frontend/src/views/StatsView.vue:45
+msgid "Remettre à zéro les vues et les réactions de toutes les images ?"
+msgstr "すべての画像の表示回数とリアクションをリセットしますか?"
+
 #: frontend/src/views/StatsView.vue:46
+msgid "Remettre à zéro les vues de toutes les images ?"
+msgstr "すべての画像の表示回数をリセットしますか?"
+
+#: frontend/src/views/StatsView.vue:46
+msgid "Effacer les réactions de toutes les images ?"
+msgstr "すべての画像のリアクションを消去しますか?"
+
+#: frontend/src/views/StatsView.vue:63
 #: templates/configure/tab_stats.html.jinja:5
 msgid "photos et vidéos"
 msgstr "写真と動画"
 
-#: frontend/src/views/StatsView.vue:47
+#: frontend/src/views/StatsView.vue:64
 #: templates/configure/tab_stats.html.jinja:6
 msgid "affichages comptés"
 msgstr "表示回数"
 
-#: frontend/src/views/StatsView.vue:48
+#: frontend/src/views/StatsView.vue:65
 #: templates/configure/tab_stats.html.jinja:7
 msgid "photos déjà vues"
 msgstr "表示済みの写真"
 
-#: frontend/src/views/StatsView.vue:54
+#: frontend/src/views/StatsView.vue:71
 #: templates/configure/tab_stats.html.jinja:10
 msgid "Répartition par source"
 msgstr "ソース別"
 
-#: frontend/src/views/StatsView.vue:67
+#: frontend/src/views/StatsView.vue:84
 #: templates/configure/tab_stats.html.jinja:11
 msgid "Affichages par jour (14 jours)"
 msgstr "1日あたりの表示（14日間）"
 
-#: frontend/src/views/StatsView.vue:78
+#: frontend/src/views/StatsView.vue:95
 #: templates/configure/tab_stats.html.jinja:13
 msgid "Les plus vues"
 msgstr "よく表示された写真"
 
-#: frontend/src/views/StatsView.vue:79
+#: frontend/src/views/StatsView.vue:96
 msgid ""
 "Le nombre d'affichages de chaque image est dans la bibliothèque, avec un "
 "tri par affichages."
 msgstr "各画像の表示回数はライブラリーで確認でき、回数順に並べ替えられます。"
 
-#: frontend/src/views/StatsView.vue:80
+#: frontend/src/views/StatsView.vue:97
 msgid "Ouvrir la bibliothèque"
 msgstr "ライブラリーを開く"
 
-#: frontend/src/views/StatsView.vue:81 frontend/src/views/StatsView.vue:90
+#: frontend/src/views/StatsView.vue:98 frontend/src/views/StatsView.vue:107
 #: templates/configure/tab_stats.html.jinja:32
 msgid "Pas encore de données."
 msgstr "まだデータがありません。"
 
-#: frontend/src/views/StatsView.vue:84
+#: frontend/src/views/StatsView.vue:101
 #: templates/configure/tab_stats.html.jinja:32
 #, python-brace-format
 msgid "{n} fois"
 msgstr "{n}回"
 
-#: frontend/src/views/StatsView.vue:89
+#: frontend/src/views/StatsView.vue:106
 #: templates/configure/tab_stats.html.jinja:15
 msgid "Les plus aimées par les invités"
 msgstr "ゲストに人気の写真"
 
-#: frontend/src/views/StatsView.vue:95
+#: frontend/src/views/StatsView.vue:112
 #: templates/configure/tab_stats.html.jinja:17
 msgid ""
 "Les affichages sont comptés depuis la mise en place de cette fonction ; "
 "ils sont mis à jour toutes les 30 minutes."
 msgstr "表示回数はこの機能の導入以降を数え、30分ごとに更新されます。"
+
+#: frontend/src/views/StatsView.vue:116 frontend/src/views/StatsView.vue:122
+msgid "Remettre à zéro"
+msgstr "リセット"
+
+#: frontend/src/views/StatsView.vue:117
+msgid ""
+"Pour toutes les images. Les photos, les favoris et le graphique par jour "
+"ne changent pas. En cas d'erreur : « Annuler » sur la page d'accueil."
+msgstr "すべての画像が対象です。写真、お気に入り、日別グラフは変わりません。間違えた場合は、ホームの「キャンセル」で元に戻せます。"
+
+#: frontend/src/views/StatsView.vue:119
+msgid "Nombre de vues"
+msgstr "表示回数"
+
+#: frontend/src/views/StatsView.vue:120
+msgid "Réactions"
+msgstr "リアクション"
 
 #: frontend/src/views/TelegramView.vue:20
 #: templates/configure/tab_telegram.html.jinja:4
@@ -13676,11 +13706,11 @@ msgstr "ゲストページはインターネットからアクセスできなく
 msgid "Nouveau lien créé : l'ancien ne fonctionne plus."
 msgstr "新しいリンクを作成しました。古いリンクは使えません。"
 
-#: web/routes_history.py:78
+#: web/routes_history.py:86
 msgid "Rien à annuler."
 msgstr "取り消すものはありません。"
 
-#: web/routes_history.py:79
+#: web/routes_history.py:87
 #, python-format
 msgid "Annulé : %(action)s"
 msgstr "取り消しました：%(action)s"
@@ -14542,6 +14572,22 @@ msgid ""
 "Souvenir vocal enregistré (%(seconds)s s) : il sera lu quand la photo "
 "passera sur le cadre."
 msgstr "音声メモを保存しました（%(seconds)s秒）。写真がフレームに表示されると再生されます。"
+
+#: web/routes_playlists.py:450
+msgid "Choisissez ce qu'il faut remettre à zéro."
+msgstr "リセットする項目を選んでください。"
+
+#: web/routes_playlists.py:452
+msgid "Vues et réactions remises à zéro"
+msgstr "表示回数とリアクションをリセットしました"
+
+#: web/routes_playlists.py:452
+msgid "Vues remises à zéro"
+msgstr "表示回数をリセットしました"
+
+#: web/routes_playlists.py:452
+msgid "Réactions remises à zéro"
+msgstr "リアクションをリセットしました"
 
 #: web/routes_quotes.py:52
 msgid "Citation du jour enregistrée."

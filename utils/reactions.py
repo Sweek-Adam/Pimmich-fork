@@ -48,9 +48,23 @@ def add(photo, kind, who=""):
 
 
 def reset():
-    """Efface toutes les réactions (photos, compositions et liste des dernières)."""
+    """Efface toutes les réactions (photos, compositions et liste des dernières). Renvoie de quoi annuler (voir restore)."""
     with _lock:
+        saved = _load()
         _save({"photos": {}, "recent": []})
+    return saved
+
+
+def restore(saved):
+    """Annule une remise à zéro : les anciennes réactions s'ajoutent à celles reçues depuis."""
+    with _lock:
+        data = _load()
+        for photo, kinds in saved.get("photos", {}).items():
+            counts = data["photos"].setdefault(photo, {})
+            for kind, count in kinds.items():
+                counts[kind] = counts.get(kind, 0) + count
+        data["recent"] = (data["recent"] + saved.get("recent", []))[:RECENT]
+        _save(data)
 
 
 def counts(photo):

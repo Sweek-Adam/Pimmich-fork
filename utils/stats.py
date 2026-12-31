@@ -72,10 +72,24 @@ def per_image():
 
 
 def reset():
-    """Remet à zéro les affichages de chaque image (le graphique par jour garde son historique)."""
+    """Remet à zéro les affichages de chaque image (le graphique par jour garde son historique).
+    Renvoie de quoi annuler (voir restore)."""
     data = _load()
     _add_fresh(data)  # affichages déjà en mémoire vive : comptés dans leur journée, pas dans les nouveaux totaux
+    saved = {"photos": data["photos"], "last": data["last"], "since": data["since"] or min(data["days"], default=None)}
     data.update(photos={}, last={}, since=date.today().isoformat(), until=time.time())
+    _write(data)
+    return saved
+
+
+def restore(saved):
+    """Annule une remise à zéro : les anciens affichages s'ajoutent à ceux comptés depuis."""
+    data = _load()
+    _add_fresh(data)
+    for rel, count in saved.get("photos", {}).items():
+        data["photos"][rel] = data["photos"].get(rel, 0) + count
+    data["last"] = {**saved.get("last", {}), **data["last"]}
+    data["since"] = saved.get("since")
     _write(data)
 
 

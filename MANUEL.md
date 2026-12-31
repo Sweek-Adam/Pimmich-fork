@@ -91,6 +91,8 @@ personne (avec Immich), et « par contenu » (« plage », « chien »… avec I
 
 Chaque image porte le **nombre de fois où elle a été affichée** 👁 ; en l'ouvrant, on voit aussi la date du dernier
 affichage. Le menu d'ordre trie des plus affichées aux moins affichées (ou l'inverse).
+Pour repartir de zéro (vues, réactions ou les deux) : bouton **« Remettre à zéro »** en bas de **Statistiques**
+(administrateur) ; une erreur se rattrape avec « Annuler » sur la page d'accueil.
 
 En ouvrant une photo, on peut :
 - écrire une **légende** (et choisir son style), la mettre en **favori** ⭐ ;

@@ -86,6 +86,8 @@ and "by content" ("beach", "dog"… with Immich).
 
 Each picture carries the **number of times it was shown** 👁; open it to see when it was last shown too. The order
 menu sorts from most shown to least shown (or the other way round).
+To start again from zero (views, reactions or both): **"Reset"** button at the bottom of **Statistics** (administrator);
+a mistake can be undone with "Cancel" on the home page.
 
 When you open a photo, you can:
 - write a **caption** (and choose its style), make it a **favourite** ⭐;

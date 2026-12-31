@@ -435,3 +435,20 @@ def photo_stats_api():
     loved = [(p[len("prepared/"):], n) for p, n in reactions.most_loved(12) if p.startswith("prepared/")]
     data["loved"] = [{"path": p, "reactions": n, "thumb": thumb(p)} for p, n in loved if (PREPARED_DIR / p).exists()]
     return jsonify(dict(data, success=True))
+
+
+@app.route('/api/stats/reset', methods=['POST'])
+@login_required
+@admin_required
+def stats_reset_api():
+    """Remet à zéro les affichages et/ou les réactions de toutes les images : {"views": bool, "reactions": bool}. Annulable."""
+    from utils import reactions, stats
+    from web.routes_history import log
+    data = request.get_json(silent=True) or {}
+    views, loved = data.get("views") is True, data.get("reactions") is True
+    if not views and not loved:
+        return jsonify({"success": False, "message": _("Choisissez ce qu'il faut remettre à zéro.")}), 400
+    saved = {"views": stats.reset() if views else None, "reactions": reactions.reset() if loved else None}
+    done = _("Vues et réactions remises à zéro") if views and loved else _("Vues remises à zéro") if views else _("Réactions remises à zéro")
+    log("settings", done, undo={"type": "restore_stats", "data": saved})
+    return jsonify({"success": True, "message": done})
