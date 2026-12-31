@@ -47,6 +47,12 @@ def add(photo, kind, who=""):
     return counts
 
 
+def reset():
+    """Efface toutes les réactions (photos, compositions et liste des dernières)."""
+    with _lock:
+        _save({"photos": {}, "recent": []})
+
+
 def counts(photo):
     return dict(_load()["photos"].get(photo, {}))
 

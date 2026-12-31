@@ -35,7 +35,15 @@ def _load():
     photos = {}
     for rel, count in data.get("photos", {}).items():
         photos[image_of(rel)] = photos.get(image_of(rel), 0) + count
-    return {"photos": photos, "last": data.get("last", {}), "days": data.get("days", {}), "until": data.get("until", 0)}
+    return {"photos": photos, "last": data.get("last", {}), "days": data.get("days", {}), "until": data.get("until", 0),
+            "since": data.get("since")}  # remise à zéro : premier jour compté
+
+
+def _write(data):
+    STORE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = STORE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data), encoding="utf-8")
+    tmp.replace(STORE)
 
 
 def _add_fresh(data):
@@ -60,7 +68,15 @@ def per_image():
     {"views": {chemin: nombre}, "last": {chemin: dernier affichage}, "since": premier jour compté ou None}."""
     data = _load()
     _add_fresh(data)
-    return {"views": data["photos"], "last": data["last"], "since": min(data["days"], default=None)}
+    return {"views": data["photos"], "last": data["last"], "since": data["since"] or min(data["days"], default=None)}
+
+
+def reset():
+    """Remet à zéro les affichages de chaque image (le graphique par jour garde son historique)."""
+    data = _load()
+    _add_fresh(data)  # affichages déjà en mémoire vive : comptés dans leur journée, pas dans les nouveaux totaux
+    data.update(photos={}, last={}, since=date.today().isoformat(), until=time.time())
+    _write(data)
 
 
 def collect():
@@ -71,10 +87,7 @@ def collect():
         return 0
     cutoff = (date.today() - timedelta(days=400)).isoformat()
     data["days"] = {d: n for d, n in data["days"].items() if d >= cutoff}
-    STORE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = STORE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data), encoding="utf-8")
-    tmp.replace(STORE)
+    _write(data)
     return added
 
 
