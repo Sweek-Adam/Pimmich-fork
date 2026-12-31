@@ -13,10 +13,12 @@ const props = defineProps<{ favorites?: boolean }>();
 interface Item {
   path: string; thumb: string; url: string; date: string | null; place?: string | null; people: string[];
   caption?: string | null; video: boolean; favorite: boolean; source: string; voice?: number | null;
+  views: number; last_shown?: number | null;
   suggestion?: { caption?: string; tags?: string[] } | null;
 }
 
-const filters = reactive({ q: "", source: "", person: "", media: "", from: "", to: "", fav: !!props.favorites, smart: false });
+const filters = reactive({ q: "", source: "", person: "", media: "", from: "", to: "", order: "", fav: !!props.favorites, smart: false });
+const viewsSince = ref<string | null>(null);
 const smartAvailable = ref(false);
 const smartHint = () => t("Recherche par contenu grâce à l'analyse des images d'Immich (photos importées d'Immich)");
 const items = ref<Item[]>([]);
@@ -34,6 +36,14 @@ const sourceLabel = (s: string) => (s.startsWith("compte_") ? s.slice(7) : s);
 const dateLabel = (d: string | null) =>
   d ? new Date(d).toLocaleDateString(currentLang(), { day: "numeric", month: "long", year: "numeric" }) : "";
 
+function viewsLabel(item: Item) {
+  if (!item.views) return viewsSince.value ? t("Jamais affichée depuis le {date}", { date: dateLabel(viewsSince.value) }) : t("Jamais affichée");
+  const last = item.last_shown
+    ? new Date(item.last_shown * 1000).toLocaleString(currentLang(), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
+  const count = viewsSince.value ? t("Affichages depuis le {date} : {n}", { n: item.views, date: dateLabel(viewsSince.value) }) : t("Affichages : {n}", { n: item.views });
+  return last ? `${count} · ${t("dernier : {date}", { date: last })}` : count;
+}
+
 async function search() {
   loading.value = true;
   const params = new URLSearchParams();
@@ -42,10 +52,11 @@ async function search() {
     else if (value) params.set(key, String(value));
   }
   try {
-    const d = await get<{ items: Item[]; total: number; smart_available?: boolean }>(`/api/library/search?${params}`);
+    const d = await get<{ items: Item[]; total: number; smart_available?: boolean; views_since?: string | null }>(`/api/library/search?${params}`);
     smartAvailable.value = !!d.smart_available;
     items.value = d.items;
     total.value = d.total;
+    viewsSince.value = d.views_since ?? null;
   } catch (e) {
     notify((e as Error).message, true);
   }
@@ -93,7 +104,7 @@ function onKey(event: KeyboardEvent) {
 }
 
 function reset() {
-  Object.assign(filters, { q: "", source: "", person: "", media: "", from: "", to: "", fav: !!props.favorites });
+  Object.assign(filters, { q: "", source: "", person: "", media: "", from: "", to: "", order: "", fav: !!props.favorites });
 }
 
 onMounted(async () => {
@@ -125,6 +136,11 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
         <option value="photos">{{ t("Photos") }}</option>
         <option value="videos">{{ t("Vidéos") }}</option>
       </select>
+      <select v-model="filters.order" :title="t('Ordre')">
+        <option value="">{{ filters.smart ? t("Les plus ressemblantes") : t("Les plus récentes") }}</option>
+        <option value="most">{{ t("Les plus affichées") }}</option>
+        <option value="least">{{ t("Les moins affichées") }}</option>
+      </select>
       <label class="date">{{ t("Du") }} <input v-model="filters.from" type="date"></label>
       <label class="date">{{ t("au") }} <input v-model="filters.to" type="date"></label>
       <label class="fav"><input v-model="filters.fav" type="checkbox"><i class="fas fa-star"></i>{{ t("Favoris") }}</label>
@@ -142,6 +158,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
       <figure v-for="(item, index) in items" :key="item.path" class="cell">
         <button type="button" class="open" @click="open = index"><img :src="item.thumb" alt="" loading="lazy"></button>
         <i v-if="item.video" class="fas fa-play-circle badge-video"></i>
+        <span class="views" :title="viewsLabel(item)"><i class="fas fa-eye"></i>{{ item.views }}</span>
         <button type="button" class="star" :class="{ on: item.favorite }" :title="t('Favori')" @click="toggleFavorite(item)">
           <i :class="item.favorite ? 'fas fa-star' : 'far fa-star'"></i></button>
       </figure>
@@ -172,6 +189,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
           </p>
           <PhotoComments :path="current.path" />
           <VoiceMemo v-if="!current.video" :path="current.path" :seconds="current.voice" @changed="(s) => { if (current) current.voice = s; }" />
+          <p class="small dim"><i class="fas fa-eye"></i> {{ viewsLabel(current) }}</p>
           <p class="small dim">{{ sourceLabel(current.source) }} · {{ current.path.split("/").pop() }}</p>
         </div>
         <button v-if="!current.video" class="btn" type="button" :title="t('Coloriser cette photo noir et blanc')" @click="colorizePhoto(current)">
@@ -203,6 +221,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
 .open { border: 0; padding: 0; width: 100%; height: 100%; cursor: zoom-in; background: none; }
 .open img { width: 100%; height: 100%; object-fit: cover; }
 .badge-video { position: absolute; left: 6px; bottom: 6px; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); pointer-events: none; }
+.views { position: absolute; right: 6px; bottom: 6px; display: flex; gap: .3rem; align-items: center; background: rgba(0, 0, 0, .6); color: #fff; font-size: .72rem; padding: 1px 7px; border-radius: 999px; pointer-events: none; }
 .star { position: absolute; top: 4px; right: 4px; border: 0; background: rgba(0, 0, 0, .35); color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; opacity: 0; transition: opacity .15s; }
 .cell:hover .star, .star.on { opacity: 1; }
 .star.on { color: #ffc93c; }

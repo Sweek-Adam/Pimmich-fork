@@ -84,6 +84,9 @@ Each photo is "prepared" to the screen size; videos are re-encoded (big ones at 
 **Photos › Library**: every photo, with search by text (place, caption, name), date, source, person (with Immich),
 and "by content" ("beach", "dog"… with Immich).
 
+Each picture carries the **number of times it was shown** 👁; open it to see when it was last shown too. The order
+menu sorts from most shown to least shown (or the other way round).
+
 When you open a photo, you can:
 - write a **caption** (and choose its style), make it a **favourite** ⭐;
 - **"Tell this photo's story"** 🎤: record the story behind the photo (up to 90 s). The frame plays this **voice

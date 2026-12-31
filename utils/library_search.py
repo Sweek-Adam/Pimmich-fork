@@ -24,11 +24,12 @@ def _captions():
         return {}
 
 
-def search(favorites=(), text="", start=None, end=None, source="", person="", only_favorites=False, media="", limit=300, smart=None):
+def search(favorites=(), text="", start=None, end=None, source="", person="", only_favorites=False, media="", limit=300, smart=None, order="", views=None):
     """
     Photos qui correspondent : (résultats, total), les plus récentes d'abord.
     `smart` : noms trouvés par la recherche par contenu d'Immich (utils/immich_search.py) ; les résultats suivent
     alors l'ordre de pertinence d'Immich et le texte n'est plus cherché dans les légendes.
+    `order` : "most" (les plus affichées d'abord) ou "least" (les moins affichées), selon `views` ({chemin: nombre}).
     """
     from utils import immich_search
     captions = _captions()
@@ -66,4 +67,6 @@ def search(favorites=(), text="", start=None, end=None, source="", person="", on
         found.sort(key=lambda i: i["_rank"])
     else:
         found.sort(key=lambda i: i["date"] or "", reverse=True)
+    if order in ("most", "least"):  # à égalité : l'ordre habituel
+        found.sort(key=lambda i: (views or {}).get(i["path"], 0), reverse=order == "most")
     return found[:limit], len(found)

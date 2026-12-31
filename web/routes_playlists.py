@@ -347,12 +347,13 @@ def set_playlist_photos(playlist_id):
 @app.route('/api/library/search', methods=['GET'])
 @login_required
 def library_search_api():
-    """Recherche : ?q=texte&from=AAAA-MM-JJ&to=...&source=...&person=...&fav=1&media=photos|videos"""
+    """Recherche : ?q=texte&from=AAAA-MM-JJ&to=...&source=...&person=...&fav=1&media=photos|videos&order=most|least"""
     from utils import library_search
     args = request.args
     date = lambda v: v if re.fullmatch(r"\d{4}-\d{2}-\d{2}", v or "") else None
-    from utils import immich_search
+    from utils import immich_search, stats
     favorites = load_favorites()
+    shown = stats.per_image()
     favorite_set = set(favorites)
     config = load_config()
     smart = None
@@ -362,7 +363,8 @@ def library_search_api():
         except Exception as e:
             return jsonify({"success": False, "message": _("Immich ne répond pas : %(error)s", error=str(e)[:120])}), 502
     items, total = library_search.search(favorites, "" if smart is not None else args.get("q", "")[:120], date(args.get("from")), date(args.get("to")),
-                                         args.get("source", ""), args.get("person", ""), args.get("fav") == "1", args.get("media", ""), smart=smart)
+                                         args.get("source", ""), args.get("person", ""), args.get("fav") == "1", args.get("media", ""), smart=smart,
+                                         order=args.get("order", ""), views=shown["views"])
     from utils import auto_captions, photo_voice
     voices = photo_voice.load()
     proposed = auto_captions.load()
@@ -374,8 +376,9 @@ def library_search_api():
                         "thumb": url_for("static", filename=f"prepared/{thumb}"),
                         "url": url_for("static", filename=f"prepared/{item['path']}"),
                         "voice": (voices.get(photo_voice.key_for(item["path"])) or {}).get("seconds"),
+                        "views": shown["views"].get(item["path"], 0), "last_shown": shown["last"].get(item["path"]),
                         "suggestion": proposed.get(item["path"])})
-    return jsonify({"success": True, "total": total, "items": results, "smart_available": immich_search.available(config)})
+    return jsonify({"success": True, "total": total, "views_since": shown["since"], "items": results, "smart_available": immich_search.available(config)})
 
 
 # --- Souvenirs vocaux : l'histoire d'une photo, racontée de vive voix ---

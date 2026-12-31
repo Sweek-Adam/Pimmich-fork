@@ -76,6 +76,8 @@ onMounted(async () => {
 
     <section class="card" style="margin-top: 1rem">
       <div class="card-head"><h2><i class="fas fa-eye"></i>{{ t("Les plus vues") }}</h2></div>
+      <p class="small muted">{{ t("Le nombre d'affichages de chaque image est dans la bibliothèque, avec un tri par affichages.") }}
+        <router-link to="/bibliotheque">{{ t("Ouvrir la bibliothèque") }}</router-link></p>
       <p v-if="!stats.top.length" class="muted">{{ t("Pas encore de données.") }}</p>
       <div class="thumbs">
         <figure v-for="item in stats.top" :key="item.thumb" class="fig"><img :src="item.thumb" alt="" loading="lazy">

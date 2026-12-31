@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 30, date: "2026-12-31", icon: "fa-eye", title: () => t("Combien de fois chaque image a été affichée"),
+    text: () => t("Dans la bibliothèque : le nombre d'affichages sur chaque image, la date du dernier, et un tri des plus aux moins affichées."), route: "/bibliotheque" },
   { id: 29, date: "2026-12-31", icon: "fa-dice", title: () => t("Dix-sept jeux sans photos"),
     text: () => t("Quiz, petit bac, dessine et devine, le menteur, loup-garou, blind test... toujours depuis les téléphones, avec le cadre comme plateau."), route: "/jeux" },
   { id: 28, date: "2026-12-31", icon: "fa-upload", title: () => t("Envoyer beaucoup de photos d'un coup"),

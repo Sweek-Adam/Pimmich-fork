@@ -16,36 +16,66 @@ PREPARED_DIR = BASE_DIR / "static" / "prepared"
 SKIP = {"messages", "compositions", "citation", "voyages", "voyages_recits"}
 
 
+def image_of(rel):
+    """Image à laquelle compte un affichage : la vignette d'une vidéo compte pour la vidéo, un polaroid pour sa photo."""
+    stem, dot, extension = rel.rpartition(".")
+    if stem.endswith("_thumbnail"):
+        return stem[:-len("_thumbnail")] + ".mp4"
+    for suffix in ("_polaroid", "_postcard"):
+        if stem.endswith(suffix):
+            return stem[:-len(suffix)] + dot + extension
+    return rel
+
+
 def _load():
     try:
-        return json.loads(STORE.read_text(encoding="utf-8"))
+        data = json.loads(STORE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return {"photos": {}, "days": {}, "until": 0}
+        data = {}
+    photos = {}
+    for rel, count in data.get("photos", {}).items():
+        photos[image_of(rel)] = photos.get(image_of(rel), 0) + count
+    return {"photos": photos, "last": data.get("last", {}), "days": data.get("days", {}), "until": data.get("until", 0)}
+
+
+def _add_fresh(data):
+    """Ajoute à `data` les affichages encore en mémoire vive ; renvoie leur nombre."""
+    fresh = [e for e in reversed(history.recently_displayed(history.MAX_DISPLAYED)) if e.get("at", 0) > data["until"]]
+    for entry in fresh:
+        path = str(entry["path"])
+        if not path.startswith("prepared/") or "/messages/" in path:
+            continue
+        rel = image_of(path[len("prepared/"):])
+        data["photos"][rel] = data["photos"].get(rel, 0) + 1
+        data["last"][rel] = int(entry["at"])
+        day = datetime.fromtimestamp(entry["at"]).date().isoformat()
+        data["days"][day] = data["days"].get(day, 0) + 1
+    if fresh:
+        data["until"] = max(e["at"] for e in fresh)
+    return len(fresh)
+
+
+def per_image():
+    """Affichages de chaque image, jusqu'à maintenant (rien n'est écrit) :
+    {"views": {chemin: nombre}, "last": {chemin: dernier affichage}, "since": premier jour compté ou None}."""
+    data = _load()
+    _add_fresh(data)
+    return {"views": data["photos"], "last": data["last"], "since": min(data["days"], default=None)}
 
 
 def collect():
     """Ajoute aux compteurs les affichages notés depuis la dernière fois ; renvoie le nombre ajouté."""
     data = _load()
-    since = data.get("until", 0)
-    fresh = [e for e in reversed(history.recently_displayed(history.MAX_DISPLAYED)) if e.get("at", 0) > since]
-    if not fresh:
+    added = _add_fresh(data)
+    if not added:
         return 0
-    for entry in fresh:
-        path = str(entry["path"])
-        if not path.startswith("prepared/") or "/messages/" in path:
-            continue
-        rel = path[len("prepared/"):]
-        data["photos"][rel] = data["photos"].get(rel, 0) + 1
-        day = datetime.fromtimestamp(entry["at"]).date().isoformat()
-        data["days"][day] = data["days"].get(day, 0) + 1
-    data["until"] = max(e["at"] for e in fresh)
     cutoff = (date.today() - timedelta(days=400)).isoformat()
     data["days"] = {d: n for d, n in data["days"].items() if d >= cutoff}
     STORE.parent.mkdir(parents=True, exist_ok=True)
     tmp = STORE.with_suffix(".tmp")
     tmp.write_text(json.dumps(data), encoding="utf-8")
     tmp.replace(STORE)
-    return len(fresh)
+    return added
 
 
 def sources():
