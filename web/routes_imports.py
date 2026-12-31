@@ -687,6 +687,10 @@ def upload_share():
     Connecté au cadre : l'export WhatsApp est importé directement, les photos rejoignent la source WhatsApp et partages.
     Invité : les photos attendent la validation, comme depuis la page d'envoi.
     """
+    from utils.chunked_uploads import FREE_MARGIN
+    if shutil.disk_usage(BASE_DIR).free < 2 * (request.content_length or 0) + FREE_MARGIN:  # fichiers reçus, puis rangés
+        flash(_("Plus assez de place sur le cadre."), "error")
+        return redirect(url_for('upload_page'))
     files = [f for f in request.files.getlist("photos") if f and f.filename]
     if not files:
         flash(_("Aucun fichier sélectionné."), "error")

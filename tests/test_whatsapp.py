@@ -116,3 +116,16 @@ def test_share_target(client, admin_client, monkeypatch, sandbox):
     received = list((sandbox / "static" / "photos" / "whatsapp").glob("*_IMG_1_*.jpg"))
     assert len(received) == 1
     received[0].unlink()
+
+
+def test_share_target_has_its_own_limit_and_uses_the_disk(app_module):
+    """Partage direct depuis Android : 4 Go au lieu de 200 Mo, et les fichiers reçus vont sur le disque, pas en mémoire vive."""
+    from flask import request
+    from web.core import SHARE_MAX
+    with app_module.app.test_request_context("/upload/share", method="POST"):
+        assert request.max_content_length == SHARE_MAX
+        with request._get_file_stream(None, "image/jpeg") as stream:
+            stream.write(b"x")
+            assert not hasattr(stream, "_rolled")  # vrai fichier, pas un tampon en mémoire
+    with app_module.app.test_request_context("/handle_upload", method="POST"):
+        assert request.max_content_length == 200 * 1024 * 1024

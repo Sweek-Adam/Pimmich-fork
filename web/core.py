@@ -318,6 +318,26 @@ ensure_internal_token()
 
 # --- Limiter la taille des uploads ---
 app.config['MAX_CONTENT_LENGTH'] = 200 * 1024 * 1024  # même limite que nginx (client_max_body_size)
+SHARE_MAX = 4 * 1024 ** 3  # partage direct depuis Android : tout arrive en une seule fois
+
+
+class _PimmichRequest(app.request_class):
+    """Partage direct depuis Android : limite plus haute, fichiers reçus sur le disque (/tmp est en mémoire vive sur le cadre)."""
+
+    @property
+    def max_content_length(self):
+        return SHARE_MAX if self.path == "/upload/share" else super().max_content_length
+
+    def _get_file_stream(self, total_content_length, content_type, filename=None, content_length=None):
+        if self.path != "/upload/share":
+            return super()._get_file_stream(total_content_length, content_type, filename, content_length)
+        import tempfile
+        folder = BASE_DIR / "cache" / "uploads"
+        folder.mkdir(parents=True, exist_ok=True)
+        return tempfile.TemporaryFile("w+b", dir=folder)
+
+
+app.request_class = _PimmichRequest
 
 
 def get_locale():

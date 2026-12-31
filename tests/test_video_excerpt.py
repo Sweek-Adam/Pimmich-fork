@@ -73,3 +73,14 @@ def test_cleaning_does_not_touch_photos_with_a_longer_name(tmp_path, monkeypatch
     list(prep.prepare_all_photos_with_progress(source_type="essai"))
     assert sorted(f.name for f in prepared.iterdir()) == sorted(kept)
     assert [f.name for f in backups.iterdir()] == ["IMG_10.jpg"]
+
+
+def test_long_video_is_not_cut(monkeypatch):
+    pytest.importorskip("pygame")
+    import local_slideshow as ls
+    from utils import prepare_all_photos as prep
+    monkeypatch.setattr(ls, "_video_durations", {})
+    monkeypatch.setattr(prep, "video_duration", lambda path: {"longue.mp4": 300.0, "courte.mp4": 8.0}.get(path))
+    assert ls.video_time_limit("longue.mp4") == 345 and ls.video_time_limit("courte.mp4") == 90
+    assert ls.video_time_limit("illisible.mp4") == 90
+    assert ls.video_time_limit("longue.mp4", {"length": 20.0}) == 90 and ls.video_time_limit("longue.mp4", {"length": 120.0}) == 165

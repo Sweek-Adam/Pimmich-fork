@@ -2819,6 +2819,19 @@ def video_excerpt_for(video_path, config):
     return None
 
 
+_video_durations = {}
+
+
+def video_time_limit(video_path, excerpt=None):
+    """Temps laissé au lecteur vidéo, en secondes : la durée de ce qui est lu, avec une marge (90 s au moins)."""
+    if excerpt:
+        return max(90.0, excerpt["length"] + 45)
+    if video_path not in _video_durations:  # lue une seule fois par vidéo
+        from utils.prepare_all_photos import video_duration
+        _video_durations[video_path] = video_duration(video_path) or 0
+    return max(90.0, _video_durations[video_path] + 45)
+
+
 def display_video(screen, video_path, screen_width, screen_height, config, main_font, previous_surface, clock):
     """Affiche une vidéo en plein écran en utilisant le lecteur externe mpv."""
     global _current_background_music
@@ -2968,9 +2981,8 @@ def display_video(screen, video_path, screen_width, screen_height, config, main_
         success = False
         last_error = None
         
-        # Watchdog (timeout de sécurité) fixe de 90 secondes pour éviter de bloquer le diaporama si mpv freeze.
-        # Pas d'appel ffprobe dynamique pour optimiser la réactivité au démarrage.
-        timeout_limit = 90.0
+        # Lecteur figé : arrêté pour ne pas bloquer le diaporama (jamais avant la fin prévue de la vidéo)
+        timeout_limit = video_time_limit(video_path, excerpt)
 
         for idx, cmd_to_run in enumerate(commands_to_try):
             logger.info(f"📸 Executing mpv command (try {idx+1}/{len(commands_to_try)}): {' '.join(cmd_to_run)}")

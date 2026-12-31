@@ -56,11 +56,14 @@ cat > "$UNIT_DIR/pimmich-spotify.service" <<UNIT
 [Unit]
 Description=Pimmich - enceinte Spotify Connect
 After=pipewire-pulse.service
+# Au démarrage, le réseau n'est pas toujours prêt : nouvel essai toutes les 15 s, sans abandonner
+StartLimitIntervalSec=0
 
 [Service]
 # --onevent : le morceau en cours (titre, artiste, pochette) est transmis au cadre pour l'affichage
 ExecStart=/usr/bin/librespot --name "$NAME" --backend pulseaudio --bitrate 160 --initial-volume 70 --device-type speaker --system-cache "$SPOTIFY_CACHE" --onevent "$PIMMICH_DIR/utils/librespot_event.sh"
 Restart=on-failure
+RestartSec=15
 
 [Install]
 WantedBy=default.target

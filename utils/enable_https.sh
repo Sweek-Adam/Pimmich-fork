@@ -53,6 +53,19 @@ server {
     error_page 502 503 504 /pimmich_restarting.html;
     location = /pimmich_restarting.html { root /var/www/pimmich; try_files /restarting.html =502; internal; }
 
+    # Partage direct depuis Android : plusieurs vidéos d'un coup, transmises au fil de l'eau
+    location = /upload/share {
+        client_max_body_size 4G;
+        proxy_request_buffering off;
+        proxy_http_version 1.1;
+        proxy_pass http://pimmich_app;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 1800s;
+        proxy_send_timeout 1800s;
+    }
     # Page d'envoi des invités (et ses ressources) : accessible aussi en HTTP
     location ~ ^/(upload|handle_upload|jeu|static/)  {
         proxy_pass http://pimmich_app;
@@ -81,6 +94,20 @@ server {
     # Pimmich redémarre (mise à jour, nouveau réglage) : page d'attente qui se recharge, au lieu de « 502 Bad Gateway »
     error_page 502 503 504 /pimmich_restarting.html;
     location = /pimmich_restarting.html { root /var/www/pimmich; try_files /restarting.html =502; internal; }
+
+    # Partage direct depuis Android : plusieurs vidéos d'un coup, transmises au fil de l'eau
+    location = /upload/share {
+        client_max_body_size 4G;
+        proxy_request_buffering off;
+        proxy_http_version 1.1;
+        proxy_pass http://pimmich_app;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 1800s;
+        proxy_send_timeout 1800s;
+    }
 
     location / {
         proxy_pass http://pimmich_app;
