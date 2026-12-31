@@ -848,7 +848,7 @@ def my_uploads_delete_api(name):
     removed = 0
     for folder in (PREPARED_DIR / source, BASE_DIR / "static" / "photos" / source, BASE_DIR / "static" / ".backups" / source):
         for f in folder.glob(f"{stem}*") if folder.is_dir() else []:
-            if re.sub(r"(_polaroid|_postcard|_thumbnail|_animation)$", "", f.stem) == stem:
+            if re.sub(r"(_polaroid|_postcard|_thumbnail|_animation|_excerpt)$", "", f.stem) == stem:
                 f.unlink()
                 removed += 1
     if not removed:

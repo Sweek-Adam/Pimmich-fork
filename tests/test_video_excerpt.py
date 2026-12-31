@@ -39,3 +39,17 @@ def test_slideshow_uses_the_excerpt(tmp_path, monkeypatch):
     video_excerpt.sidecar(video).write_text(json.dumps({"start": 42.0, "length": 20.0, "duration": 180.0}))
     assert ls.video_excerpt_for(str(video), {})["start"] == 42.0
     assert ls.video_excerpt_for(str(video), {"video_excerpts_enabled": False}) is None
+
+
+def test_cleaning_keeps_the_excerpt_of_a_present_video(tmp_path, monkeypatch):
+    """Le ménage des fichiers préparés garde l'extrait d'une vidéo présente, et enlève celui d'une vidéo supprimée."""
+    from utils import prepare_all_photos as prep
+    monkeypatch.chdir(tmp_path)
+    source, prepared = tmp_path / "static" / "photos" / "essai", tmp_path / "static" / "prepared" / "essai"
+    source.mkdir(parents=True), prepared.mkdir(parents=True)
+    (source / "longue.mp4").write_bytes(b"v")
+    monkeypatch.setattr(prep, "preparation_state", lambda *args: "ok")
+    for name in ("longue.mp4", "longue_thumbnail.jpg", "longue_excerpt.json", "partie.mp4", "partie_excerpt.json"):
+        (prepared / name).write_bytes(b"x")
+    list(prep.prepare_all_photos_with_progress(source_type="essai"))
+    assert sorted(f.name for f in prepared.iterdir()) == ["longue.mp4", "longue_excerpt.json", "longue_thumbnail.jpg"]

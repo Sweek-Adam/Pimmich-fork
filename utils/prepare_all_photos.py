@@ -697,7 +697,7 @@ def prepare_all_photos_with_progress(screen_width=None, screen_height=None, sour
     if PREPARED_SOURCE_DIR.exists():
         for f in PREPARED_SOURCE_DIR.iterdir():
             if f.is_file():
-                base = re.sub(r'(_polaroid|_postcard|_thumbnail|_animation)$', '', f.stem)
+                base = re.sub(r'(_polaroid|_postcard|_thumbnail|_animation|_excerpt)$', '', f.stem)
                 all_prepared_basenames_on_disk.add(base)
     
     # Delete obsolete media (except for smartphone source)
