@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-26 18:50+0100\n"
+"POT-Creation-Date: 2026-12-31 09:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -171,29 +171,29 @@ msgstr ""
 msgid "On pense à vous"
 msgstr ""
 
-#: local_slideshow.py:3372
-msgid "Aucune photo trouvée."
-msgstr ""
-
-#: local_slideshow.py:3373
-#, python-format
-msgid "Configurez sur : http://%(ip)s"
-msgstr ""
-
 #: local_slideshow.py:3374
-msgid "(Identifiants dans credentials.json à la racine de la SD)"
+msgid "Aucune photo trouvée."
 msgstr ""
 
 #: local_slideshow.py:3375
 #, python-format
-msgid "Résolution de l'écran : [%(w)s x %(h)s]"
+msgid "Configurez sur : http://%(ip)s"
 msgstr ""
 
 #: local_slideshow.py:3376
+msgid "(Identifiants dans credentials.json à la racine de la SD)"
+msgstr ""
+
+#: local_slideshow.py:3377
+#, python-format
+msgid "Résolution de l'écran : [%(w)s x %(h)s]"
+msgstr ""
+
+#: local_slideshow.py:3378
 msgid "Nouvelle tentative dans 60 secondes..."
 msgstr ""
 
-#: local_slideshow.py:3402
+#: local_slideshow.py:3404
 msgid "Scannez pour configurer"
 msgstr ""
 
@@ -260,401 +260,445 @@ msgstr ""
 
 #: frontend/src/nav.ts:26 frontend/src/views/LibraryView.vue:125
 #: templates/configure.html.jinja:96 templates/configure.html.jinja:246
-#: templates/configure/_tour.html.jinja:32 templates/upload.html.jinja:69
+#: templates/configure/_tour.html.jinja:32 templates/upload.html.jinja:68
 msgid "Photos"
 msgstr ""
 
-#: frontend/src/nav.ts:27 frontend/src/views/ImportView.vue:185
+#: frontend/src/nav.ts:27 frontend/src/views/ImportView.vue:154
 #: templates/configure.html.jinja:145
 #: templates/configure/tab_actions.html.jinja:169
 msgid "Importer"
 msgstr ""
 
-#: frontend/src/components/SmartAlbumEditor.vue:107 frontend/src/nav.ts:28
+#: frontend/src/nav.ts:28 frontend/src/views/ImportView.vue:134
+#: frontend/src/views/UploadsView.vue:31
+msgid "Suivi des envois"
+msgstr ""
+
+#: frontend/src/components/SmartAlbumEditor.vue:107 frontend/src/nav.ts:29
 #: templates/configure.html.jinja:146
 #: templates/configure/_smart_albums.html.jinja:37
 msgid "Sources"
 msgstr ""
 
-#: frontend/src/nav.ts:29 frontend/src/news.ts:49
+#: frontend/src/nav.ts:30 frontend/src/news.ts:51
 msgid "Préparation des médias"
 msgstr ""
 
-#: frontend/src/nav.ts:30 templates/configure.html.jinja:147
+#: frontend/src/nav.ts:31 templates/configure.html.jinja:147
 msgid "Bibliothèque"
 msgstr ""
 
-#: frontend/src/nav.ts:31 frontend/src/views/HomeView.vue:173
+#: frontend/src/nav.ts:32 frontend/src/views/HomeView.vue:173
 #: frontend/src/views/QueueView.vue:86 templates/configure.html.jinja:148
 #: templates/configure/tab_accueil.html.jinja:59
 msgid "À suivre"
 msgstr ""
 
-#: frontend/src/components/SpotifyCard.vue:83 frontend/src/nav.ts:32
+#: frontend/src/components/SpotifyCard.vue:83 frontend/src/nav.ts:33
 #: templates/configure.html.jinja:149
 #: templates/configure/_son_spotify.html.jinja:112
 msgid "Playlists"
 msgstr ""
 
-#: frontend/src/nav.ts:33 frontend/src/views/LibraryView.vue:130
+#: frontend/src/nav.ts:34 frontend/src/views/LibraryView.vue:130
 #: frontend/src/views/PlaylistsView.vue:185 templates/configure.html.jinja:150
 #: templates/configure/_playlist_builder.html.jinja:17
 #: templates/configure/tab_apercu.html.jinja:11
 msgid "Favoris"
 msgstr ""
 
-#: frontend/src/nav.ts:34 templates/configure.html.jinja:151
+#: frontend/src/nav.ts:35 templates/configure.html.jinja:151
 msgid "Carte"
 msgstr ""
 
-#: frontend/src/nav.ts:35 frontend/src/views/MessagesView.vue:145
+#: frontend/src/nav.ts:36 frontend/src/views/MessagesView.vue:145
 #: templates/configure.html.jinja:152
 #: templates/configure/tab_apercu.html.jinja:73
 #: templates/configure/tab_sources.html.jinja:181
 msgid "Messages"
 msgstr ""
 
-#: frontend/src/nav.ts:37 frontend/src/views/DisplayView.vue:27
+#: frontend/src/nav.ts:38 frontend/src/views/DisplayView.vue:27
 #: templates/configure.html.jinja:96 templates/configure.html.jinja:246
 #: templates/configure/_tour.html.jinja:33
 msgid "Écran"
 msgstr ""
 
-#: frontend/src/nav.ts:38 templates/configure.html.jinja:157
+#: frontend/src/nav.ts:39 templates/configure.html.jinja:157
 msgid "Dispositions"
 msgstr ""
 
-#: frontend/src/nav.ts:39 templates/configure.html.jinja:158
+#: frontend/src/nav.ts:40 templates/configure.html.jinja:158
 msgid "Affichage"
 msgstr ""
 
-#: frontend/src/nav.ts:40 templates/configure.html.jinja:159
+#: frontend/src/nav.ts:41 templates/configure.html.jinja:159
 msgid "Horloge & météo"
 msgstr ""
 
-#: frontend/src/nav.ts:41 frontend/src/views/CaptionsView.vue:13
+#: frontend/src/nav.ts:42 frontend/src/views/CaptionsView.vue:13
 #: templates/configure.html.jinja:160
 #: templates/configure/tab_legendes.html.jinja:9
 msgid "Infos des photos"
 msgstr ""
 
-#: frontend/src/nav.ts:42 templates/configure.html.jinja:161
+#: frontend/src/nav.ts:43 templates/configure.html.jinja:161
 msgid "Légendes"
 msgstr ""
 
-#: frontend/src/nav.ts:43 templates/configure.html.jinja:162
+#: frontend/src/nav.ts:44 templates/configure.html.jinja:162
 msgid "Son"
 msgstr ""
 
-#: frontend/src/nav.ts:45 templates/configure.html.jinja:96
+#: frontend/src/nav.ts:46 templates/configure.html.jinja:96
 #: templates/configure.html.jinja:246 templates/configure/_tour.html.jinja:34
 msgid "Partage"
 msgstr ""
 
-#: frontend/src/nav.ts:46 templates/configure.html.jinja:167
+#: frontend/src/nav.ts:47 templates/configure.html.jinja:167
 #: templates/configure/_playlist_builder.html.jinja:44
 #: utils/import_progress.py:14
 msgid "Invités"
 msgstr ""
 
-#: frontend/src/nav.ts:47 templates/configure.html.jinja:168
+#: frontend/src/nav.ts:48 templates/configure.html.jinja:168
 msgid "À valider"
 msgstr ""
 
-#: frontend/src/nav.ts:48 templates/configure.html.jinja:169
+#: frontend/src/nav.ts:49 templates/configure.html.jinja:169
 msgid "Telegram"
 msgstr ""
 
-#: frontend/src/nav.ts:50 templates/game.html.jinja:6
+#: frontend/src/nav.ts:51 templates/game.html.jinja:6
 msgid "Jeux"
 msgstr ""
 
-#: frontend/src/nav.ts:51 frontend/src/views/GuestsView.vue:198
+#: frontend/src/nav.ts:52 frontend/src/views/GuestsView.vue:198
 #: templates/game.html.jinja:39
 msgid "Jeux de famille"
 msgstr ""
 
-#: frontend/src/nav.ts:53 templates/configure.html.jinja:96
+#: frontend/src/nav.ts:54 templates/configure.html.jinja:96
 #: templates/configure.html.jinja:246 templates/configure/_tour.html.jinja:35
 msgid "Système"
 msgstr ""
 
-#: frontend/src/nav.ts:54 templates/configure.html.jinja:174
+#: frontend/src/nav.ts:55 templates/configure.html.jinja:174
 msgid "Comptes"
 msgstr ""
 
-#: frontend/src/nav.ts:55 templates/configure.html.jinja:176
+#: frontend/src/nav.ts:56 templates/configure.html.jinja:176
 msgid "Notifications"
 msgstr ""
 
-#: frontend/src/nav.ts:56 templates/configure.html.jinja:177
+#: frontend/src/nav.ts:57 templates/configure.html.jinja:177
 msgid "Maintenance"
 msgstr ""
 
-#: frontend/src/nav.ts:57 templates/configure.html.jinja:178
+#: frontend/src/nav.ts:58 templates/configure.html.jinja:178
 msgid "Réseau"
 msgstr ""
 
-#: frontend/src/nav.ts:58 templates/configure.html.jinja:180
+#: frontend/src/nav.ts:59 templates/configure.html.jinja:180
 msgid "Commande vocale"
 msgstr ""
 
-#: frontend/src/nav.ts:59 templates/configure.html.jinja:182
+#: frontend/src/nav.ts:60 templates/configure.html.jinja:182
 msgid "Statistiques"
 msgstr ""
 
-#: frontend/src/nav.ts:60 templates/configure.html.jinja:183
+#: frontend/src/nav.ts:61 templates/configure.html.jinja:183
 msgid "Journaux"
 msgstr ""
 
 #: frontend/src/news.ts:7
-msgid "Coloriser les photos noir et blanc"
+msgid "Envoyer beaucoup de photos d'un coup"
 msgstr ""
 
 #: frontend/src/news.ts:8
+msgid ""
+"Les fichiers partent un par un, sans limite de poids. Une page montre ce "
+"qu'il reste à envoyer, et garde les échecs pour les relancer."
+msgstr ""
+
+#: frontend/src/news.ts:9
+msgid "Coloriser les photos noir et blanc"
+msgstr ""
+
+#: frontend/src/news.ts:10
 msgid ""
 "Les vieilles photos noir et blanc retrouvent des couleurs, calculées sur "
 "le cadre (une copie, l'original ne change pas). À installer une fois dans"
 " Importer."
 msgstr ""
 
-#: frontend/src/components/AutoCaptionsCard.vue:25 frontend/src/news.ts:9
+#: frontend/src/components/AutoCaptionsCard.vue:25 frontend/src/news.ts:11
 msgid "Légendes proposées automatiquement"
 msgstr ""
 
-#: frontend/src/news.ts:10
+#: frontend/src/news.ts:12
 msgid ""
 "Une courte description et des mots-clés pour chaque photo, pour la "
 "recherche ; à adopter en un clic (Immich, ou Claude en option)."
 msgstr ""
 
-#: frontend/src/components/CastCard.vue:40 frontend/src/news.ts:11
+#: frontend/src/components/CastCard.vue:40 frontend/src/news.ts:13
 msgid "Diffuser sur une télé"
 msgstr ""
 
-#: frontend/src/news.ts:12
+#: frontend/src/news.ts:14
 msgid "Le diaporama ou le film de l'année sur une télé Chromecast, sans câble."
 msgstr ""
 
-#: frontend/src/news.ts:13
+#: frontend/src/news.ts:15
 msgid "Plus proches"
 msgstr ""
 
-#: frontend/src/news.ts:14
+#: frontend/src/news.ts:16
 msgid ""
 "« Je pense à vous » fait s'envoler des cœurs sur les autres cadres ; "
 "commentaires des invités sur la photo affichée ; rappels d'anniversaire ;"
 " bilan du mois par e-mail."
 msgstr ""
 
-#: frontend/src/news.ts:15
+#: frontend/src/news.ts:17
 msgid "Photos oubliées et extraits vidéo"
 msgstr ""
 
-#: frontend/src/news.ts:16
+#: frontend/src/news.ts:18
 msgid ""
 "Les photos rarement montrées reviennent plus souvent ; les longues vidéos"
 " n'en montrent que le passage le plus animé."
 msgstr ""
 
-#: frontend/src/news.ts:17
+#: frontend/src/news.ts:19
 msgid "Scanner, souvenirs vocaux, Ken Burns"
 msgstr ""
 
-#: frontend/src/news.ts:18
+#: frontend/src/news.ts:20
 msgid ""
 "Numérisez les tirages papier avec le téléphone, racontez une photo de "
 "vive voix, et laissez le cadre zoomer lentement vers les visages."
 msgstr ""
 
-#: frontend/src/news.ts:19
+#: frontend/src/news.ts:21
 msgid "Livre, calendrier et film de l'année"
 msgstr ""
 
-#: frontend/src/news.ts:20
+#: frontend/src/news.ts:22
 msgid ""
 "Un livre photo prêt à imprimer, un calendrier avec les anniversaires et "
 "un petit film en musique, en bas de la bibliothèque."
 msgstr ""
 
-#: frontend/src/news.ts:21
+#: frontend/src/news.ts:23
 msgid "Photomaton et mur de cadres"
 msgstr ""
 
-#: frontend/src/news.ts:22
+#: frontend/src/news.ts:24
 msgid ""
 "Pendant une fête, les invités impriment la photo affichée ; plusieurs "
 "cadres côte à côte montrent ensemble une grande photo."
 msgstr ""
 
-#: frontend/src/components/SimpleModeCard.vue:34 frontend/src/news.ts:23
+#: frontend/src/components/SimpleModeCard.vue:34 frontend/src/news.ts:25
 msgid "Mode grands-parents"
 msgstr ""
 
-#: frontend/src/news.ts:24
+#: frontend/src/news.ts:26
 msgid ""
 "Une page à très gros boutons pour le téléphone de ceux qui n'aiment pas "
 "les applications, ouverte par un QR code."
 msgstr ""
 
-#: frontend/src/news.ts:25
+#: frontend/src/news.ts:27
 msgid "Télécommande de la télé et détecteur de mouvement"
 msgstr ""
 
-#: frontend/src/news.ts:26
+#: frontend/src/news.ts:28
 msgid ""
 "Pilotez le cadre avec la télécommande de la télé (HDMI-CEC) ; avec un "
 "petit capteur, l'écran s'éteint quand personne n'est là."
 msgstr ""
 
-#: frontend/src/components/DailyPhotoCard.vue:33 frontend/src/news.ts:27
+#: frontend/src/components/DailyPhotoCard.vue:33 frontend/src/news.ts:29
 msgid "Photo du jour par e-mail"
 msgstr ""
 
-#: frontend/src/news.ts:28
+#: frontend/src/news.ts:30
 msgid ""
 "Pour les proches sans cadre : une photo par jour, un souvenir « ce "
 "jour-là » de préférence."
 msgstr ""
 
-#: frontend/src/news.ts:29
+#: frontend/src/news.ts:31
 msgid "Sauvegarde automatique chaque semaine"
 msgstr ""
 
-#: frontend/src/news.ts:30
+#: frontend/src/news.ts:32
 msgid ""
 "Photos, réglages et messages copiés chaque semaine sur un disque USB ou "
 "un NAS, la nuit."
 msgstr ""
 
-#: frontend/src/news.ts:31
+#: frontend/src/news.ts:33
 msgid "Pimmich sur un ordinateur"
 msgstr ""
 
-#: frontend/src/news.ts:32
+#: frontend/src/news.ts:34
 msgid ""
 "Édition « événement » pour un mariage ou une fête : Pimmich sur un Mac ou"
 " un PC, le diaporama sur une télé ou un vidéoprojecteur (voir "
 "EVENEMENT.md sur GitHub)."
 msgstr ""
 
-#: frontend/src/news.ts:33
+#: frontend/src/news.ts:35
 msgid "Le cadre parle votre langue"
 msgstr ""
 
-#: frontend/src/news.ts:34
+#: frontend/src/news.ts:36
 msgid ""
 "Les textes affichés sur le cadre (jeux, fête, compositions) suivent la "
 "langue choisie dans Affichage."
 msgstr ""
 
-#: frontend/src/news.ts:35
+#: frontend/src/news.ts:37
 msgid "Menu Jeux"
 msgstr ""
 
-#: frontend/src/news.ts:36
+#: frontend/src/news.ts:38
 msgid ""
 "Onze jeux de famille joués depuis les téléphones : lancez une partie, "
 "suivez-la en direct et réglez les temps."
 msgstr ""
 
-#: frontend/src/news.ts:37
+#: frontend/src/news.ts:39
 msgid "Recherche par contenu"
 msgstr ""
 
-#: frontend/src/news.ts:38
+#: frontend/src/news.ts:40
 msgid ""
 "Avec un serveur Immich : cherchez « plage », « chien »... dans la "
 "bibliothèque."
 msgstr ""
 
-#: frontend/src/news.ts:39 frontend/src/views/GuestsView.vue:176
+#: frontend/src/news.ts:41 frontend/src/views/GuestsView.vue:176
 msgid "Mode fête"
 msgstr ""
 
-#: frontend/src/news.ts:40
+#: frontend/src/news.ts:42
 msgid ""
 "Un grand QR code à l'écran : les photos des invités s'affichent tout de "
 "suite, puis dans le Mur de la fête."
 msgstr ""
 
-#: frontend/src/news.ts:41 frontend/src/views/MaintenanceView.vue:220
+#: frontend/src/news.ts:43 frontend/src/views/MaintenanceView.vue:220
 msgid "Profil matériel"
 msgstr ""
 
-#: frontend/src/news.ts:42
+#: frontend/src/news.ts:44
 msgid ""
 "Pimmich s'adapte à votre Raspberry Pi (2, 3, 4 ou 5) et propose des "
 "réglages conseillés."
 msgstr ""
 
-#: frontend/src/news.ts:43
+#: frontend/src/news.ts:45
 msgid "Photos animées et courtes vidéos"
 msgstr ""
 
-#: frontend/src/news.ts:44
+#: frontend/src/news.ts:46
 msgid ""
 "Les photos animées des téléphones s'animent comme des GIF ; les courtes "
 "vidéos tournent en boucle dans les dispositions."
 msgstr ""
 
-#: frontend/src/news.ts:45 frontend/src/views/MediaView.vue:184
+#: frontend/src/news.ts:47 frontend/src/views/MediaView.vue:184
 msgid "Gagner de la place"
 msgstr ""
 
-#: frontend/src/news.ts:46
+#: frontend/src/news.ts:48
 msgid ""
 "Les très gros originaux déjà prêts peuvent être remplacés par une version"
 " réduite."
 msgstr ""
 
-#: frontend/src/news.ts:47
+#: frontend/src/news.ts:49
 msgid "Le travail lourd la nuit"
 msgstr ""
 
-#: frontend/src/news.ts:48
+#: frontend/src/news.ts:50
 msgid ""
 "Les grosses vidéos sont préparées quand le cadre est éteint ; les échecs "
 "sont réessayés chaque nuit."
 msgstr ""
 
-#: frontend/src/news.ts:50
+#: frontend/src/news.ts:52
 msgid ""
 "Tous les médias, préparés ou non, avec un bouton pour rattraper ceux "
 "restés de côté ; détails de l'import en cours."
 msgstr ""
 
-#: frontend/src/news.ts:51
+#: frontend/src/news.ts:53
 msgid "Zone de dessin en plein écran"
 msgstr ""
 
-#: frontend/src/news.ts:52
+#: frontend/src/news.ts:54
 msgid ""
 "Feutre fluo, texte, autocollants, gomme, fonds, pression du stylet : la "
 "page invités a été améliorée."
 msgstr ""
 
-#: frontend/src/components/sources/CloudCards.vue:121 frontend/src/news.ts:53
+#: frontend/src/components/sources/CloudCards.vue:121 frontend/src/news.ts:55
 #: frontend/src/views/NetworkView.vue:144
 #: frontend/src/views/NetworkView.vue:194
 #: templates/configure/tab_sources.html.jinja:529
 msgid "Adresse du cadre"
 msgstr ""
 
-#: frontend/src/news.ts:54
+#: frontend/src/news.ts:56
 msgid ""
 "cadre-photo.local, .home ou Tailscale : plus besoin de connaître "
 "l'adresse IP."
 msgstr ""
 
-#: frontend/src/news.ts:55
+#: frontend/src/news.ts:57
 msgid "GIF animés"
 msgstr ""
 
-#: frontend/src/news.ts:56
+#: frontend/src/news.ts:58
 msgid ""
 "Acceptés par tous les imports et animés à l'écran, en photo seule comme "
 "dans les dispositions."
+msgstr ""
+
+#: frontend/src/uploads.ts:73
+msgid "Envoi interrompu."
+msgstr ""
+
+#: frontend/src/uploads.ts:98
+msgid "Cadre injoignable : vérifiez le Wi-Fi."
+msgstr ""
+
+#: frontend/src/uploads.ts:104
+msgid "Session expirée : reconnectez-vous, puis relancez."
+msgstr ""
+
+#: frontend/src/uploads.ts:106
+#, python-brace-format
+msgid "Le cadre a refusé l'envoi (erreur {code})."
+msgstr ""
+
+#: frontend/src/uploads.ts:126
+msgid "Fichier illisible sur ce téléphone : choisissez-le de nouveau."
+msgstr ""
+
+#: frontend/src/uploads.ts:163
+msgid "Fichier à choisir de nouveau."
+msgstr ""
+
+#: frontend/src/uploads.ts:201
+msgid "Fichier vide."
 msgstr ""
 
 #: frontend/src/components/AgendaCard.vue:32
@@ -799,7 +843,7 @@ msgstr ""
 #: templates/configure/tab_messages.html.jinja:236
 #: templates/configure/tab_son.html.jinja:33
 #: templates/configure/tab_sources.html.jinja:543
-#: templates/upload.html.jinja:167
+#: templates/upload.html.jinja:166
 msgid "Enregistrer"
 msgstr ""
 
@@ -1041,13 +1085,13 @@ msgstr ""
 
 #: frontend/src/components/CaptionEditor.vue:145
 #: templates/configure/tab_legendes.html.jinja:206
-#: templates/upload.html.jinja:255
+#: templates/upload.html.jinja:254
 msgid "Autre couleur"
 msgstr ""
 
 #: frontend/src/components/CaptionEditor.vue:147
 #: templates/configure/tab_legendes.html.jinja:75
-#: templates/upload.html.jinja:263
+#: templates/upload.html.jinja:262
 msgid "Fond"
 msgstr ""
 
@@ -1119,7 +1163,7 @@ msgstr ""
 #: frontend/src/views/TripsView.vue:283
 #: templates/configure/tab_carte.html.jinja:20
 #: templates/configure/tab_legendes.html.jinja:122
-#: templates/upload.html.jinja:247
+#: templates/upload.html.jinja:246
 msgid "Annuler"
 msgstr ""
 
@@ -1143,7 +1187,7 @@ msgstr ""
 #: frontend/src/components/CastCard.vue:46
 #: frontend/src/components/RadioCard.vue:48
 #: frontend/src/views/GamesView.vue:130
-#: templates/configure/_son_radio.html.jinja:5 templates/upload.html.jinja:202
+#: templates/configure/_son_radio.html.jinja:5 templates/upload.html.jinja:201
 msgid "Arrêter"
 msgstr ""
 
@@ -1558,7 +1602,7 @@ msgid ""
 msgstr ""
 
 #: frontend/src/components/PhotoboothCard.vue:43
-#: templates/upload.html.jinja:350
+#: templates/upload.html.jinja:349
 msgid "Papier"
 msgstr ""
 
@@ -1658,7 +1702,7 @@ msgstr ""
 
 #: frontend/src/components/QuoteCard.vue:15
 #: templates/configure/tab_messages.html.jinja:245
-#: templates/upload.html.jinja:352 utils/message_renderer.py:30
+#: templates/upload.html.jinja:351 utils/message_renderer.py:30
 msgid "Nuit"
 msgstr ""
 
@@ -1669,7 +1713,7 @@ msgstr ""
 
 #: frontend/src/components/QuoteCard.vue:15
 #: templates/configure/tab_messages.html.jinja:245
-#: templates/upload.html.jinja:352 utils/message_renderer.py:40
+#: templates/upload.html.jinja:351 utils/message_renderer.py:40
 msgid "Ardoise"
 msgstr ""
 
@@ -1838,7 +1882,7 @@ msgid "Ajouter au cadre"
 msgstr ""
 
 #: frontend/src/components/ScanCard.vue:51 templates/game.html.jinja:67
-#: templates/upload.html.jinja:197
+#: templates/upload.html.jinja:196
 msgid "Recommencer"
 msgstr ""
 
@@ -3569,7 +3613,7 @@ msgstr ""
 
 #: frontend/src/views/DisplayView.vue:58
 #: templates/configure/tab_affichage.html.jinja:116
-#: templates/upload.html.jinja:350
+#: templates/upload.html.jinja:349
 msgid "Blanc"
 msgstr ""
 
@@ -4161,7 +4205,7 @@ msgid "Lancer une partie"
 msgstr ""
 
 #: frontend/src/views/GamesView.vue:99 templates/game.html.jinja:50
-#: templates/upload.html.jinja:76
+#: templates/upload.html.jinja:75
 msgid "Jeu"
 msgstr ""
 
@@ -4777,115 +4821,106 @@ msgstr ""
 msgid "Rien pour l'instant."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:13
+#: frontend/src/views/ImportView.vue:15
 #: templates/configure/tab_actions.html.jinja:74
 msgid "Importer depuis Google Drive"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:14
+#: frontend/src/views/ImportView.vue:16
 #: templates/configure/tab_actions.html.jinja:56
 msgid "Importer depuis Immich"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:15
+#: frontend/src/views/ImportView.vue:17
 #: templates/configure/tab_actions.html.jinja:65
 msgid "Importer depuis Samba"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:16
+#: frontend/src/views/ImportView.vue:18
 #: templates/configure/tab_actions.html.jinja:47
 msgid "Importer depuis la clé USB"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:32
+#: frontend/src/views/ImportView.vue:34
 #: templates/configure/scripts_app.html.jinja:22
 #: templates/configure/scripts_gallery.html.jinja:9
 msgid "Erreur"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:34
+#: frontend/src/views/ImportView.vue:36
 #: templates/configure/scripts_main.html.jinja:1608
 msgid "Erreur de connexion au serveur."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:42
+#: frontend/src/views/ImportView.vue:44
 #: templates/configure/scripts_main.html.jinja:1232
 msgid "Préparation terminée ! Redémarrage du diaporama..."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:45
+#: frontend/src/views/ImportView.vue:47
 #: templates/configure/scripts_main.html.jinja:1223
 msgid "Préparation :"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:46
+#: frontend/src/views/ImportView.vue:48
 #: templates/configure/scripts_main.html.jinja:1268
 msgid "Importation :"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:55
+#: frontend/src/views/ImportView.vue:58
 #: templates/configure/scripts_main.html.jinja:1702
 msgid "Veuillez sélectionner au moins un fichier."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:82
-msgid "Importation réussie !"
-msgstr ""
-
-#: frontend/src/views/ImportView.vue:85
-#: templates/configure/scripts_main.html.jinja:1775
-msgid "Erreur de communication :"
-msgstr ""
-
-#: frontend/src/views/ImportView.vue:97
+#: frontend/src/views/ImportView.vue:69
 #: templates/configure/tab_actions.html.jinja:138
 msgid "Retirer cette photo du cadre ?"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:118 frontend/src/views/ImportView.vue:119
-#: frontend/src/views/ImportView.vue:123
+#: frontend/src/views/ImportView.vue:90 frontend/src/views/ImportView.vue:91
+#: frontend/src/views/ImportView.vue:95
 #: templates/configure/tab_actions.html.jinja:178
 msgid "Envoi impossible."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:141
+#: frontend/src/views/ImportView.vue:113
 #: templates/configure/tab_actions.html.jinja:44
 msgid "Importation des photos"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:149
+#: frontend/src/views/ImportView.vue:121
 #: templates/configure/tab_actions.html.jinja:85
 msgid "Photo en cours de préparation"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:151
+#: frontend/src/views/ImportView.vue:123
 msgid ""
 "L'import depuis Telegram se fait automatiquement à la réception des "
 "photos."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:156
+#: frontend/src/views/ImportView.vue:128
 #: templates/configure/tab_actions.html.jinja:98
 msgid "Importer depuis un Smartphone"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:157
+#: frontend/src/views/ImportView.vue:129
 msgid "Envoyez des photos directement depuis votre téléphone via le navigateur."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:160
+#: frontend/src/views/ImportView.vue:132
 #: templates/configure/scripts_main.html.jinja:1744
 #: templates/configure/scripts_main.html.jinja:1777
 #: templates/configure/tab_actions.html.jinja:106
 msgid "Envoyer les photos"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:169
+#: frontend/src/views/ImportView.vue:138
 #: templates/configure/tab_actions.html.jinja:152
 msgid "Importer une discussion WhatsApp"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:170
+#: frontend/src/views/ImportView.vue:139
 #: templates/configure/tab_actions.html.jinja:153
 msgid ""
 "Dans WhatsApp : ouvrez la discussion (ou le groupe familial) › nom en "
@@ -4895,61 +4930,61 @@ msgid ""
 " de partage."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:174
+#: frontend/src/views/ImportView.vue:143
 #: templates/configure/tab_actions.html.jinja:177
 #, python-brace-format
 msgid "{photos} photos et {videos} vidéos, du {first} au {last}"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:175
+#: frontend/src/views/ImportView.vue:144
 #: templates/configure/tab_actions.html.jinja:159
 msgid "Expéditeurs à importer :"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:178
+#: frontend/src/views/ImportView.vue:147
 #: templates/configure/tab_actions.html.jinja:161
 msgid "Légende des photos :"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:180
+#: frontend/src/views/ImportView.vue:149
 #: templates/configure/tab_actions.html.jinja:163
 msgid "Le message qui accompagne la photo"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:181
+#: frontend/src/views/ImportView.vue:150
 #: templates/configure/tab_actions.html.jinja:164
 msgid "Le prénom de l'expéditeur et son message"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:182
+#: frontend/src/views/ImportView.vue:151
 #: templates/configure/tab_actions.html.jinja:165
 msgid "Le prénom de l'expéditeur"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:183 frontend/src/views/TripsView.vue:338
+#: frontend/src/views/ImportView.vue:152 frontend/src/views/TripsView.vue:338
 #: templates/configure/scripts_gallery.html.jinja:18
 #: templates/configure/tab_actions.html.jinja:166
 #: templates/configure/tab_carte.html.jinja:51
 msgid "Aucune"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:191
+#: frontend/src/views/ImportView.vue:160
 #: templates/configure/tab_actions.html.jinja:115
 msgid "Mes envois"
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:192
+#: frontend/src/views/ImportView.vue:161
 msgid ""
 "Les photos envoyées depuis ce compte s'ajoutent à votre source "
 "personnelle. Touchez la croix pour en retirer une."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:193
+#: frontend/src/views/ImportView.vue:162
 #: templates/configure/tab_actions.html.jinja:118
 msgid "Aucun envoi pour l'instant."
 msgstr ""
 
-#: frontend/src/views/ImportView.vue:196
+#: frontend/src/views/ImportView.vue:165
 #: templates/configure/tab_actions.html.jinja:136
 msgid "Retirer du cadre"
 msgstr ""
@@ -5274,37 +5309,37 @@ msgid "Déplacer les photos de « {source} » vers « {target} » ?"
 msgstr ""
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1341
+#: utils/themed_compositions_extra.py:608 web/workers.py:1378
 msgid "lundi"
 msgstr ""
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1341
+#: utils/themed_compositions_extra.py:608 web/workers.py:1378
 msgid "mardi"
 msgstr ""
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1341
+#: utils/themed_compositions_extra.py:608 web/workers.py:1378
 msgid "mercredi"
 msgstr ""
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1341
+#: utils/themed_compositions_extra.py:608 web/workers.py:1378
 msgid "jeudi"
 msgstr ""
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1341
+#: utils/themed_compositions_extra.py:608 web/workers.py:1378
 msgid "vendredi"
 msgstr ""
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1341
+#: utils/themed_compositions_extra.py:608 web/workers.py:1378
 msgid "samedi"
 msgstr ""
 
 #: frontend/src/views/MaintenanceView.vue:109
-#: utils/themed_compositions_extra.py:608 web/workers.py:1341
+#: utils/themed_compositions_extra.py:608 web/workers.py:1378
 msgid "dimanche"
 msgstr ""
 
@@ -6168,7 +6203,7 @@ msgstr ""
 msgid "À préparer"
 msgstr ""
 
-#: frontend/src/views/MediaView.vue:219
+#: frontend/src/views/MediaView.vue:219 frontend/src/views/UploadsView.vue:48
 msgid "En échec"
 msgstr ""
 
@@ -6270,7 +6305,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:102
 #: templates/configure/tab_messages.html.jinja:9
-#: templates/upload.html.jinja:148
+#: templates/upload.html.jinja:147
 msgid "Titre (optionnel)"
 msgstr ""
 
@@ -6281,7 +6316,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:103
 #: templates/configure/tab_messages.html.jinja:12
-#: templates/upload.html.jinja:71 utils/message_compositions.py:387
+#: templates/upload.html.jinja:70 utils/message_compositions.py:387
 #: web/routes_messages.py:79
 msgid "Message"
 msgstr ""
@@ -6303,7 +6338,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:106
 #: templates/configure/tab_messages.html.jinja:20
-#: templates/upload.html.jinja:151
+#: templates/upload.html.jinja:150
 msgid "Style"
 msgstr ""
 
@@ -6384,7 +6419,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:132
 #: templates/configure/tab_messages.html.jinja:64
-#: templates/upload.html.jinja:155
+#: templates/upload.html.jinja:154
 msgid "Aperçu"
 msgstr ""
 
@@ -6400,7 +6435,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:139
 #: templates/configure/tab_messages.html.jinja:74
-#: templates/upload.html.jinja:159
+#: templates/upload.html.jinja:158
 msgid "Aperçu du message"
 msgstr ""
 
@@ -7821,6 +7856,87 @@ msgid ""
 "proposés, et vous pouvez toujours cliquer sur la carte."
 msgstr ""
 
+#: frontend/src/views/UploadsView.vue:15
+#, python-brace-format
+msgid "{n} Mo"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:24
+msgid "Ne plus envoyer ce fichier ?"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:32
+#: templates/configure/tab_accueil.html.jinja:46
+msgid "Ajouter des photos"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:34
+msgid "Aucun envoi en cours. Tout ce qui a été choisi est arrivé sur le cadre."
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:37
+msgid "à envoyer"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:38
+msgid "arrivés"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:39
+msgid "en échec"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:43
+msgid ""
+"Gardez cette page ouverte jusqu'à la fin. Les photos sont préparées pour "
+"le cadre une fois toutes envoyées."
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:49
+msgid "Tout relancer"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:50
+msgid ""
+"Cette liste est gardée dans ce navigateur : vous pouvez relancer plus "
+"tard."
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:52
+#, python-brace-format
+msgid ""
+"{n} fichier(s) à choisir de nouveau : le navigateur n'y a plus accès. "
+"L'envoi reprendra où il s'était arrêté."
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:53
+msgid "Choisir les fichiers"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:57
+msgid "Relancer"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:58 frontend/src/views/UploadsView.vue:73
+msgid "Ne plus envoyer"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:64
+msgid "Reste à envoyer"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:72
+msgid "En attente"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:79
+msgid "Arrivés sur le cadre"
+msgstr ""
+
+#: frontend/src/views/UploadsView.vue:80
+msgid "Effacer la liste"
+msgstr ""
+
 #: frontend/src/views/VoiceView.vue:17
 #: templates/configure/tab_vocal.html.jinja:4
 msgid "Contrôle Vocal"
@@ -8096,7 +8212,7 @@ msgid ""
 msgstr ""
 
 #: templates/guestbook.html.jinja:6 templates/guestbook.html.jinja:28
-#: templates/login.html.jinja:48 templates/upload.html.jinja:75
+#: templates/login.html.jinja:48 templates/upload.html.jinja:74
 msgid "Livre d'or"
 msgstr ""
 
@@ -8116,7 +8232,7 @@ msgstr ""
 msgid "Le livre d'or est encore vide : soyez le premier à écrire !"
 msgstr ""
 
-#: templates/guestbook.html.jinja:44 templates/upload.html.jinja:73
+#: templates/guestbook.html.jinja:44 templates/upload.html.jinja:72
 #: web/routes_messages.py:74
 msgid "Dessin"
 msgstr ""
@@ -8203,7 +8319,8 @@ msgstr ""
 msgid "Retour"
 msgstr ""
 
-#: templates/simple.html.jinja:54 templates/upload.html.jinja:141
+#: templates/simple.html.jinja:54 templates/upload.html.jinja:84
+#: templates/upload.html.jinja:140
 msgid "Envoyer"
 msgstr ""
 
@@ -8291,224 +8408,224 @@ msgstr ""
 msgid "Initialisation du diaporama..."
 msgstr ""
 
-#: templates/upload.html.jinja:42
+#: templates/upload.html.jinja:41
 msgid "Partager avec le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:43
+#: templates/upload.html.jinja:42
 msgid ""
 "Photos, messages, vocaux et dessins : ils apparaîtront sur le cadre photo"
 " de la famille."
 msgstr ""
 
-#: templates/upload.html.jinja:49
+#: templates/upload.html.jinja:48
 msgid ""
 "Envoyez vos photos de la fête : elles apparaissent tout de suite sur le "
 "cadre, avec votre prénom."
 msgstr ""
 
-#: templates/upload.html.jinja:50
+#: templates/upload.html.jinja:49
 msgid "Envoyer mes photos"
 msgstr ""
 
-#: templates/upload.html.jinja:52
+#: templates/upload.html.jinja:51
 msgid "Imprimer la photo à l'écran"
 msgstr ""
 
-#: templates/upload.html.jinja:60 web/routes_party.py:170
+#: templates/upload.html.jinja:59 web/routes_party.py:170
 msgid "L'imprimante ne répond pas."
 msgstr ""
 
-#: templates/upload.html.jinja:72
+#: templates/upload.html.jinja:71
 msgid "Vocal"
 msgstr ""
 
-#: templates/upload.html.jinja:80
+#: templates/upload.html.jinja:79
 msgid "En ce moment sur le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:81
+#: templates/upload.html.jinja:80
 msgid "Photo affichée sur le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:84
+#: templates/upload.html.jinja:83
 msgid "Un petit mot sur cette photo…"
 msgstr ""
 
-#: templates/upload.html.jinja:132
+#: templates/upload.html.jinja:131
 msgid "Envoyer des photos pour le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:133
+#: templates/upload.html.jinja:132
 msgid "Les photos seront soumises à validation avant d'être affichées."
 msgstr ""
 
-#: templates/upload.html.jinja:136 templates/upload.html.jinja:150
-#: templates/upload.html.jinja:175 templates/upload.html.jinja:265
+#: templates/upload.html.jinja:135 templates/upload.html.jinja:149
+#: templates/upload.html.jinja:174 templates/upload.html.jinja:264
 msgid "Votre prénom (optionnel)"
 msgstr ""
 
-#: templates/upload.html.jinja:147
+#: templates/upload.html.jinja:146
 msgid "Écrire un message sur le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:149
+#: templates/upload.html.jinja:148
 msgid "Votre message…"
 msgstr ""
 
-#: templates/upload.html.jinja:156
+#: templates/upload.html.jinja:155
 msgid "Afficher sur le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:160
+#: templates/upload.html.jinja:159
 msgid "Le message reste affiché 7 jours."
 msgstr ""
 
-#: templates/upload.html.jinja:164
+#: templates/upload.html.jinja:163
 msgid "Laisser un message vocal"
 msgstr ""
 
-#: templates/upload.html.jinja:165
+#: templates/upload.html.jinja:164
 msgid ""
 "Le cadre le lira à voix haute quand votre message passera (90 secondes au"
 " plus)."
 msgstr ""
 
-#: templates/upload.html.jinja:171
+#: templates/upload.html.jinja:170
 msgid ""
 "Enregistrez-vous avec l'application Dictaphone du téléphone, puis "
 "choisissez le fichier :"
 msgstr ""
 
-#: templates/upload.html.jinja:176
+#: templates/upload.html.jinja:175
 msgid "Envoyer le message vocal"
 msgstr ""
 
 #: templates/configure/tab_accueil.html.jinja:335
-#: templates/upload.html.jinja:220 templates/upload.html.jinja:341
-#: templates/upload.html.jinja:684 templates/upload.html.jinja:721
+#: templates/upload.html.jinja:219 templates/upload.html.jinja:340
+#: templates/upload.html.jinja:683 templates/upload.html.jinja:720
 msgid "Échec de l'envoi. Vérifiez la connexion au cadre."
 msgstr ""
 
-#: templates/upload.html.jinja:228
+#: templates/upload.html.jinja:227
 msgid "Faire un dessin pour le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:229
+#: templates/upload.html.jinja:228
 msgid ""
 "Dessinez avec le doigt, ajoutez des autocollants ou du texte, puis "
 "envoyez. Le bouton plein écran agrandit la zone de dessin."
 msgstr ""
 
-#: templates/upload.html.jinja:234
+#: templates/upload.html.jinja:233
 msgid "Tournez le téléphone pour dessiner en grand"
 msgstr ""
 
-#: templates/upload.html.jinja:235 templates/upload.html.jinja:342
+#: templates/upload.html.jinja:234 templates/upload.html.jinja:341
 msgid "Quitter le plein écran"
 msgstr ""
 
-#: templates/upload.html.jinja:240
+#: templates/upload.html.jinja:239
 msgid "Crayon"
 msgstr ""
 
-#: templates/upload.html.jinja:241
+#: templates/upload.html.jinja:240
 msgid "Feutre fluo"
 msgstr ""
 
-#: templates/upload.html.jinja:241
+#: templates/upload.html.jinja:240
 msgid "Fluo"
 msgstr ""
 
-#: templates/upload.html.jinja:242
+#: templates/upload.html.jinja:241
 msgid "Texte"
 msgstr ""
 
-#: templates/upload.html.jinja:243
+#: templates/upload.html.jinja:242
 msgid "Autocollants"
 msgstr ""
 
-#: templates/upload.html.jinja:244
+#: templates/upload.html.jinja:243
 msgid "Gomme"
 msgstr ""
 
-#: templates/upload.html.jinja:248
+#: templates/upload.html.jinja:247
 msgid "Rétablir"
 msgstr ""
 
-#: templates/upload.html.jinja:249
+#: templates/upload.html.jinja:248
 msgid "Tout effacer"
 msgstr ""
 
-#: templates/upload.html.jinja:250 templates/upload.html.jinja:342
+#: templates/upload.html.jinja:249 templates/upload.html.jinja:341
 msgid "Plein écran"
 msgstr ""
 
-#: templates/upload.html.jinja:259
+#: templates/upload.html.jinja:258
 msgid "Épaisseur"
 msgstr ""
 
-#: templates/upload.html.jinja:266
+#: templates/upload.html.jinja:265
 msgid "Envoyer le dessin"
 msgstr ""
 
-#: templates/upload.html.jinja:336
+#: templates/upload.html.jinja:335
 msgid "Touchez le dessin pour poser l'autocollant"
 msgstr ""
 
-#: templates/upload.html.jinja:337
+#: templates/upload.html.jinja:336
 msgid "Touchez le dessin pour écrire un texte"
 msgstr ""
 
-#: templates/upload.html.jinja:338
+#: templates/upload.html.jinja:337
 msgid "Texte à écrire sur le dessin :"
 msgstr ""
 
-#: templates/upload.html.jinja:339
+#: templates/upload.html.jinja:338
 msgid "Votre dessin précédent a été retrouvé."
 msgstr ""
 
-#: templates/upload.html.jinja:340
+#: templates/upload.html.jinja:339
 msgid "Faites d'abord un dessin."
 msgstr ""
 
-#: templates/upload.html.jinja:351
+#: templates/upload.html.jinja:350
 msgid "Quadrillage"
 msgstr ""
 
-#: templates/upload.html.jinja:351
+#: templates/upload.html.jinja:350
 msgid "Cahier"
 msgstr ""
 
-#: templates/upload.html.jinja:352
+#: templates/upload.html.jinja:351
 msgid "Kraft"
 msgstr ""
 
-#: templates/upload.html.jinja:645
+#: templates/upload.html.jinja:644
 msgid "Ajouter cette page à l'écran d'accueil du téléphone"
 msgstr ""
 
-#: templates/upload.html.jinja:647
+#: templates/upload.html.jinja:646
 msgid "dans Safari, touchez le bouton Partager puis « Sur l'écran d'accueil »."
 msgstr ""
 
-#: templates/upload.html.jinja:648
+#: templates/upload.html.jinja:647
 msgid "dans Chrome, ouvrez le menu ⋮ puis « Ajouter à l'écran d'accueil »."
 msgstr ""
 
-#: templates/upload.html.jinja:650
+#: templates/upload.html.jinja:649
 msgid "Pimmich s'ouvrira alors comme une application, directement sur cette page."
 msgstr ""
 
-#: templates/upload.html.jinja:655
+#: templates/upload.html.jinja:654
 msgid "Connexion administrateur"
 msgstr ""
 
-#: templates/upload.html.jinja:704
+#: templates/upload.html.jinja:703
 msgid "fichier(s) en cours d'envoi..."
 msgstr ""
 
-#: templates/upload.html.jinja:715
+#: templates/upload.html.jinja:714
 msgid "Envoi trop volumineux : envoyez moins de fichiers à la fois."
 msgstr ""
 
@@ -9021,6 +9138,10 @@ msgstr ""
 msgid "Données invalides reçues du serveur."
 msgstr ""
 
+#: templates/configure/scripts_main.html.jinja:1775
+msgid "Erreur de communication :"
+msgstr ""
+
 #: templates/configure/scripts_main.html.jinja:1821
 #: templates/configure/tab_actions.html.jinja:229
 msgid "Uploader"
@@ -9181,10 +9302,6 @@ msgstr ""
 
 #: templates/configure/tab_accueil.html.jinja:43
 msgid "Actions rapides"
-msgstr ""
-
-#: templates/configure/tab_accueil.html.jinja:46
-msgid "Ajouter des photos"
 msgstr ""
 
 #: templates/configure/tab_accueil.html.jinja:47
@@ -11517,7 +11634,7 @@ msgstr ""
 msgid "Imports terminés"
 msgstr ""
 
-#: utils/notify.py:23 web/workers.py:1263
+#: utils/notify.py:23 web/workers.py:1300
 msgid "Médias impossibles à préparer"
 msgstr ""
 
@@ -12614,7 +12731,7 @@ msgstr ""
 msgid "Home Assistant désactivé."
 msgstr ""
 
-#: web/routes_imports.py:211
+#: web/routes_imports.py:211 web/routes_uploads.py:113
 #, python-format
 msgid "%(count)s photo(s) envoyée(s)"
 msgstr ""
@@ -13890,7 +14007,7 @@ msgstr ""
 msgid "Maison placée : voyages et sorties sont recalculés."
 msgstr ""
 
-#: web/routes_trips.py:332
+#: web/routes_trips.py:332 web/routes_uploads.py:110
 msgid "Aucun fichier reçu."
 msgstr ""
 
@@ -13914,6 +14031,26 @@ msgstr ""
 
 #: web/routes_trips.py:349
 msgid "Lieux importés oubliés."
+msgstr ""
+
+#: web/routes_uploads.py:72
+msgid "Envoi introuvable."
+msgstr ""
+
+#: web/routes_uploads.py:83 web/routes_uploads.py:98
+msgid "Envoi incorrect."
+msgstr ""
+
+#: web/routes_uploads.py:89
+msgid "Ce type de fichier n'est pas pris en charge par le cadre."
+msgstr ""
+
+#: web/routes_uploads.py:95
+msgid "Plus assez de place sur le cadre."
+msgstr ""
+
+#: web/routes_uploads.py:97
+msgid "Envoi à reprendre."
 msgstr ""
 
 #: web/routes_voice.py:32
@@ -14012,52 +14149,52 @@ msgstr ""
 msgid "Sauvegarde automatique impossible"
 msgstr ""
 
-#: web/workers.py:1215
+#: web/workers.py:1252
 msgid "Diaporama instable"
 msgstr ""
 
-#: web/workers.py:1215
+#: web/workers.py:1252
 #, python-format
 msgid "Il a dû être relancé %(count)s fois en une heure."
 msgstr ""
 
-#: web/workers.py:1264
+#: web/workers.py:1301
 #, python-format
 msgid ""
 "%(count)s média(s) n'ont pas pu être préparés malgré un nouvel essai "
 "cette nuit : %(names)s"
 msgstr ""
 
-#: web/workers.py:1344
+#: web/workers.py:1381
 #, python-format
 msgid "l'anniversaire de mariage de %(name)s (%(years)s ans)"
 msgstr ""
 
-#: web/workers.py:1346
+#: web/workers.py:1383
 #, python-format
 msgid "l'anniversaire de %(name)s (%(years)s ans)"
 msgstr ""
 
-#: web/workers.py:1346
+#: web/workers.py:1383
 #, python-format
 msgid "l'anniversaire de %(name)s"
 msgstr ""
 
-#: web/workers.py:1348
+#: web/workers.py:1385
 msgid "C'est aujourd'hui !"
 msgstr ""
 
-#: web/workers.py:1348
+#: web/workers.py:1385
 #, python-format
 msgid "Aujourd'hui, c'est %(what)s."
 msgstr ""
 
-#: web/workers.py:1349
+#: web/workers.py:1386
 #, python-format
 msgid "Anniversaire dans %(days)s jours"
 msgstr ""
 
-#: web/workers.py:1350
+#: web/workers.py:1387
 #, python-format
 msgid ""
 "%(day)s, c'est %(what)s. Enregistrez un message vocal ou écrivez un mot "

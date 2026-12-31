@@ -22,6 +22,7 @@ export const router = createRouter({
     { path: "/reseau", component: () => import("./views/NetworkView.vue") },
     { path: "/commande-vocale", component: () => import("./views/VoiceView.vue") },
     { path: "/importer", component: () => import("./views/ImportView.vue") },
+    { path: "/envois", component: () => import("./views/UploadsView.vue") },
     { path: "/invites", component: () => import("./views/GuestsView.vue") },
     { path: "/legendes", component: () => import("./views/CaptionsView.vue") },
     { path: "/son", component: () => import("./views/SoundView.vue") },

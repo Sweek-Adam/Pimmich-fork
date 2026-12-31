@@ -25,6 +25,7 @@ export const groups: NavGroup[] = [
   ] },
   { key: "photos", label: () => t("Photos"), icon: "fa-images", items: [
     { label: () => t("Importer"), icon: "fa-file-import", tab: "tab-actions", route: "/importer" },
+    { label: () => t("Suivi des envois"), icon: "fa-upload", tab: "tab-actions", route: "/envois" },
     { label: () => t("Sources"), icon: "fa-folder-open", tab: "tab-sources", route: "/sources" },
     { label: () => t("Préparation des médias"), icon: "fa-cogs", tab: "tab-preparation", route: "/preparation" },
     { label: () => t("Bibliothèque"), icon: "fa-th", tab: "tab-apercu", route: "/bibliotheque" },

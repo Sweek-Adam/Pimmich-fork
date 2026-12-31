@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 28, date: "2026-12-31", icon: "fa-upload", title: () => t("Envoyer beaucoup de photos d'un coup"),
+    text: () => t("Les fichiers partent un par un, sans limite de poids. Une page montre ce qu'il reste à envoyer, et garde les échecs pour les relancer."), route: "/envois" },
   { id: 27, date: "2026-10-26", icon: "fa-palette", title: () => t("Coloriser les photos noir et blanc"),
     text: () => t("Les vieilles photos noir et blanc retrouvent des couleurs, calculées sur le cadre (une copie, l'original ne change pas). À installer une fois dans Importer."), route: "/importer" },
   { id: 26, date: "2026-10-26", icon: "fa-magic", title: () => t("Légendes proposées automatiquement"),

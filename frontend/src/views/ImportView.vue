@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref } from "vue";
+import { useRouter } from "vue-router";
 import { get, post } from "../api";
 import { currentLang, t } from "../i18n";
 import { notify, run } from "../toast";
+import { addFiles, failed, loadUploadList, remaining } from "../uploads";
 import ScanCard from "../components/ScanCard.vue";
 import ColorizeCard from "../components/ColorizeCard.vue";
 
@@ -47,45 +49,15 @@ function startImport(source: Source) {
 }
 
 // --- Envoi depuis ce téléphone / cet ordinateur ---
-const upload = reactive({ busy: false, percent: 0, message: "" });
+const router = useRouter();
 const fileInput = ref<HTMLInputElement | null>(null);
+const unfinished = computed(() => remaining.value.length + failed.value.length);
 
-async function sendPhotos() {
-  const files = fileInput.value?.files;
-  if (!files?.length) return notify(t("Veuillez sélectionner au moins un fichier."), true);
-  const form = new FormData();
-  for (const file of Array.from(files)) form.append("photos", file);
-  Object.assign(upload, { busy: true, percent: 0, message: "" });
-  let failed = false;
-  try {
-    const response = await fetch("/import-smartphone", { method: "POST", body: form, credentials: "same-origin" });
-    if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const parts = buffer.split("\n\n");
-      buffer = parts.pop() ?? "";
-      for (const part of parts) {
-        if (!part.startsWith("data: ")) continue;
-        try {
-          const data: Step = JSON.parse(part.slice(6));
-          upload.percent = data.percent ?? upload.percent;
-          upload.message = data.message ?? "";
-          if (data.type === "error") failed = true;
-        } catch { /* ligne incomplète */ }
-      }
-    }
-    if (!failed) { notify(t("Importation réussie !")); if (fileInput.value) fileInput.value.value = ""; }
-    else notify(upload.message, true);
-  } catch (e) {
-    notify(`${t("Erreur de communication :")} ${(e as Error).message}`, true);
-  }
-  upload.busy = false;
-  loadUploads();
+function sendPhotos() {
+  const files = Array.from(fileInput.value?.files || []);
+  if (!files.length) return notify(t("Veuillez sélectionner au moins un fichier."), true);
+  addFiles(files);
+  router.push("/envois");
 }
 
 // --- Mes envois ---
@@ -132,7 +104,7 @@ async function importWhatsapp() {
   if (done) wa.summary = null;
 }
 
-onMounted(loadUploads);
+onMounted(() => { loadUploads(); loadUploadList(); });
 onUnmounted(() => stream?.close());
 </script>
 
@@ -140,7 +112,7 @@ onUnmounted(() => stream?.close());
   <section class="card">
     <div class="card-head"><h2><i class="fas fa-file-import"></i>{{ t("Importation des photos") }}</h2></div>
     <div class="sources">
-      <button v-for="s in sources" :key="s.key" class="btn source" type="button" :disabled="!!job.source || upload.busy" @click="startImport(s.key)">
+      <button v-for="s in sources" :key="s.key" class="btn source" type="button" :disabled="!!job.source" @click="startImport(s.key)">
         <i :class="[s.icon, job.source === s.key ? 'fa-spin' : '']"></i>{{ s.label }}</button>
     </div>
     <div v-if="job.source" class="progress-box">
@@ -157,12 +129,9 @@ onUnmounted(() => stream?.close());
       <p class="small muted">{{ t("Envoyez des photos directement depuis votre téléphone via le navigateur.") }}</p>
       <form class="send" @submit.prevent="sendPhotos">
         <input ref="fileInput" type="file" accept="image/*,video/*" multiple>
-        <button class="btn primary" type="submit" :disabled="upload.busy || !!job.source"><i class="fas fa-upload"></i>{{ t("Envoyer les photos") }}</button>
+        <button class="btn primary" type="submit" :disabled="!!job.source"><i class="fas fa-upload"></i>{{ t("Envoyer les photos") }}</button>
       </form>
-      <div v-if="upload.busy" class="progress-box">
-        <div class="bar"><span :style="{ width: upload.percent + '%' }"></span></div>
-        <p class="small">{{ upload.percent }}% · {{ upload.message }}</p>
-      </div>
+      <RouterLink to="/envois" class="btn follow"><i class="fas fa-tasks"></i>{{ t("Suivi des envois") }}<span v-if="unfinished" class="pill warn">{{ unfinished }}</span></RouterLink>
     </section>
 
     <section class="card">
@@ -211,6 +180,7 @@ onUnmounted(() => stream?.close());
 .two { margin: 1rem 0; }
 .two .card + .card { margin-top: 0; }
 .send { display: grid; gap: .6rem; margin-top: .7rem; }
+.follow { margin-top: .6rem; }
 .wa-file { margin: .7rem 0; }
 .wa-summary { display: grid; gap: .5rem; padding: .8rem; border-radius: 12px; background: var(--surface-2); }
 .check { display: flex; align-items: center; gap: .3rem; }
