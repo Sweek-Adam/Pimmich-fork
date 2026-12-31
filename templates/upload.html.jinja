@@ -19,8 +19,7 @@
     .reactions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .reaction { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 1.1rem; cursor: pointer; }
     .reaction:hover { border-color: var(--accent); }
-    .comment { display: flex; gap: 8px; margin-top: 10px; }
-    .comment input { flex: 1; min-width: 0; }
+    .comment { display: grid; gap: 10px; margin-top: 10px; }
     section[id] { scroll-margin-top: 64px; }
     .record { display: grid; justify-items: center; gap: 6px; }
     .party { background: linear-gradient(135deg, #6d28d9, #db2777); color: #fff; border: 0; }
@@ -82,7 +81,7 @@
       <div id="now-reactions" class="reactions"></div>
       <form id="comment-form" class="comment">
         <input id="comment-text" type="text" maxlength="120" placeholder="{{ _('Un petit mot sur cette photo…') }}">
-        <button class="btn" type="submit">💬</button>
+        <button class="btn" type="submit">💬 {{ _('Envoyer') }}</button>
       </form>
       <p id="comment-status" class="small muted"></p>
     </section>
