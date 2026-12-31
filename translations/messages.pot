@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 09:56+0100\n"
+"POT-Creation-Date: 2026-12-31 10:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -260,7 +260,7 @@ msgstr ""
 
 #: frontend/src/nav.ts:26 frontend/src/views/LibraryView.vue:125
 #: templates/configure.html.jinja:96 templates/configure.html.jinja:246
-#: templates/configure/_tour.html.jinja:32 templates/upload.html.jinja:68
+#: templates/configure/_tour.html.jinja:32 templates/upload.html.jinja:79
 msgid "Photos"
 msgstr ""
 
@@ -271,7 +271,7 @@ msgid "Importer"
 msgstr ""
 
 #: frontend/src/nav.ts:28 frontend/src/views/ImportView.vue:134
-#: frontend/src/views/UploadsView.vue:31
+#: frontend/src/views/UploadsView.vue:31 templates/upload.html.jinja:150
 msgid "Suivi des envois"
 msgstr ""
 
@@ -672,11 +672,11 @@ msgid ""
 "dans les dispositions."
 msgstr ""
 
-#: frontend/src/uploads.ts:73
+#: frontend/src/uploads.ts:73 templates/upload.html.jinja:720
 msgid "Envoi interrompu."
 msgstr ""
 
-#: frontend/src/uploads.ts:98
+#: frontend/src/uploads.ts:98 templates/upload.html.jinja:718
 msgid "Cadre injoignable : vérifiez le Wi-Fi."
 msgstr ""
 
@@ -684,20 +684,20 @@ msgstr ""
 msgid "Session expirée : reconnectez-vous, puis relancez."
 msgstr ""
 
-#: frontend/src/uploads.ts:106
+#: frontend/src/uploads.ts:106 templates/upload.html.jinja:718
 #, python-brace-format
 msgid "Le cadre a refusé l'envoi (erreur {code})."
 msgstr ""
 
-#: frontend/src/uploads.ts:126
+#: frontend/src/uploads.ts:126 templates/upload.html.jinja:719
 msgid "Fichier illisible sur ce téléphone : choisissez-le de nouveau."
 msgstr ""
 
-#: frontend/src/uploads.ts:163
+#: frontend/src/uploads.ts:163 templates/upload.html.jinja:719
 msgid "Fichier à choisir de nouveau."
 msgstr ""
 
-#: frontend/src/uploads.ts:201
+#: frontend/src/uploads.ts:201 templates/upload.html.jinja:720
 msgid "Fichier vide."
 msgstr ""
 
@@ -843,7 +843,7 @@ msgstr ""
 #: templates/configure/tab_messages.html.jinja:236
 #: templates/configure/tab_son.html.jinja:33
 #: templates/configure/tab_sources.html.jinja:543
-#: templates/upload.html.jinja:166
+#: templates/upload.html.jinja:188
 msgid "Enregistrer"
 msgstr ""
 
@@ -1085,13 +1085,13 @@ msgstr ""
 
 #: frontend/src/components/CaptionEditor.vue:145
 #: templates/configure/tab_legendes.html.jinja:206
-#: templates/upload.html.jinja:254
+#: templates/upload.html.jinja:276
 msgid "Autre couleur"
 msgstr ""
 
 #: frontend/src/components/CaptionEditor.vue:147
 #: templates/configure/tab_legendes.html.jinja:75
-#: templates/upload.html.jinja:262
+#: templates/upload.html.jinja:284
 msgid "Fond"
 msgstr ""
 
@@ -1163,7 +1163,7 @@ msgstr ""
 #: frontend/src/views/TripsView.vue:283
 #: templates/configure/tab_carte.html.jinja:20
 #: templates/configure/tab_legendes.html.jinja:122
-#: templates/upload.html.jinja:246
+#: templates/upload.html.jinja:268
 msgid "Annuler"
 msgstr ""
 
@@ -1187,7 +1187,7 @@ msgstr ""
 #: frontend/src/components/CastCard.vue:46
 #: frontend/src/components/RadioCard.vue:48
 #: frontend/src/views/GamesView.vue:130
-#: templates/configure/_son_radio.html.jinja:5 templates/upload.html.jinja:201
+#: templates/configure/_son_radio.html.jinja:5 templates/upload.html.jinja:223
 msgid "Arrêter"
 msgstr ""
 
@@ -1602,7 +1602,7 @@ msgid ""
 msgstr ""
 
 #: frontend/src/components/PhotoboothCard.vue:43
-#: templates/upload.html.jinja:349
+#: templates/upload.html.jinja:371
 msgid "Papier"
 msgstr ""
 
@@ -1702,7 +1702,7 @@ msgstr ""
 
 #: frontend/src/components/QuoteCard.vue:15
 #: templates/configure/tab_messages.html.jinja:245
-#: templates/upload.html.jinja:351 utils/message_renderer.py:30
+#: templates/upload.html.jinja:373 utils/message_renderer.py:30
 msgid "Nuit"
 msgstr ""
 
@@ -1713,7 +1713,7 @@ msgstr ""
 
 #: frontend/src/components/QuoteCard.vue:15
 #: templates/configure/tab_messages.html.jinja:245
-#: templates/upload.html.jinja:351 utils/message_renderer.py:40
+#: templates/upload.html.jinja:373 utils/message_renderer.py:40
 msgid "Ardoise"
 msgstr ""
 
@@ -1882,7 +1882,7 @@ msgid "Ajouter au cadre"
 msgstr ""
 
 #: frontend/src/components/ScanCard.vue:51 templates/game.html.jinja:67
-#: templates/upload.html.jinja:196
+#: templates/upload.html.jinja:218
 msgid "Recommencer"
 msgstr ""
 
@@ -3613,7 +3613,7 @@ msgstr ""
 
 #: frontend/src/views/DisplayView.vue:58
 #: templates/configure/tab_affichage.html.jinja:116
-#: templates/upload.html.jinja:349
+#: templates/upload.html.jinja:371
 msgid "Blanc"
 msgstr ""
 
@@ -4205,7 +4205,7 @@ msgid "Lancer une partie"
 msgstr ""
 
 #: frontend/src/views/GamesView.vue:99 templates/game.html.jinja:50
-#: templates/upload.html.jinja:75
+#: templates/upload.html.jinja:86
 msgid "Jeu"
 msgstr ""
 
@@ -5372,7 +5372,7 @@ msgstr ""
 
 #: frontend/src/views/MaintenanceView.vue:131
 #: templates/configure/tab_maintenance.html.jinja:144 web/routes_frames.py:121
-#: web/routes_frames.py:305 web/routes_guests.py:96 web/routes_guests.py:101
+#: web/routes_frames.py:305 web/routes_guests.py:100 web/routes_guests.py:105
 #: web/routes_imports.py:654 web/routes_imports.py:692 web/routes_system.py:923
 msgid "Aucun fichier sélectionné."
 msgstr ""
@@ -6305,7 +6305,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:102
 #: templates/configure/tab_messages.html.jinja:9
-#: templates/upload.html.jinja:147
+#: templates/upload.html.jinja:169
 msgid "Titre (optionnel)"
 msgstr ""
 
@@ -6316,7 +6316,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:103
 #: templates/configure/tab_messages.html.jinja:12
-#: templates/upload.html.jinja:70 utils/message_compositions.py:387
+#: templates/upload.html.jinja:81 utils/message_compositions.py:387
 #: web/routes_messages.py:79
 msgid "Message"
 msgstr ""
@@ -6338,7 +6338,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:106
 #: templates/configure/tab_messages.html.jinja:20
-#: templates/upload.html.jinja:150
+#: templates/upload.html.jinja:172
 msgid "Style"
 msgstr ""
 
@@ -6419,7 +6419,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:132
 #: templates/configure/tab_messages.html.jinja:64
-#: templates/upload.html.jinja:154
+#: templates/upload.html.jinja:176
 msgid "Aperçu"
 msgstr ""
 
@@ -6435,7 +6435,7 @@ msgstr ""
 
 #: frontend/src/views/MessagesView.vue:139
 #: templates/configure/tab_messages.html.jinja:74
-#: templates/upload.html.jinja:158
+#: templates/upload.html.jinja:180
 msgid "Aperçu du message"
 msgstr ""
 
@@ -6449,9 +6449,9 @@ msgid "Aucun message pour l'instant."
 msgstr ""
 
 #: frontend/src/views/MessagesView.vue:152
-#: templates/configure/tab_messages.html.jinja:129 web/routes_guests.py:141
-#: web/routes_guests.py:423 web/routes_guests.py:432 web/routes_guests.py:455
-#: web/routes_guests.py:464 web/routes_guests.py:487 web/routes_guests.py:495
+#: templates/configure/tab_messages.html.jinja:129 web/routes_guests.py:155
+#: web/routes_guests.py:480 web/routes_guests.py:489 web/routes_guests.py:512
+#: web/routes_guests.py:521 web/routes_guests.py:544 web/routes_guests.py:552
 msgid "Invité"
 msgstr ""
 
@@ -7856,12 +7856,12 @@ msgid ""
 "proposés, et vous pouvez toujours cliquer sur la carte."
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:15
+#: frontend/src/views/UploadsView.vue:15 templates/upload.html.jinja:720
 #, python-brace-format
 msgid "{n} Mo"
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:24
+#: frontend/src/views/UploadsView.vue:24 templates/upload.html.jinja:721
 msgid "Ne plus envoyer ce fichier ?"
 msgstr ""
 
@@ -7874,15 +7874,15 @@ msgstr ""
 msgid "Aucun envoi en cours. Tout ce qui a été choisi est arrivé sur le cadre."
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:37
+#: frontend/src/views/UploadsView.vue:37 templates/upload.html.jinja:152
 msgid "à envoyer"
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:38
+#: frontend/src/views/UploadsView.vue:38 templates/upload.html.jinja:153
 msgid "arrivés"
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:39
+#: frontend/src/views/UploadsView.vue:39 templates/upload.html.jinja:154
 msgid "en échec"
 msgstr ""
 
@@ -7892,11 +7892,11 @@ msgid ""
 "le cadre une fois toutes envoyées."
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:49
+#: frontend/src/views/UploadsView.vue:49 templates/upload.html.jinja:159
 msgid "Tout relancer"
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:50
+#: frontend/src/views/UploadsView.vue:50 templates/upload.html.jinja:160
 msgid ""
 "Cette liste est gardée dans ce navigateur : vous pouvez relancer plus "
 "tard."
@@ -7909,15 +7909,16 @@ msgid ""
 "L'envoi reprendra où il s'était arrêté."
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:53
+#: frontend/src/views/UploadsView.vue:53 templates/upload.html.jinja:161
 msgid "Choisir les fichiers"
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:57
+#: frontend/src/views/UploadsView.vue:57 templates/upload.html.jinja:721
 msgid "Relancer"
 msgstr ""
 
 #: frontend/src/views/UploadsView.vue:58 frontend/src/views/UploadsView.vue:73
+#: templates/upload.html.jinja:721
 msgid "Ne plus envoyer"
 msgstr ""
 
@@ -7925,7 +7926,7 @@ msgstr ""
 msgid "Reste à envoyer"
 msgstr ""
 
-#: frontend/src/views/UploadsView.vue:72
+#: frontend/src/views/UploadsView.vue:72 templates/upload.html.jinja:720
 msgid "En attente"
 msgstr ""
 
@@ -8212,7 +8213,7 @@ msgid ""
 msgstr ""
 
 #: templates/guestbook.html.jinja:6 templates/guestbook.html.jinja:28
-#: templates/login.html.jinja:48 templates/upload.html.jinja:74
+#: templates/login.html.jinja:48 templates/upload.html.jinja:85
 msgid "Livre d'or"
 msgstr ""
 
@@ -8232,13 +8233,13 @@ msgstr ""
 msgid "Le livre d'or est encore vide : soyez le premier à écrire !"
 msgstr ""
 
-#: templates/guestbook.html.jinja:44 templates/upload.html.jinja:72
+#: templates/guestbook.html.jinja:44 templates/upload.html.jinja:83
 #: web/routes_messages.py:74
 msgid "Dessin"
 msgstr ""
 
-#: templates/guestbook.html.jinja:48 web/routes_guests.py:436
-#: web/routes_guests.py:467 web/routes_guests.py:497
+#: templates/guestbook.html.jinja:48 web/routes_guests.py:493
+#: web/routes_guests.py:524 web/routes_guests.py:554
 msgid "Un invité"
 msgstr ""
 
@@ -8319,8 +8320,8 @@ msgstr ""
 msgid "Retour"
 msgstr ""
 
-#: templates/simple.html.jinja:54 templates/upload.html.jinja:84
-#: templates/upload.html.jinja:140
+#: templates/simple.html.jinja:54 templates/upload.html.jinja:95
+#: templates/upload.html.jinja:147
 msgid "Envoyer"
 msgstr ""
 
@@ -8408,225 +8409,221 @@ msgstr ""
 msgid "Initialisation du diaporama..."
 msgstr ""
 
-#: templates/upload.html.jinja:41
+#: templates/upload.html.jinja:52
 msgid "Partager avec le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:42
+#: templates/upload.html.jinja:53
 msgid ""
 "Photos, messages, vocaux et dessins : ils apparaîtront sur le cadre photo"
 " de la famille."
 msgstr ""
 
-#: templates/upload.html.jinja:48
+#: templates/upload.html.jinja:59
 msgid ""
 "Envoyez vos photos de la fête : elles apparaissent tout de suite sur le "
 "cadre, avec votre prénom."
 msgstr ""
 
-#: templates/upload.html.jinja:49
+#: templates/upload.html.jinja:60
 msgid "Envoyer mes photos"
 msgstr ""
 
-#: templates/upload.html.jinja:51
+#: templates/upload.html.jinja:62
 msgid "Imprimer la photo à l'écran"
 msgstr ""
 
-#: templates/upload.html.jinja:59 web/routes_party.py:170
+#: templates/upload.html.jinja:70 web/routes_party.py:170
 msgid "L'imprimante ne répond pas."
 msgstr ""
 
-#: templates/upload.html.jinja:71
+#: templates/upload.html.jinja:82
 msgid "Vocal"
 msgstr ""
 
-#: templates/upload.html.jinja:79
+#: templates/upload.html.jinja:90
 msgid "En ce moment sur le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:80
+#: templates/upload.html.jinja:91
 msgid "Photo affichée sur le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:83
+#: templates/upload.html.jinja:94
 msgid "Un petit mot sur cette photo…"
 msgstr ""
 
-#: templates/upload.html.jinja:131
+#: templates/upload.html.jinja:142
 msgid "Envoyer des photos pour le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:132
+#: templates/upload.html.jinja:143
 msgid "Les photos seront soumises à validation avant d'être affichées."
 msgstr ""
 
-#: templates/upload.html.jinja:135 templates/upload.html.jinja:149
-#: templates/upload.html.jinja:174 templates/upload.html.jinja:264
+#: templates/upload.html.jinja:146 templates/upload.html.jinja:171
+#: templates/upload.html.jinja:196 templates/upload.html.jinja:286
 msgid "Votre prénom (optionnel)"
 msgstr ""
 
-#: templates/upload.html.jinja:146
+#: templates/upload.html.jinja:168
 msgid "Écrire un message sur le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:148
+#: templates/upload.html.jinja:170
 msgid "Votre message…"
 msgstr ""
 
-#: templates/upload.html.jinja:155
+#: templates/upload.html.jinja:177
 msgid "Afficher sur le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:159
+#: templates/upload.html.jinja:181
 msgid "Le message reste affiché 7 jours."
 msgstr ""
 
-#: templates/upload.html.jinja:163
+#: templates/upload.html.jinja:185
 msgid "Laisser un message vocal"
 msgstr ""
 
-#: templates/upload.html.jinja:164
+#: templates/upload.html.jinja:186
 msgid ""
 "Le cadre le lira à voix haute quand votre message passera (90 secondes au"
 " plus)."
 msgstr ""
 
-#: templates/upload.html.jinja:170
+#: templates/upload.html.jinja:192
 msgid ""
 "Enregistrez-vous avec l'application Dictaphone du téléphone, puis "
 "choisissez le fichier :"
 msgstr ""
 
-#: templates/upload.html.jinja:175
+#: templates/upload.html.jinja:197
 msgid "Envoyer le message vocal"
 msgstr ""
 
 #: templates/configure/tab_accueil.html.jinja:335
-#: templates/upload.html.jinja:219 templates/upload.html.jinja:340
-#: templates/upload.html.jinja:683 templates/upload.html.jinja:720
+#: templates/upload.html.jinja:241 templates/upload.html.jinja:362
+#: templates/upload.html.jinja:705
 msgid "Échec de l'envoi. Vérifiez la connexion au cadre."
 msgstr ""
 
-#: templates/upload.html.jinja:227
+#: templates/upload.html.jinja:249
 msgid "Faire un dessin pour le cadre"
 msgstr ""
 
-#: templates/upload.html.jinja:228
+#: templates/upload.html.jinja:250
 msgid ""
 "Dessinez avec le doigt, ajoutez des autocollants ou du texte, puis "
 "envoyez. Le bouton plein écran agrandit la zone de dessin."
 msgstr ""
 
-#: templates/upload.html.jinja:233
+#: templates/upload.html.jinja:255
 msgid "Tournez le téléphone pour dessiner en grand"
 msgstr ""
 
-#: templates/upload.html.jinja:234 templates/upload.html.jinja:341
+#: templates/upload.html.jinja:256 templates/upload.html.jinja:363
 msgid "Quitter le plein écran"
 msgstr ""
 
-#: templates/upload.html.jinja:239
+#: templates/upload.html.jinja:261
 msgid "Crayon"
 msgstr ""
 
-#: templates/upload.html.jinja:240
+#: templates/upload.html.jinja:262
 msgid "Feutre fluo"
 msgstr ""
 
-#: templates/upload.html.jinja:240
+#: templates/upload.html.jinja:262
 msgid "Fluo"
 msgstr ""
 
-#: templates/upload.html.jinja:241
+#: templates/upload.html.jinja:263
 msgid "Texte"
 msgstr ""
 
-#: templates/upload.html.jinja:242
+#: templates/upload.html.jinja:264
 msgid "Autocollants"
 msgstr ""
 
-#: templates/upload.html.jinja:243
+#: templates/upload.html.jinja:265
 msgid "Gomme"
 msgstr ""
 
-#: templates/upload.html.jinja:247
+#: templates/upload.html.jinja:269
 msgid "Rétablir"
 msgstr ""
 
-#: templates/upload.html.jinja:248
+#: templates/upload.html.jinja:270
 msgid "Tout effacer"
 msgstr ""
 
-#: templates/upload.html.jinja:249 templates/upload.html.jinja:341
+#: templates/upload.html.jinja:271 templates/upload.html.jinja:363
 msgid "Plein écran"
 msgstr ""
 
-#: templates/upload.html.jinja:258
+#: templates/upload.html.jinja:280
 msgid "Épaisseur"
 msgstr ""
 
-#: templates/upload.html.jinja:265
+#: templates/upload.html.jinja:287
 msgid "Envoyer le dessin"
 msgstr ""
 
-#: templates/upload.html.jinja:335
+#: templates/upload.html.jinja:357
 msgid "Touchez le dessin pour poser l'autocollant"
 msgstr ""
 
-#: templates/upload.html.jinja:336
+#: templates/upload.html.jinja:358
 msgid "Touchez le dessin pour écrire un texte"
 msgstr ""
 
-#: templates/upload.html.jinja:337
+#: templates/upload.html.jinja:359
 msgid "Texte à écrire sur le dessin :"
 msgstr ""
 
-#: templates/upload.html.jinja:338
+#: templates/upload.html.jinja:360
 msgid "Votre dessin précédent a été retrouvé."
 msgstr ""
 
-#: templates/upload.html.jinja:339
+#: templates/upload.html.jinja:361
 msgid "Faites d'abord un dessin."
 msgstr ""
 
-#: templates/upload.html.jinja:350
+#: templates/upload.html.jinja:372
 msgid "Quadrillage"
 msgstr ""
 
-#: templates/upload.html.jinja:350
+#: templates/upload.html.jinja:372
 msgid "Cahier"
 msgstr ""
 
-#: templates/upload.html.jinja:351
+#: templates/upload.html.jinja:373
 msgid "Kraft"
 msgstr ""
 
-#: templates/upload.html.jinja:644
+#: templates/upload.html.jinja:666
 msgid "Ajouter cette page à l'écran d'accueil du téléphone"
 msgstr ""
 
-#: templates/upload.html.jinja:646
+#: templates/upload.html.jinja:668
 msgid "dans Safari, touchez le bouton Partager puis « Sur l'écran d'accueil »."
 msgstr ""
 
-#: templates/upload.html.jinja:647
+#: templates/upload.html.jinja:669
 msgid "dans Chrome, ouvrez le menu ⋮ puis « Ajouter à l'écran d'accueil »."
 msgstr ""
 
-#: templates/upload.html.jinja:649
+#: templates/upload.html.jinja:671
 msgid "Pimmich s'ouvrira alors comme une application, directement sur cette page."
 msgstr ""
 
-#: templates/upload.html.jinja:654
+#: templates/upload.html.jinja:676
 msgid "Connexion administrateur"
 msgstr ""
 
-#: templates/upload.html.jinja:703
-msgid "fichier(s) en cours d'envoi..."
-msgstr ""
-
-#: templates/upload.html.jinja:714
-msgid "Envoi trop volumineux : envoyez moins de fichiers à la fois."
+#: templates/upload.html.jinja:722
+msgid "Gardez cette page ouverte jusqu'à la fin de l'envoi."
 msgstr ""
 
 #: templates/configure/_music_remote.html.jinja:4
@@ -12145,7 +12142,7 @@ msgid "Style enregistré : visible dès la photo suivante."
 msgstr ""
 
 #: web/routes_captions.py:112 web/routes_colorize.py:76
-#: web/routes_guests.py:540 web/routes_imports.py:846 web/routes_imports.py:855
+#: web/routes_guests.py:597 web/routes_imports.py:846 web/routes_imports.py:855
 #: web/routes_photos.py:285
 msgid "Photo introuvable."
 msgstr ""
@@ -12310,7 +12307,7 @@ msgstr ""
 msgid "Autre cadre"
 msgstr ""
 
-#: web/routes_frames.py:110 web/routes_frames.py:310 web/routes_guests.py:308
+#: web/routes_frames.py:110 web/routes_frames.py:310 web/routes_guests.py:365
 #: web/routes_simple.py:102
 msgid "Action inconnue."
 msgstr ""
@@ -12441,177 +12438,177 @@ msgstr ""
 msgid "L'accès pour l'invité '%(name)s' a été révoqué."
 msgstr ""
 
-#: web/routes_guests.py:130 web/routes_guests.py:136
+#: web/routes_guests.py:129 web/routes_guests.py:153 web/routes_guests.py:202
 #, python-format
 msgid "Merci ! %(count)s photo(s) envoyée(s) : elles arrivent sur le cadre."
 msgstr ""
 
-#: web/routes_guests.py:141
+#: web/routes_guests.py:155
 #, python-format
 msgid "%(count)s photo(s) d'invité"
 msgstr ""
 
-#: web/routes_guests.py:145 web/routes_imports.py:738
+#: web/routes_guests.py:157 web/routes_imports.py:738
 msgid "Nouvelle photo d'invité"
 msgstr ""
 
-#: web/routes_guests.py:145 web/routes_imports.py:738
+#: web/routes_guests.py:157 web/routes_imports.py:738
 #, python-format
 msgid "%(count)s photo(s) à valider sur le cadre."
 msgstr ""
 
-#: web/routes_guests.py:147
+#: web/routes_guests.py:159
 #, python-format
 msgid "%(count)s photo(s) envoyée(s) pour validation avec succès !"
 msgstr ""
 
-#: web/routes_guests.py:198
+#: web/routes_guests.py:255
 msgid "La préparation de la photo a échoué. La photo reste en attente."
 msgstr ""
 
-#: web/routes_guests.py:207
+#: web/routes_guests.py:264
 msgid "Photo approuvée et préparée. Le diaporama a été mis à jour."
 msgstr ""
 
-#: web/routes_guests.py:226
+#: web/routes_guests.py:283
 msgid "Cet appareil devra de nouveau être validé."
 msgstr ""
 
-#: web/routes_guests.py:290
+#: web/routes_guests.py:347
 msgid "Photo rejetée."
 msgstr ""
 
-#: web/routes_guests.py:299
+#: web/routes_guests.py:356
 msgid "Appareil inconnu pour cette photo (envoyée avant cette fonction)."
 msgstr ""
 
-#: web/routes_guests.py:305
+#: web/routes_guests.py:362
 msgid "Photo approuvée : cet appareil est désormais de confiance."
 msgstr ""
 
-#: web/routes_guests.py:384
+#: web/routes_guests.py:441
 msgid "Les messages des invités sont désactivés."
 msgstr ""
 
-#: web/routes_guests.py:395
+#: web/routes_guests.py:452
 msgid "Trop d'aperçus, réessayez plus tard."
 msgstr ""
 
-#: web/routes_guests.py:417 web/routes_guests.py:450 web/routes_guests.py:482
+#: web/routes_guests.py:474 web/routes_guests.py:507 web/routes_guests.py:539
 msgid "Vous avez déjà envoyé plusieurs messages : réessayez dans une heure."
 msgstr ""
 
-#: web/routes_guests.py:432
+#: web/routes_guests.py:489
 msgid "Message d'invité"
 msgstr ""
 
-#: web/routes_guests.py:436
+#: web/routes_guests.py:493
 msgid "Nouveau message d'invité"
 msgstr ""
 
-#: web/routes_guests.py:439
+#: web/routes_guests.py:496
 #, python-format
 msgid "Merci ! Votre message va s'afficher sur le cadre (jusqu'au %(date)s)."
 msgstr ""
 
-#: web/routes_guests.py:464
+#: web/routes_guests.py:521
 msgid "Dessin d'invité"
 msgstr ""
 
-#: web/routes_guests.py:467
+#: web/routes_guests.py:524
 msgid "Nouveau dessin d'invité"
 msgstr ""
 
-#: web/routes_guests.py:467
+#: web/routes_guests.py:524
 #, python-format
 msgid "%(name)s a fait un dessin pour le cadre."
 msgstr ""
 
-#: web/routes_guests.py:471
+#: web/routes_guests.py:528
 #, python-format
 msgid "Merci ! Votre dessin va s'afficher sur le cadre (jusqu'au %(date)s)."
 msgstr ""
 
-#: web/routes_guests.py:495
+#: web/routes_guests.py:552
 msgid "Message vocal d'invité"
 msgstr ""
 
-#: web/routes_guests.py:497
+#: web/routes_guests.py:554
 msgid "Nouveau message vocal"
 msgstr ""
 
-#: web/routes_guests.py:497
+#: web/routes_guests.py:554
 #, python-format
 msgid "%(name)s a laissé un message vocal."
 msgstr ""
 
-#: web/routes_guests.py:501
+#: web/routes_guests.py:558
 #, python-format
 msgid "Merci ! Votre message vocal sera lu par le cadre (jusqu'au %(date)s)."
 msgstr ""
 
-#: web/routes_guests.py:531 web/routes_guests.py:553
+#: web/routes_guests.py:588 web/routes_guests.py:610
 msgid "Les réactions sont désactivées."
 msgstr ""
 
-#: web/routes_guests.py:535 web/routes_guests.py:557 web/routes_party.py:160
+#: web/routes_guests.py:592 web/routes_guests.py:614 web/routes_party.py:160
 msgid "Doucement ! Réessayez dans un moment."
 msgstr ""
 
-#: web/routes_guests.py:560
+#: web/routes_guests.py:617
 msgid "La photo a changé : réessayez sur la nouvelle."
 msgstr ""
 
-#: web/routes_guests.py:564
+#: web/routes_guests.py:621
 msgid "Écrivez d'abord un petit mot."
 msgstr ""
 
-#: web/routes_guests.py:565
+#: web/routes_guests.py:622
 msgid "Merci ! Votre mot s'affiche sur le cadre."
 msgstr ""
 
-#: web/routes_guests.py:578
+#: web/routes_guests.py:635
 msgid "Commentaire supprimé."
 msgstr ""
 
-#: web/routes_guests.py:579
+#: web/routes_guests.py:636
 msgid "Commentaire introuvable."
 msgstr ""
 
-#: web/routes_guests.py:595
+#: web/routes_guests.py:652
 msgid "Page introuvable."
 msgstr ""
 
-#: web/routes_guests.py:596
+#: web/routes_guests.py:653
 msgid "Page retirée du livre d'or."
 msgstr ""
 
-#: web/routes_guests.py:635
+#: web/routes_guests.py:692
 msgid ""
 "Lancez d'abord une fois sur le Raspberry Pi : "
 "~/pimmich/utils/enable_remote_guests.sh"
 msgstr ""
 
-#: web/routes_guests.py:641
+#: web/routes_guests.py:698
 msgid ""
 "Autorisez d'abord Funnel sur votre compte Tailscale (bouton « Enable » "
 "sur la page qui s'ouvre), puis réactivez « Hors de la maison »."
 msgstr ""
 
-#: web/routes_guests.py:642 web/routes_system.py:1065
+#: web/routes_guests.py:699 web/routes_system.py:1065
 #, python-format
 msgid "Tailscale refuse la publication : %(detail)s"
 msgstr ""
 
-#: web/routes_guests.py:648
+#: web/routes_guests.py:705
 msgid "Les invités peuvent maintenant envoyer depuis n'importe où, avec le lien."
 msgstr ""
 
-#: web/routes_guests.py:649
+#: web/routes_guests.py:706
 msgid "La page invités n'est plus accessible depuis internet."
 msgstr ""
 
-#: web/routes_guests.py:659
+#: web/routes_guests.py:716
 msgid "Nouveau lien créé : l'ancien ne fonctionne plus."
 msgstr ""
 
@@ -12731,7 +12728,7 @@ msgstr ""
 msgid "Home Assistant désactivé."
 msgstr ""
 
-#: web/routes_imports.py:211 web/routes_uploads.py:113
+#: web/routes_imports.py:211 web/routes_uploads.py:115
 #, python-format
 msgid "%(count)s photo(s) envoyée(s)"
 msgstr ""
@@ -14007,7 +14004,7 @@ msgstr ""
 msgid "Maison placée : voyages et sorties sont recalculés."
 msgstr ""
 
-#: web/routes_trips.py:332 web/routes_uploads.py:110
+#: web/routes_trips.py:332 web/routes_uploads.py:112
 msgid "Aucun fichier reçu."
 msgstr ""
 
@@ -14033,24 +14030,24 @@ msgstr ""
 msgid "Lieux importés oubliés."
 msgstr ""
 
-#: web/routes_uploads.py:72
-msgid "Envoi introuvable."
-msgstr ""
-
-#: web/routes_uploads.py:83 web/routes_uploads.py:98
+#: web/routes_uploads.py:71 web/routes_uploads.py:82
 msgid "Envoi incorrect."
 msgstr ""
 
-#: web/routes_uploads.py:89
+#: web/routes_uploads.py:74
 msgid "Ce type de fichier n'est pas pris en charge par le cadre."
 msgstr ""
 
-#: web/routes_uploads.py:95
+#: web/routes_uploads.py:79
 msgid "Plus assez de place sur le cadre."
 msgstr ""
 
-#: web/routes_uploads.py:97
+#: web/routes_uploads.py:81
 msgid "Envoi à reprendre."
+msgstr ""
+
+#: web/routes_uploads.py:89
+msgid "Envoi introuvable."
 msgstr ""
 
 #: web/routes_voice.py:32

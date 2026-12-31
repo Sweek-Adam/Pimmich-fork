@@ -21,6 +21,17 @@
     .reaction:hover { border-color: var(--accent); }
     .comment { display: grid; gap: 10px; margin-top: 10px; }
     section[id] { scroll-margin-top: 64px; }
+    .up { display: grid; gap: 10px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .up-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .up-counts div { display: grid; padding: 8px; border-radius: 12px; background: var(--surface-2); font-size: .85rem; color: var(--muted); }
+    .up-counts strong { font-size: 1.4rem; line-height: 1.2; color: var(--text); }
+    .up-counts .bad strong { color: var(--danger); }
+    .up-list { list-style: none; margin: 0; padding: 0; }
+    .up-list li { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--border); }
+    .up-list li:first-child { border-top: 0; }
+    .up-info { flex: 1; min-width: 0; display: grid; }
+    .up-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
+    .up-list .btn { width: auto; padding: 9px 13px; flex: none; }
     .record { display: grid; justify-items: center; gap: 6px; }
     .party { background: linear-gradient(135deg, #6d28d9, #db2777); color: #fff; border: 0; }
     .party .card-title .emoji { background: rgba(255,255,255,.2); }
@@ -133,12 +144,23 @@
       <form id="upload-form" method="POST" action="{{ url_for('handle_upload') }}" enctype="multipart/form-data" style="display:grid; gap:12px">
         <input type="file" name="photos" multiple required accept="image/*,video/*">
         <input type="text" name="name" maxlength="60" placeholder="{{ _('Votre prénom (optionnel)') }}">
-        <div id="upload-progress" class="hidden" style="display:grid; gap:6px">
-          <div class="progress"><div id="upload-progress-bar"></div></div>
-          <p id="upload-progress-text" class="status muted"></p>
-        </div>
         <button type="submit" class="btn">⬆️ {{ _('Envoyer') }}</button>
       </form>
+      <div id="up" class="up hidden">
+        <strong>{{ _('Suivi des envois') }}</strong>
+        <div class="up-counts">
+          <div><strong id="up-left">0</strong>{{ _('à envoyer') }}</div>
+          <div><strong id="up-done">0</strong>{{ _('arrivés') }}</div>
+          <div id="up-bad"><strong id="up-failed">0</strong>{{ _('en échec') }}</div>
+        </div>
+        <div class="progress"><div id="up-bar"></div></div>
+        <p id="up-text" class="small muted"></p>
+        <p id="up-message" class="status ok"></p>
+        <button type="button" id="up-retry" class="btn hidden">🔄 {{ _('Tout relancer') }}</button>
+        <p id="up-kept" class="small muted hidden">{{ _('Cette liste est gardée dans ce navigateur : vous pouvez relancer plus tard.') }}</p>
+        <button type="button" id="up-pick" class="btn ghost hidden">{{ _('Choisir les fichiers') }}</button>
+        <ul id="up-list" class="up-list"></ul>
+      </div>
     </section>
 
     {% if guest_messages_enabled %}
@@ -689,37 +711,208 @@
   </script>
   {% endif %}
   <script>
-    // Envoi avec barre de progression (les photos de téléphone sont lourdes) ; sans JavaScript, le formulaire reste classique
-    document.getElementById("upload-form").addEventListener("submit", (event) => {
-      const form = event.target;
-      if (!window.XMLHttpRequest || !window.FormData) return;
-      event.preventDefault();
-      const button = form.querySelector("button[type=submit]");
-      const bar = document.getElementById("upload-progress-bar");
-      const text = document.getElementById("upload-progress-text");
-      const files = form.querySelector("input[type=file]").files;
-      button.disabled = true;
-      document.getElementById("upload-progress").classList.remove("hidden");
-      text.textContent = `${files.length} ` + {{ _("fichier(s) en cours d'envoi...")|tojson }};
-      const xhr = new XMLHttpRequest();
-      xhr.open("POST", form.action);
-      xhr.upload.onprogress = (e) => {
-        if (!e.lengthComputable) return;
-        const percent = Math.round(100 * e.loaded / e.total);
-        bar.style.width = percent + "%";
-        text.textContent = percent + " %";
+    // Un fichier à la fois, par morceaux (reprise après une coupure). Les échecs restent dans ce navigateur, à relancer.
+    // Même principe que frontend/src/uploads.ts ; sans JavaScript, le formulaire reste classique.
+    (() => {
+      const T = {
+        unreachable: {{ _('Cadre injoignable : vérifiez le Wi-Fi.')|tojson }}, refused: {{ _("Le cadre a refusé l'envoi (erreur {code}).")|tojson }},
+        pick: {{ _('Fichier à choisir de nouveau.')|tojson }}, unreadable: {{ _('Fichier illisible sur ce téléphone : choisissez-le de nouveau.')|tojson }},
+        interrupted: {{ _('Envoi interrompu.')|tojson }}, empty: {{ _('Fichier vide.')|tojson }}, waiting: {{ _('En attente')|tojson }}, mb: {{ _('{n} Mo')|tojson }},
+        retry: {{ _('Relancer')|tojson }}, drop: {{ _('Ne plus envoyer')|tojson }}, sure: {{ _('Ne plus envoyer ce fichier ?')|tojson }},
+        stay: {{ _("Gardez cette page ouverte jusqu'à la fin de l'envoi.")|tojson }},
       };
-      xhr.onload = () => {
-        if (xhr.status === 413) {
-          text.textContent = {{ _('Envoi trop volumineux : envoyez moins de fichiers à la fois.')|tojson }};
-          button.disabled = false;
-          return;
+      const URL_SEND = {{ url_for('handle_upload')|tojson }}, CHUNK = 8 * 1024 * 1024, DELAYS = [2000, 5000], KEY = "pimmich_guest_uploads";
+      const $ = (id) => document.getElementById(id);
+      const form = $("upload-form"), input = form.querySelector("input[type=file]"), nameInput = form.querySelector("input[name=name]");
+      const files = new Map();
+      let items = [], running = false;
+      const by = (...states) => items.filter((i) => states.includes(i.status));
+      const mb = (n) => T.mb.replace("{n}", (n / 1048576).toLocaleString(document.documentElement.lang, { maximumFractionDigits: n < 10485760 ? 1 : 0 }));
+
+      // --- Mémoire du navigateur : la liste, et une copie des fichiers en échec s'il y a la place ---
+      const saveList = () => { try { localStorage.setItem(KEY, JSON.stringify(items.filter((i) => i.status !== "done"))); } catch (e) { /* navigation privée */ } };
+      const store = (mode, action) => new Promise((resolve, reject) => {
+        const open = indexedDB.open("pimmich-envois", 1);
+        open.onupgradeneeded = () => open.result.createObjectStore("files");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result, tx = db.transaction("files", mode), request = action(tx.objectStore("files"));
+          tx.oncomplete = () => { db.close(); resolve(request.result); };
+          tx.onabort = tx.onerror = () => { db.close(); reject(tx.error); };
+        };
+      });
+      const forget = (id) => { files.delete(id); store("readwrite", (s) => s.delete("guest/" + id)).catch(() => {}); };
+      async function keepFailed() {
+        for (const item of by("failed")) {
+          if (!files.has(item.id)) continue;
+          try { await store("readwrite", (s) => s.put(files.get(item.id), "guest/" + item.id)); } catch (e) { return; }
         }
-        window.location.href = xhr.responseURL || window.location.href;  // affiche le message de confirmation
+      }
+
+      // --- Affichage ---
+      function progress() {
+        const total = items.reduce((n, i) => n + i.size, 0), sent = items.reduce((n, i) => n + (i.status === "done" ? i.size : i.sent), 0);
+        const percent = total ? Math.floor(100 * sent / total) : 0;
+        $("up-bar").style.width = percent + "%";
+        $("up-text").textContent = `${percent} % · ${mb(sent)} / ${mb(total)}` + (running ? ` · ${T.stay}` : "");
+        const current = by("sending")[0], line = $("up-current");
+        if (current && line) line.textContent = `${Math.floor(100 * current.sent / current.size)} % · ${mb(current.sent)} / ${mb(current.size)}`;
+      }
+      function button(text, className, action, label) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn " + className; b.textContent = text;
+        if (label) { b.title = label; b.setAttribute("aria-label", label); }
+        b.addEventListener("click", action);
+        return b;
+      }
+      function render() {
+        const failed = by("failed");
+        $("up").classList.toggle("hidden", !items.length);
+        $("up-left").textContent = by("waiting", "sending").length;
+        $("up-done").textContent = by("done").length;
+        $("up-failed").textContent = failed.length;
+        $("up-bad").classList.toggle("bad", failed.length > 0);
+        $("up-kept").classList.toggle("hidden", !failed.length);
+        $("up-retry").classList.toggle("hidden", !failed.some((i) => !i.missing));
+        $("up-pick").classList.toggle("hidden", !failed.some((i) => i.missing));
+        $("up-list").replaceChildren(...[...failed, ...by("sending"), ...by("waiting"), ...by("done")].map((item) => {
+          const li = document.createElement("li"), info = document.createElement("div"), name = document.createElement("strong"), detail = document.createElement("span");
+          info.className = "up-info"; detail.className = "small muted"; name.textContent = item.name;
+          detail.textContent = mb(item.size) + (item.status === "failed" ? ` · ${item.error}` : item.status === "waiting" ? ` · ${T.waiting}` : "");
+          if (item.status === "sending") detail.id = "up-current";
+          info.append(name, detail); li.append(info);
+          if (item.status === "failed" && !item.missing) li.append(button("🔄 " + T.retry, "", () => retry([item])));
+          if (item.status === "failed" || item.status === "waiting") {
+            li.append(button("✕", "ghost", () => {
+              if (!confirm(T.sure) || item.status === "sending") return;
+              items = items.filter((i) => i !== item); forget(item.id); saveList(); render();
+            }, T.drop));
+          }
+          if (item.status === "done") li.append("✅");
+          return li;
+        }));
+        progress();
+      }
+
+      // --- Envoi ---
+      const failure = (message, more = {}) => Object.assign(new Error(message), more);
+      const makeId = (file) => {
+        let a = 0xdeadbeef, b = 0x41c6ce57;
+        for (const c of `${file.name}|${file.size}|${file.lastModified}`) {
+          a = Math.imul(a ^ c.codePointAt(0), 2654435761); b = Math.imul(b ^ c.codePointAt(0), 1597334677);
+        }
+        return [a, b].map((n) => (n >>> 0).toString(16).padStart(8, "0")).join("");
       };
-      xhr.onerror = () => { text.textContent = {{ _("Échec de l'envoi. Vérifiez la connexion au cadre.")|tojson }}; button.disabled = false; };
-      xhr.send(new FormData(form));
-    });
+      const sendChunk = (item, offset, data) => new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", `${URL_SEND}?${new URLSearchParams({ id: item.id, name: item.name, size: item.size, offset, guest: nameInput.value.trim() })}`);
+        xhr.setRequestHeader("Content-Type", "application/octet-stream");
+        xhr.timeout = 180000;
+        xhr.upload.onprogress = (e) => { item.sent = Math.min(item.size, offset + e.loaded); progress(); };
+        xhr.onerror = xhr.ontimeout = () => reject(failure(T.unreachable, { retry: true, stop: true }));
+        xhr.onload = () => {
+          let r = {};
+          try { r = JSON.parse(xhr.responseText); } catch (e) { /* page HTML */ }
+          if (xhr.status === 200 && r.success) return resolve(r);
+          if (xhr.status === 409 && r.received !== undefined) return reject(failure(r.message, { retry: true, received: r.received }));
+          const busy = xhr.status >= 500 && xhr.status !== 507;  // cadre qui redémarre
+          reject(failure(r.message || T.refused.replace("{code}", xhr.status), { retry: busy, stop: busy || xhr.status === 507 }));
+        };
+        xhr.send(data);
+      });
+      async function sendFile(item, file) {
+        let offset = item.resume || 0, attempt = 0;  // le cadre corrige si besoin (409)
+        while (offset < item.size) {
+          item.sent = offset;
+          let data;
+          try { data = await file.slice(offset, offset + CHUNK).arrayBuffer(); } catch (e) {
+            files.delete(item.id); item.missing = true;
+            throw failure(T.unreadable);
+          }
+          try {
+            const r = await sendChunk(item, offset, data);
+            if (r.done) { item.sent = item.size; return; }
+            offset = item.resume = r.received; attempt = 0;
+          } catch (e) {
+            if (!e.retry || attempt >= DELAYS.length) throw e;
+            if (e.received !== undefined) offset = item.resume = e.received;
+            else await new Promise((r) => setTimeout(r, DELAYS[attempt]));
+            attempt += 1;
+          }
+        }
+      }
+      const beforeLeaving = (event) => event.preventDefault();
+      async function start() {
+        if (running || !by("waiting").length) return;
+        running = true;
+        $("up-message").textContent = "";
+        addEventListener("beforeunload", beforeLeaving);
+        let lock = null;
+        const stayAwake = async () => { if (!document.hidden && navigator.wakeLock) lock = await navigator.wakeLock.request("screen").catch(() => null); };
+        document.addEventListener("visibilitychange", stayAwake);
+        await stayAwake();
+        const ids = [];
+        for (let item = by("waiting")[0]; item; item = by("waiting")[0]) {
+          item.status = "sending"; item.error = "";
+          render();
+          try {
+            const id = item.id, file = files.get(id) || await store("readonly", (s) => s.get("guest/" + id)).catch(() => null);
+            if (!file) { item.missing = true; throw failure(T.pick); }
+            await sendFile(item, file);
+            item.status = "done"; ids.push(id); forget(id);
+          } catch (e) {
+            item.status = "failed"; item.error = e.message;
+            if (e.stop) by("waiting").forEach((other) => Object.assign(other, { status: "failed", error: e.message }));
+          }
+          saveList(); render();
+        }
+        if (ids.length) {
+          try {
+            const r = await (await fetch(`${URL_SEND}?finish=1`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids, name: nameInput.value }) })).json();
+            $("up-message").textContent = r.message || "";
+          } catch (e) { /* les photos sont arrivées : elles attendent la validation */ }
+        }
+        await keepFailed();
+        document.removeEventListener("visibilitychange", stayAwake);
+        if (lock) lock.release().catch(() => {});
+        removeEventListener("beforeunload", beforeLeaving);
+        running = false;
+        render();
+        start();  // fichiers ajoutés pendant la fin de l'envoi
+      }
+      function retry(list) {
+        list.filter((i) => i.status === "failed" && !i.missing).forEach((i) => Object.assign(i, { status: "waiting", error: "" }));
+        render(); start();
+      }
+      function add(list) {
+        for (const file of list) {
+          const known = items.find((i) => i.status === "failed" && i.name === file.name && i.size === file.size);  // reprend sa place
+          const id = known ? known.id : makeId(file);
+          if (!known && items.some((i) => i.id === id && i.status !== "done")) continue;
+          files.set(id, file);
+          if (known) { Object.assign(known, { status: "waiting", error: "", missing: false }); continue; }
+          items = items.filter((i) => i.id !== id);
+          items.push({ id, name: file.name, size: file.size, sent: 0, status: file.size ? "waiting" : "failed", error: file.size ? "" : T.empty, missing: !file.size });
+        }
+        saveList(); render(); start();
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const list = [...input.files];
+        input.value = "";
+        ready.then(() => add(list));
+      });
+      $("up-retry").addEventListener("click", () => retry(by("failed")));
+      $("up-pick").addEventListener("click", () => { input.addEventListener("change", () => form.requestSubmit(), { once: true }); input.click(); });
+      const ready = (async () => {  // envois non terminés de la dernière fois
+        let list = [], kept = [];
+        try { list = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { /* liste illisible */ }
+        if (list.length) try { kept = await store("readonly", (s) => s.getAllKeys()); } catch (e) { /* pas de stockage */ }
+        items = list.map((i) => ({ ...i, status: "failed", error: i.error || T.interrupted, missing: !kept.includes("guest/" + i.id) }));
+        render();
+      })();
+    })();
   </script>
 </body>
 </html>

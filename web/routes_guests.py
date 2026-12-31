@@ -91,7 +91,11 @@ def _photobooth_open(config):
 
 @app.route('/handle_upload', methods=['POST'])
 def handle_upload():
-    """Gère la réception des fichiers depuis la page publique."""
+    """Gère la réception des fichiers depuis la page publique : par morceaux (?id=…), ou formulaire classique sans JavaScript."""
+    if "id" in request.args:
+        return guest_chunk(request.args["id"])
+    if "finish" in request.args:
+        return guest_finish()
     if 'photos' not in request.files:
         flash(_("Aucun fichier sélectionné."), "error")
         return redirect(url_for('upload_page'))
@@ -112,40 +116,93 @@ def handle_upload():
         if file:
             # Sécuriser le nom du fichier
             filename = secure_filename(file.filename)
-            # Gérer les collisions de noms en ajoutant un timestamp et une chaîne aléatoire
-            base, ext = os.path.splitext(filename)
-            unique_suffix = f"{int(time.time())}_{secrets.token_hex(2)}"
-            final_path = PENDING_UPLOADS_DIR / f"{base}_{unique_suffix}{ext}"
+            final_path = PENDING_UPLOADS_DIR / pending_name(filename)
             file.save(final_path)
             trusted_guests.remember(final_path.name, device, guest_name)
             saved.append(final_path)
             logger.info(f"[Upload] Nouveau fichier reçu de l'invité et en attente : {final_path.name}")
             count += 1
 
-    from utils import party
-    config_now = load_config()
-    if count and party.active(config_now) and party.state(config_now).get("auto_approve", True):
+    if _party_auto(load_config()):
         # Mode fête : chaque photo est préparée seule et montrée tout de suite (pas de redémarrage du diaporama)
         threading.Thread(target=publish_party_photos, args=(saved, guest_name), daemon=True, name="party-photos").start()
         flash(_('Merci ! %(count)s photo(s) envoyée(s) : elles arrivent sur le cadre.', count=count), "success")
-        return redirect(url_for('upload_page'))
+    else:
+        flash(guest_photos_received(saved, device, guest_name), "success")
+    return redirect(url_for('upload_page'))
 
-    if count and trusted_guests.is_trusted(load_config(), device):
+
+def pending_name(filename):
+    """Nom unique dans l'attente : horodatage et chaîne aléatoire."""
+    base, ext = os.path.splitext(filename)
+    return f"{base}_{int(time.time())}_{secrets.token_hex(2)}{ext}"
+
+
+def _party_auto(config):
+    from utils import party
+    return party.active(config) and party.state(config).get("auto_approve", True)
+
+
+def guest_photos_received(saved, device, guest_name):
+    """Photos d'un invité (hors fête) : validées d'office s'il est de confiance, sinon à valider. Renvoie le message pour l'invité."""
+    from utils import notify, trusted_guests
+    config, count = load_config(), len(saved)
+    if trusted_guests.is_trusted(config, device):
         # Invité de confiance : ses photos sont validées d'office (préparées en arrière-plan)
         threading.Thread(target=lambda: [approve_pending(p) for p in saved], daemon=True, name="guest-trusted").start()
-        flash(_('Merci ! %(count)s photo(s) envoyée(s) : elles arrivent sur le cadre.', count=count), "success")
-        return redirect(url_for('upload_page'))
+        return _('Merci ! %(count)s photo(s) envoyée(s) : elles arrivent sur le cadre.', count=count)
+    from web.routes_history import log
+    log("guest", _("%(count)s photo(s) d'invité", count=count), who=guest_name or _("Invité"))
+    base = notify.base_url(config)
+    notify.send(config, "guest", _("Nouvelle photo d'invité"), _("%(count)s photo(s) à valider sur le cadre.", count=count),
+                key="guest_photo", click=f"{base}/configure#tab-validation" if base else None, repeat_after=60)
+    return _('%(count)s photo(s) envoyée(s) pour validation avec succès !', count=count)
 
-    if count:
-        from web.routes_history import log
-        log("guest", _("%(count)s photo(s) d'invité", count=count), who=guest_name or _("Invité"))
-        from utils import notify
-        config = load_config()
-        base = notify.base_url(config)
-        notify.send(config, "guest", _("Nouvelle photo d'invité"), _("%(count)s photo(s) à valider sur le cadre.", count=count),
-                    key="guest_photo", click=f"{base}/configure#tab-validation" if base else None, repeat_after=60)
-    flash(_('%(count)s photo(s) envoyée(s) pour validation avec succès !', count=count), "success")
-    return redirect(url_for('upload_page'))
+
+# --- Envoi par morceaux (même adresse que le formulaire : déjà autorisée hors de la maison) ---
+
+GUEST_RESEND = 600  # réponse perdue : un fichier arrivé depuis moins de 10 minutes n'est pas reçu deux fois, même déjà validé
+
+
+def _guest_device():
+    """Identifiant de l'appareil (cookie) et dossier de ses envois partiels."""
+    from utils import trusted_guests
+    device = request.cookies.get(trusted_guests.COOKIE, "")
+    device = device if trusted_guests.valid(device) else ""
+    return device, BASE_DIR / "cache" / "uploads" / f"invite_{secure_filename(device) or 'inconnu'}"
+
+
+def guest_chunk(upload_id):
+    from utils import trusted_guests
+    from web.routes_uploads import receive_chunk
+    device, folder = _guest_device()
+    guest_name = request.args.get("guest", "").strip()[:60]
+    result, error = receive_chunk(upload_id, folder, PENDING_UPLOADS_DIR, rename=pending_name, recent=GUEST_RESEND)
+    if error:
+        return error
+    if result["new"]:
+        trusted_guests.remember(result["name"], device, guest_name)
+        logger.info(f"[Upload] Nouveau fichier reçu de l'invité et en attente : {result['name']}")
+        if _party_auto(load_config()):  # pendant la fête, chaque photo est montrée dès son arrivée
+            threading.Thread(target=publish_party_photos, args=([PENDING_UPLOADS_DIR / result["name"]], guest_name),
+                             daemon=True, name="party-photos").start()
+    return jsonify({"success": True, "done": result["done"], "received": result["received"]})
+
+
+def guest_finish():
+    """Fin de la file d'envoi d'un invité : une seule validation ou notification pour tous ses fichiers."""
+    from utils import chunked_uploads
+    device, folder = _guest_device()
+    data = request.get_json(silent=True) or {}
+    ids = [i for i in data.get("ids") or [] if chunked_uploads.valid_id(i)][:2000]
+    chunked_uploads.clean(folder.parent)
+    names = [chunked_uploads.state(folder, i, PENDING_UPLOADS_DIR, GUEST_RESEND)["name"] for i in ids]
+    names = [n for n in dict.fromkeys(names) if n]
+    if _party_auto(load_config()):
+        return jsonify({"success": True, "message": _('Merci ! %(count)s photo(s) envoyée(s) : elles arrivent sur le cadre.', count=len(names))})
+    saved = [PENDING_UPLOADS_DIR / n for n in names if (PENDING_UPLOADS_DIR / n).is_file()]
+    message = guest_photos_received(saved, device, str(data.get("name") or "").strip()[:60]) if saved else ""
+    return jsonify({"success": True, "message": message})
 
 
 def publish_party_photos(paths, guest_name=""):

@@ -4,7 +4,6 @@ import threading
 from web.core import *  # noqa: F401,F403 (application, constantes et utilitaires partagés)
 from web.core import _
 from utils import chunked_uploads, import_progress, members
-from utils.prepare_all_photos import is_media
 
 FOLDER = BASE_DIR / "cache" / "uploads"
 PREPARE_AFTER = 180  # page fermée avant la fin : les fichiers reçus sont préparés après ce délai sans nouvel envoi
@@ -65,6 +64,24 @@ def _postpone(source, new=False):
         timer.start()
 
 
+def receive_chunk(upload_id, folder, target, rename=lambda name: name, recent=0):
+    """Enregistre le morceau de la requête en cours (aussi utilisé par la page des invités). Renvoie (résultat, réponse d'erreur)."""
+    size, offset = request.args.get("size", 0, type=int), request.args.get("offset", -1, type=int)
+    if not chunked_uploads.valid_id(upload_id) or size <= 0 or offset < 0 or (request.content_length or 0) > chunked_uploads.CHUNK_MAX:
+        return None, (jsonify({"success": False, "message": _("Envoi incorrect.")}), 400)
+    filename = chunked_uploads.media_name(request.args.get("name", ""), upload_id)
+    if not filename:
+        return None, (jsonify({"success": False, "message": _("Ce type de fichier n'est pas pris en charge par le cadre.")}), 415)
+    try:
+        return chunked_uploads.add_chunk(folder, upload_id, target, rename(filename), size, offset, request.get_data(), recent), None
+    except chunked_uploads.UploadError as e:
+        if e.code == "space":
+            return None, (jsonify({"success": False, "message": _("Plus assez de place sur le cadre.")}), 507)
+        if e.code == "offset":
+            return None, (jsonify({"success": False, "received": e.received, "message": _("Envoi à reprendre.")}), 409)
+        return None, (jsonify({"success": False, "message": _("Envoi incorrect.")}), 400)
+
+
 @app.route('/api/uploads/<upload_id>', methods=['GET'])
 @login_required
 def upload_state_api(upload_id):
@@ -77,25 +94,10 @@ def upload_state_api(upload_id):
 @app.route('/api/uploads/<upload_id>', methods=['POST'])
 @login_required
 def upload_chunk_api(upload_id):
-    size, offset = request.args.get("size", 0, type=int), request.args.get("offset", -1, type=int)
-    filename = secure_filename(request.args.get("name", ""))
-    if not chunked_uploads.valid_id(upload_id) or size <= 0 or offset < 0 or (request.content_length or 0) > chunked_uploads.CHUNK_MAX:
-        return jsonify({"success": False, "message": _("Envoi incorrect.")}), 400
-    if not is_media(filename):
-        extension = Path(request.args.get("name", "")).suffix
-        # Nom sans lettre latine (« 写真.jpg ») : secure_filename n'en garde que l'extension
-        filename = f"photo_{upload_id[:8]}{extension.lower()}"
-        if not is_media(filename):
-            return jsonify({"success": False, "message": _("Ce type de fichier n'est pas pris en charge par le cadre.")}), 415
     source, folder, target = _paths()
-    try:
-        result = chunked_uploads.add_chunk(folder, upload_id, target, filename, size, offset, request.get_data())
-    except chunked_uploads.UploadError as e:
-        if e.code == "space":
-            return jsonify({"success": False, "message": _("Plus assez de place sur le cadre.")}), 507
-        if e.code == "offset":
-            return jsonify({"success": False, "received": e.received, "message": _("Envoi à reprendre.")}), 409
-        return jsonify({"success": False, "message": _("Envoi incorrect.")}), 400
+    result, error = receive_chunk(upload_id, folder, target)
+    if error:
+        return error
     _postpone(source, new=result["new"])
     return jsonify({"success": True, **result})
 

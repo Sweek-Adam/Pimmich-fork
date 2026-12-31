@@ -46,7 +46,8 @@ The menu groups pages in six sections: **Home**, **Photos**, **Screen**, **Shari
 - **Photos › Import**: pick photos and videos on the phone, they go to the frame.
   They are sent one by one, even long videos. **Photos › Upload progress** shows what is left and keeps failed files so
   you can retry them whenever you like. If the phone can no longer read a file, the page asks you to pick it again.
-- **Guests** (no account) use the guest page: QR code shown on the frame, or the `…/upload` link. Their photos wait for
+- **Guests** (no account) use the guest page: QR code shown on the frame, or the `…/upload` link, with the
+  same upload progress. Their photos wait for
   your approval in **Sharing › To approve** (except during a party, or for trusted guests).
 - Also: **Telegram**, **email** (the frame checks its own mailbox), **WhatsApp**, and direct sharing from Android.
 

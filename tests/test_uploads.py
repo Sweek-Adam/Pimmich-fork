@@ -90,3 +90,72 @@ def test_upload_api(user_client, sandbox, monkeypatch):
         save_config(dict(config, display_sources=[s for s in config.get("display_sources", []) if s != "compte_marie"]))
         shutil.rmtree(sandbox / "static" / "photos" / "compte_marie", ignore_errors=True)
         shutil.rmtree(sandbox / "cache" / "uploads", ignore_errors=True)
+
+
+@pytest.fixture()
+def guest(client, sandbox, monkeypatch, tmp_path):
+    from utils import trusted_guests
+    from utils.config_manager import load_config, save_config
+    from web import routes_guests
+    monkeypatch.setattr(trusted_guests, "META_FILE", tmp_path / "meta.json")
+    monkeypatch.setattr(routes_guests, "PENDING_UPLOADS_DIR", tmp_path / "pending")
+    monkeypatch.setattr(routes_guests.threading, "Thread",
+                        lambda target, args=(), **k: type("T", (), {"start": lambda self: target(*args)})())
+    original = dict(load_config())
+    client.get("/upload")
+
+    def send(offset, data, size, upload_id=ID, name="plage.jpg", **headers):
+        return client.post("/handle_upload", query_string={"id": upload_id, "name": name, "size": size, "offset": offset, "guest": "Léa"},
+                           data=data, content_type="application/octet-stream", headers={**SAME, **headers})
+    send.finish = lambda *ids: client.post("/handle_upload?finish=1", json={"ids": list(ids), "name": "Léa"}, headers=SAME).get_json()
+    send.pending = tmp_path / "pending"
+    yield send
+    save_config(original)
+    shutil.rmtree(sandbox / "cache" / "uploads", ignore_errors=True)
+
+
+def test_guest_chunks_wait_for_approval_with_one_notification(guest, monkeypatch):
+    from utils import notify, trusted_guests
+    sent = []
+    monkeypatch.setattr(notify, "send", lambda *a, **k: sent.append(a[3]))
+    assert guest(0, b"12345", 10).get_json() == {"success": True, "done": False, "received": 5}
+    lost = guest(0, b"12345", 10)
+    assert lost.status_code == 409 and lost.get_json()["received"] == 5
+    assert guest(5, b"67890", 10).get_json()["done"] and guest(5, b"67890", 10).get_json()["done"]  # réponse perdue : un seul fichier
+    assert guest(0, b"abc", 3, upload_id="b" * 16).get_json()["done"]
+    assert guest(0, b"abc", 3, upload_id="c" * 16, name="virus.exe").status_code == 415
+    assert guest(0, b"abc", 3, upload_id="../../x").status_code == 400
+    names = sorted(p.name for p in guest.pending.iterdir())
+    assert len(names) == 2 and all(n.startswith("plage_") for n in names) and not sent
+    assert trusted_guests.info(names[0])["name"] == "Léa" and trusted_guests.info(names[0])["device"]
+    assert "2" in guest.finish(ID, "b" * 16, "../x")["message"] and len(sent) == 1
+
+
+def test_guest_chunks_trusted_device_and_party(guest, client, monkeypatch):
+    from utils import party, trusted_guests
+    from utils.config_manager import load_config, save_config
+    from web import routes_guests
+    approved, shown = [], []
+    monkeypatch.setattr(routes_guests, "approve_pending", lambda path: approved.append(path) or path.unlink())
+    monkeypatch.setattr(routes_guests, "publish_party_photos", lambda paths, name: shown.append((paths, name)) or paths[0].unlink())
+    config = dict(load_config())
+    save_config(dict(config, trusted_guests=trusted_guests.trust(config, client.get_cookie(trusted_guests.COOKIE).value, "Léa")))
+    guest(0, b"abc", 3)
+    assert not approved  # validées ensemble, à la fin de la file
+    guest.finish(ID)
+    assert len(approved) == 1
+    assert guest(0, b"abc", 3).get_json()["done"] and not list(guest.pending.iterdir())  # renvoi juste après : pas de doublon
+    monkeypatch.setattr(party, "active", lambda _c: True)
+    guest(0, b"abc", 3, upload_id="d" * 16)
+    assert len(shown) == 1 and shown[0][1] == "Léa"  # fête : montrée dès son arrivée, sans attendre la fin
+    assert guest.finish("d" * 16)["message"] and len(shown) == 1 and len(approved) == 1
+
+
+def test_guest_chunks_from_internet_need_the_link(guest, client):
+    from utils import remote_guests
+    from utils.config_manager import load_config, save_config
+    save_config(dict(load_config(), remote_guests_enabled=True, guest_link_token="secret-123"))
+    remote = {remote_guests.REMOTE_HEADER: "1"}
+    assert guest(0, b"abc", 3, **remote).status_code == 403
+    assert client.get("/upload?k=secret-123", headers=remote).status_code == 200
+    assert guest(0, b"abc", 3, **remote).get_json()["done"]

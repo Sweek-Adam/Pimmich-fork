@@ -48,7 +48,8 @@ La page **Accueil › Nouveautés** présente les dernières fonctions.
 - **Photos › Importer** : choisissez des photos et des vidéos sur le téléphone, elles partent sur le cadre.
   Elles partent une par une, même les longues vidéos. **Photos › Suivi des envois** montre ce qu'il reste et garde les
   échecs, à relancer quand vous voulez. Si le téléphone n'a plus accès à un fichier, la page demande de le choisir de nouveau.
-- Les **invités** (sans compte) utilisent la page invités : QR code affiché sur le cadre, ou lien `…/upload`. Leurs
+- Les **invités** (sans compte) utilisent la page invités : QR code affiché sur le cadre, ou lien `…/upload`, avec le
+  même suivi des envois. Leurs
   photos attendent votre validation dans **Partage › À valider** (sauf pendant une fête, ou pour les invités de
   confiance).
 - Également : **Telegram**, **e-mail** (le cadre relève sa propre boîte mail), **WhatsApp** et le partage direct
