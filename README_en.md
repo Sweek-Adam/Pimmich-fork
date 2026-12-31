@@ -74,7 +74,8 @@ On top of everything the original Pimmich offers, this fork adds in particular (
 #### 🎉 Parties & games
 - **Party mode**: big QR code, guests' photos shown straight away, Party wall, **Wi-Fi QR code**.
 - **Photo booth**: 4×6 (or A4) prints on a Wi-Fi printer, with the party name.
-- **Eleven family games** played from phones ("Where and when?", "Who is it?", bingo…).
+- **Twenty-nine family games** played from phones: twelve with your photos ("Where and when?", "Who is it?", bingo…)
+  and seventeen without photos (quiz, categories, draw and guess, werewolf, music quiz…; questions in French).
 - **"Event" edition**: Pimmich on a Mac or PC for a wedding ([EVENT_en.md](EVENT_en.md)).
 
 #### 🎁 Keepsakes

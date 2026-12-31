@@ -276,7 +276,8 @@ def gui():
             try:
                 event = launch(new, password.get() or None)
             except Exception as e:
-                root.after(0, lambda: (messagebox.showerror("Pimmich", str(e)), launch_button.config(state="normal"), status.config(text="")))
+                message = str(e)  # « e » n'existe plus quand la fenêtre s'affiche
+                root.after(0, lambda: (messagebox.showerror("Pimmich", message), launch_button.config(state="normal"), status.config(text="")))
                 return
             state["event"] = event
             urls = event.urls()

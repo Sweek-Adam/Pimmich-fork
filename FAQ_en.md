@@ -134,6 +134,8 @@ The script is designed to be re-run safely. It will detect that the credentials 
 - Memories bingo
 - A mix of everything
 
+And seventeen games without photos: quiz, kids' quiz, would you rather, maths and reflexes, true or false, emoji mystery, guess the number, categories, the liar, the impostor, which one of us, draw and guess, telephone drawing, balloon word, forbidden word, werewolf and music quiz. Their questions are in French only.
+
 The frame shows the game and its rules next to a QR code, and everyone answers on their phone (`/jeu` page). Timings (answer, vote, challenge…) are set in the same menu. As soon as everyone has answered, the answer is shown.
 
 **Q: A photo or video doesn't appear on the frame. What can I do?**

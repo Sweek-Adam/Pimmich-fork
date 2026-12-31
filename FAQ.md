@@ -150,6 +150,8 @@ Le script est conçu pour être relancé sans risque. Il détectera l'absence du
 - Bingo souvenirs
 - Un mélange de tout
 
+Et dix-sept jeux sans photos : quiz, quiz des enfants, tu préfères ?, calcul et réflexes, vrai ou faux express, emoji mystère, le juste chiffre, petit bac, le menteur, l'imposteur, qui de nous ?, dessine et devine, téléphone dessiné, le mot en ballons, mot interdit, loup-garou et blind test.
+
 Le cadre affiche la partie et ses règles à côté d'un QR code, et chacun répond sur son téléphone (page `/jeu`). Les temps (réponse, vote, défi…) se règlent dans le même menu. Dès que tout le monde a répondu, la réponse s'affiche.
 
 **Q : Une photo ou une vidéo n'apparaît pas sur le cadre. Que faire ?**

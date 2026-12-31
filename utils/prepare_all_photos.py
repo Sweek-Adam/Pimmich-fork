@@ -358,6 +358,17 @@ def _even(value):
     return max(2, int(value) // 2 * 2)
 
 
+def prepared_base(stem):
+    """Nom du média auquel appartient un fichier préparé (« IMG_1_polaroid » -> « IMG_1 »)."""
+    return re.sub(r'(_polaroid|_postcard|_thumbnail|_animation|_excerpt)$', '', stem)
+
+
+def files_of(folder, basenames):
+    """Fichiers préparés (ou sauvegardés) de ces médias seulement : « IMG_1 » ne concerne pas « IMG_10 »."""
+    folder = Path(folder)
+    return [f for f in sorted(folder.iterdir()) if f.is_file() and (f.stem in basenames or prepared_base(f.stem) in basenames)] if folder.is_dir() else []
+
+
 def make_excerpt(video_path, config):
     """Longue vidéo : passage le plus animé noté à côté d'elle (le cadre n'en montre que cet extrait). Jamais bloquant."""
     if not config.get("video_excerpts_enabled", True):
@@ -390,6 +401,10 @@ def run_ffmpeg(command, duration=None, on_progress=None):
     command[at:at] = ["-nostats", "-progress", "pipe:1"]
     with tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as errors:
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=errors, text=True, encoding="utf-8", errors="replace")
+        try:  # mémoire pleine : Linux arrête l'encodage (repris plus tard) plutôt que le diaporama
+            Path(f"/proc/{process.pid}/oom_score_adj").write_text("800")
+        except OSError:
+            pass
         speed = None
         for line in process.stdout:
             key, _sep, value = line.strip().partition("=")
@@ -697,8 +712,7 @@ def prepare_all_photos_with_progress(screen_width=None, screen_height=None, sour
     if PREPARED_SOURCE_DIR.exists():
         for f in PREPARED_SOURCE_DIR.iterdir():
             if f.is_file():
-                base = re.sub(r'(_polaroid|_postcard|_thumbnail|_animation|_excerpt)$', '', f.stem)
-                all_prepared_basenames_on_disk.add(base)
+                all_prepared_basenames_on_disk.add(f.stem if f.stem in source_basenames else prepared_base(f.stem))
     
     # Delete obsolete media (except for smartphone source)
     basenames_to_delete = set()
@@ -713,19 +727,14 @@ def prepare_all_photos_with_progress(screen_width=None, screen_height=None, sour
             percent=25
         )
         
-        for basename in basenames_to_delete:
-            for file_to_delete in PREPARED_SOURCE_DIR.glob(f"{basename}*"):
+        for folder in (PREPARED_SOURCE_DIR, PREPARED_SOURCE_DIR.parent.parent / '.backups' / source_type):
+            for file_to_delete in files_of(folder, basenames_to_delete):
+                if file_to_delete.stem in source_basenames:
+                    continue  # une photo présente dont le nom finit par « _polaroid », « _thumbnail »...
                 try:
-                    if file_to_delete.is_file():
-                        file_to_delete.unlink()
+                    file_to_delete.unlink()
                 except OSError as e:
                     yield yield_and_log("warning", f"Impossible de supprimer {file_to_delete.name} : {e}")
-            
-            backup_dir = PREPARED_SOURCE_DIR.parent.parent / '.backups' / source_type
-            if backup_dir.exists():
-                for backup_file_to_delete in backup_dir.glob(f"{basename}*"):
-                    if backup_file_to_delete.is_file():
-                        backup_file_to_delete.unlink()
     
     # Determine files to prepare (new ones)
     basenames_to_prepare = source_basenames - prepared_basenames

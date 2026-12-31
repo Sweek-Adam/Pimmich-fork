@@ -42,6 +42,7 @@ def _favorites():
 
 def cleanup_candidates():
     """Photos/vidéos Drive supprimables (retirées du Drive, hors favoris), les plus anciennes d'abord."""
+    from utils.prepare_all_photos import files_of
     manifest = import_gdrive._load_manifest()
     favorites = _favorites()
     candidates = []
@@ -52,7 +53,7 @@ def cleanup_candidates():
         if any(f.startswith(f"gdrive/{stem}.") for f in favorites):
             continue
         source = import_gdrive.TARGET_DIR / entry["name"]
-        files = [source] + list(PREPARED_GDRIVE.glob(f"{stem}*")) + list(BACKUPS_GDRIVE.glob(f"{stem}*"))
+        files = [source] + files_of(PREPARED_GDRIVE, {stem}) + files_of(BACKUPS_GDRIVE, {stem})
         files = [f for f in files if f.is_file()]
         if files:
             candidates.append((min(f.stat().st_mtime for f in files), stem, sum(f.stat().st_size for f in files), files))

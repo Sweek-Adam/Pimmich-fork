@@ -53,3 +53,23 @@ def test_cleaning_keeps_the_excerpt_of_a_present_video(tmp_path, monkeypatch):
         (prepared / name).write_bytes(b"x")
     list(prep.prepare_all_photos_with_progress(source_type="essai"))
     assert sorted(f.name for f in prepared.iterdir()) == ["longue.mp4", "longue_excerpt.json", "longue_thumbnail.jpg"]
+
+
+def test_cleaning_does_not_touch_photos_with_a_longer_name(tmp_path, monkeypatch):
+    """« IMG_1 » supprimée : « IMG_10 », « IMG_1(0) » et leurs sauvegardes restent ; ses propres variantes partent."""
+    from utils import prepare_all_photos as prep
+    monkeypatch.chdir(tmp_path)
+    source, prepared, backups = (tmp_path / "static" / d / "essai" for d in ("photos", "prepared", ".backups"))
+    for folder in (source, prepared, backups):
+        folder.mkdir(parents=True)
+    kept = ["IMG_1(0).jpg", "IMG_10.jpg", "IMG_10_polaroid.jpg", "vue_polaroid.jpg"]
+    for name in ("IMG_1(0).jpg", "IMG_10.jpg", "vue_polaroid.jpg"):
+        (source / name).write_bytes(b"x")
+    monkeypatch.setattr(prep, "preparation_state", lambda *args: "ok")
+    for name in kept + ["IMG_1.jpg", "IMG_1_polaroid.jpg", "IMG_1_postcard.jpg", "IMG_1_thumbnail.jpg"]:
+        (prepared / name).write_bytes(b"x")
+    for name in ("IMG_1.jpg", "IMG_10.jpg"):
+        (backups / name).write_bytes(b"x")
+    list(prep.prepare_all_photos_with_progress(source_type="essai"))
+    assert sorted(f.name for f in prepared.iterdir()) == sorted(kept)
+    assert [f.name for f in backups.iterdir()] == ["IMG_10.jpg"]

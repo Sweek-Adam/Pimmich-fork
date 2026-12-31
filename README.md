@@ -74,7 +74,8 @@ En plus de tout ce que propose Pimmich d'origine, ce fork ajoute notamment (mode
 #### 🎉 Fêtes & jeux
 - **Mode fête** : grand QR code, photos des invités affichées aussitôt, Mur de la fête, **QR code du Wi-Fi**.
 - **Photomaton** : tirages 10 × 15 (ou A4) sur une imprimante Wi-Fi, avec le nom de la fête.
-- **Onze jeux de famille** joués depuis les téléphones (« Où et quand ? », « Qui est-ce ? », bingo…).
+- **Vingt-neuf jeux de famille** joués depuis les téléphones : douze avec vos photos (« Où et quand ? », « Qui est-ce ? », bingo…)
+  et dix-sept sans photos (quiz, petit bac, dessine et devine, loup-garou, blind test…).
 - **Édition « événement »** : Pimmich sur un Mac ou un PC pour un mariage ([EVENEMENT.md](EVENEMENT.md)).
 
 #### 🎁 Souvenirs à garder
