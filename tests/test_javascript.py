@@ -33,7 +33,7 @@ def test_configure_page_scripts_are_valid(admin_client, tmp_path, lang):
 @pytest.mark.skipif(not NODE, reason="Node.js absent : vérification de syntaxe JavaScript impossible")
 @pytest.mark.parametrize("lang", LANGS)
 def test_public_pages_scripts_are_valid(client, tmp_path, lang):
-    for page in ["/upload", "/login"]:
+    for page in ["/upload", "/login", "/jeu"]:
         html = client.get(f"{page}?lang={lang}").get_data(as_text=True)
         if "<script" in html:
             check_scripts(html, tmp_path, f"{page.strip('/')}-{lang}")

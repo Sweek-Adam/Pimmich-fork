@@ -234,8 +234,13 @@ droite, l'espace entre les écrans (bordures), la durée de chaque photo, puis �
 doivent être ajoutés dans « Cadres de la famille » (voir § 7).
 
 ### Les jeux
-**Jeux › Jeux de famille** : onze jeux joués depuis les téléphones (« Où et quand ? », « Qui est-ce ? », bingo,
-ligne du temps…). Le cadre affiche la partie et les règles à côté du QR code.
+**Jeux › Jeux de famille** : des jeux joués depuis les téléphones. Le cadre affiche la partie et les règles à côté du QR code.
+- **Avec vos photos** : « Où et quand ? », « Qui est-ce ? », bingo, ligne du temps…
+- **Sans photos** : quiz (et quiz des enfants), tu préfères ?, calcul et réflexes, vrai ou faux express, emoji mystère,
+  le juste chiffre, petit bac, le menteur, l'imposteur, qui de nous ?, dessine et devine, téléphone dessiné, le mot en
+  ballons, mot interdit, loup-garou (dès 5 joueurs) et blind test (avec les musiques de la page **Son**).
+
+> 💡 Les questions sont en français, dans `resources/games/` : un fichier par jeu, une ligne par question.
 
 ## 7. Rester proches : messages, cœurs, cadres jumelés
 

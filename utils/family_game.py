@@ -11,6 +11,7 @@ Parties en manches (le cadre affiche le jeu) :
   - mémoire : 6 photos à retenir, laquelle n'y était pas ;
   - le plus proche : des nombres à deviner sur la bibliothèque ;
   - mélange : un peu de tout.
+Jeux sans photos (quiz, dessine et devine, loup-garou...) : voir utils/free_games.py.
 Bingo souvenirs : une grille sur chaque téléphone pendant le diaporama habituel (le cadre n'est pas interrompu).
 
 L'état tient dans un petit fichier en mémoire vive, partagé par l'interface (inscriptions, réponses) et le
@@ -25,6 +26,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
+from utils import free_games
 from utils.message_renderer import N_
 from utils.platform_info import tmp_path
 
@@ -52,15 +54,16 @@ MODES = {
     "classique": N_("Où et quand ?"), "avant_apres": N_("Avant / après"), "zoom": N_("Zoom mystère"),
     "puzzle": N_("Puzzle express"), "ligne": N_("Ligne du temps"), "qui": N_("Qui est-ce ?"),
     "legende": N_("Légende la plus drôle"), "defi": N_("Défi photo"), "memoire": N_("Mémoire"),
-    "proche": N_("Le plus proche"), "melange": N_("Mélange de tout"), "bingo": N_("Bingo souvenirs"),
+    "proche": N_("Le plus proche"), "melange": N_("Mélange de tout"), "bingo": N_("Bingo souvenirs"), **free_games.MODES,
 }
 # Temps de la partie (réglables dans Jeux ; figés dans la partie à sa création, pour le cadre et les téléphones)
 TIMING = {"question": QUESTION_SECONDS, "reveal": REVEAL_SECONDS, "podium": PODIUM_SECONDS, "memorize": 12, "timeline": 40,
-          "caption": 60, "vote": 30, "challenge": 180, "lobby_minutes": LOBBY_TIMEOUT // 60, "bingo_minutes": BINGO_MINUTES,
+          "caption": 60, "vote": 30, "challenge": 180, "draw": 80, "debate": 90, "lobby_minutes": LOBBY_TIMEOUT // 60, "bingo_minutes": BINGO_MINUTES,
           "speed_bonus": True, "max_players": MAX_PLAYERS, "auto_reveal": True}
 SETTING_KEYS = {"question": "game_question_seconds", "reveal": "game_reveal_seconds", "podium": "game_podium_seconds",
                 "memorize": "game_memorize_seconds", "timeline": "game_timeline_seconds", "caption": "game_caption_seconds",
-                "vote": "game_vote_seconds", "challenge": "game_challenge_seconds", "lobby_minutes": "game_lobby_minutes",
+                "vote": "game_vote_seconds", "challenge": "game_challenge_seconds",
+                "draw": "game_draw_seconds", "debate": "game_debate_seconds", "lobby_minutes": "game_lobby_minutes",
                 "bingo_minutes": "game_bingo_minutes", "speed_bonus": "game_speed_bonus", "max_players": "game_max_players",
                 "auto_reveal": "game_auto_reveal"}
 
@@ -97,6 +100,7 @@ RULES = {
     "melange": [N_("Un peu de chaque jeu : années, avant / après, ligne du temps, mémoire, nombres..."),
                 N_("Les règles de chaque question s'affichent sur votre téléphone."), N_("Le meilleur score total gagne !")],
 }
+RULES.update(free_games.RULES)
 COMMON_RULES = [N_("Scannez le QR code et entrez votre prénom."), N_("Répondez sur votre téléphone, la réponse s'affiche ici.")]
 
 
@@ -398,7 +402,12 @@ def new_game(index, labels, rounds=6, now=None, rng=None, kinds=KINDS, mode="cla
     """Ouvre la salle d'attente d'une nouvelle partie. Retourne l'état, ou None s'il n'y a pas assez de photos."""
     rng = rng or random.Random()
     timing = dict(TIMING, **(timing or {}))
-    if mode == "bingo":
+    if mode in free_games.MODES:
+        if not free_games.available(mode):
+            return None
+        state = {"id": secrets.token_hex(4), "mode": mode, "created": now or time.time(), "started": None, "rounds": rounds, "questions": [],
+                 "players": {}, "answers": {}, "times": {}, "votes": {}, "data": {}, "timing": timing}  # questions tirées au départ
+    elif mode == "bingo":
         state = {"id": secrets.token_hex(4), "mode": "bingo", "created": now or time.time(), "timing": timing,
                  "until": (now or time.time()) + timing["bingo_minutes"] * 60,
                  "players": {}, "grids": {}, "checked": {}, "winners": [], "seed": rng.randint(0, 10 ** 6)}
@@ -414,11 +423,18 @@ def new_game(index, labels, rounds=6, now=None, rng=None, kinds=KINDS, mode="cla
     return state
 
 
+def _steps(state, number):
+    question = state["questions"][number]
+    return free_games.steps(state, number) if question["kind"] in free_games.KINDS else steps(question, state.get("timing"))
+
+
 def _timeline_of(state):
     """[(début, question, étape, durée)] de toute la partie."""
     out, at = [], 0.0
     for number, question in enumerate(state["questions"]):
-        for name, seconds in steps(question, state.get("timing")):
+        if question["kind"] in free_games.KINDS and free_games.over_before(state, number):
+            break
+        for name, seconds in _steps(state, number):
             out.append((at, number, name, seconds))
             at += seconds
     return out, at
@@ -444,7 +460,7 @@ def phase(state, now=None):
 
 
 def step_duration(state, number, name):
-    return dict(steps(state["questions"][number], state.get("timing"))).get(name, QUESTION_SECONDS)
+    return dict(_steps(state, number)).get(name, QUESTION_SECONDS)
 
 
 def current():
@@ -482,11 +498,17 @@ def join(name, player=None):
     return player
 
 
+def min_players(state):
+    return free_games.MIN_PLAYERS.get((state or {}).get("mode"), 1)
+
+
 def start(now=None):
     with _locked():
         state = _load()
-        if phase(state, now)[0] != "lobby" or not state["players"]:
+        if phase(state, now)[0] != "lobby" or len(state["players"]) < min_players(state):
             return False
+        if state["mode"] in free_games.MODES:
+            free_games.begin(state)
         state["started"] = now or time.time()
         _save(state)
     return True
@@ -540,6 +562,26 @@ def answer(player, value, now=None):
         _finish_if_everyone_done(state, kind, left, len(answers))
         _save(state)
     return True
+
+
+def act(player, value, now=None):
+    """Action dans un jeu sans photos. Retourne {ok, message?}."""
+    with _locked():
+        state = _load()
+        kind, number, left = phase(state, now)
+        if number is None or state["questions"][number]["kind"] not in free_games.KINDS:
+            return {"ok": False}
+        result = free_games.act(state, number, kind, player, value, max(0.0, left) / step_duration(state, number, kind))
+        if not result.get("ok"):
+            return result
+        if result.get("drawn"):
+            return result  # le dessin a son propre fichier : la partie ne change pas
+        auto = dict(TIMING, **(state.get("timing") or {}))["auto_reveal"]
+        if left > 0.5 and (result.get("force") or result.get("done") and auto):
+            state["started"] -= left - 0.3
+        state["moves"] = state.get("moves", 0) + 1  # le cadre redessine son écran
+        _save(state)
+    return result
 
 
 def answer_photo(player, data, now=None):
@@ -600,6 +642,8 @@ def vote(player, choice, now=None):
 def round_points(state, number):
     key = str(number)
     question = state["questions"][number]
+    if question["kind"] in free_games.KINDS:
+        return free_games.points(state, number)
     if not dict(TIMING, **(state.get("timing") or {}))["speed_bonus"]:
         question = {k: v for k, v in question.items() if k != "effect"}  # pas de bonus de vitesse
     return question_points(question, state["answers"].get(key, {}), state.get("times", {}).get(key), state.get("votes", {}).get(key))
@@ -654,6 +698,10 @@ def stop():
 
 
 def question_text(question, translate=lambda s, **k: s % k if k else s):
+    if question["kind"] in free_games.KINDS:
+        return free_games.title(question, translate)
+    if "unit" in question:  # estimation : texte du contenu des jeux, pas à traduire
+        return question["text"]
     if question["kind"] == "closest":
         params = dict(question.get("params") or {})
         if question.get("month"):
@@ -666,12 +714,21 @@ def question_text(question, translate=lambda s, **k: s % k if k else s):
     return translate(QUESTIONS[question["kind"]])
 
 
+def answer_text(question, translate=None):
+    """Bonne réponse à afficher (avec son unité pour une estimation)."""
+    if question["kind"] in free_games.KINDS:
+        return free_games.solution(question, translate)
+    if question.get("unit"):
+        return f"{question['answer']:,}".replace(",", " ") + f" {question['unit']}"
+    return question.get("answer")
+
+
 def public_view(state, player=None, now=None, translate=lambda s, **k: s % k if k else s):
     """Ce que voit un joueur sur son téléphone (jamais la bonne réponse avant le dévoilement)."""
     kind, number, left = phase(state, now)
     view = {"phase": kind, "left": round(left), "players": sorted(state["players"].values()) if state else [],
             "me": (state or {}).get("players", {}).get(player), "total": len((state or {}).get("questions", [])),
-            "mode": (state or {}).get("mode", "classique")}
+            "mode": (state or {}).get("mode", "classique"), "min_players": min_players(state)}
     if not state:
         return view
     if kind == "bingo":
@@ -684,14 +741,18 @@ def public_view(state, player=None, now=None, translate=lambda s, **k: s % k if 
         answers = state["answers"].get(str(number), {})
         view.update(number=number + 1, kind=question["kind"], question=question_text(question, translate), options=question.get("options"),
                     answered=player in answers, answered_count=len(answers))
-        if kind == "vote":
+        if question["kind"] in free_games.KINDS:
+            view.update(options=None, ui=free_games.phone(state, number, kind, player, translate))
+            if kind == "reveal":
+                view["gained"] = round_points(state, number).get(player, 0)
+        elif kind == "vote":
             view["entries"] = [{"n": n, "text": value if question["kind"] == "caption" else None, "mine": p == player}
                                for n, p, value in entries(state, number)]
             view["voted"] = player in state.get("votes", {}).get(str(number), {})
-        if kind == "reveal":
+        if kind == "reveal" and "ui" not in view:
             gained = round_points(state, number)
             mine = answers.get(player)
-            view.update(answer=question.get("answer"), mine=mine if question["kind"] != "challenge" else None, gained=gained.get(player, 0))
+            view.update(answer=answer_text(question), mine=mine if question["kind"] != "challenge" else None, gained=gained.get(player, 0))
             if question["kind"] in ("caption", "challenge"):
                 ranked = sorted(entries(state, number), key=lambda e: -gained.get(e[1], 0))
                 view["best"] = [{"name": state["players"].get(p, "?"), "text": v if question["kind"] == "caption" else None,
@@ -730,6 +791,6 @@ def admin_view(state, now=None, translate=lambda s, **k: s % k if k else s):
     view["players"] = [{"name": n, "score": s} for n, s, _p in ranking]
     if number is not None:
         question = state["questions"][number]
-        view.update(number=number + 1, question=question_text(question, translate), answer=question.get("answer"),
+        view.update(number=number + 1, question=question_text(question, translate), answer=answer_text(question, translate),
                     answered=len(state["answers"].get(str(number), {})), voted=len(state.get("votes", {}).get(str(number), {})))
     return view

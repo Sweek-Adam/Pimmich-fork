@@ -12,8 +12,13 @@ interface Status {
   answer?: unknown; answered?: number; voted?: number; players?: { name: string; score?: number; checked?: number }[]; winners?: string[];
 }
 
-const modes = ref<{ key: string; label: string }[]>([]);
-const mode = ref("classique");
+interface Mode { key: string; label: string; photos: boolean }
+const modes = ref<Mode[]>([]);
+const groups = computed(() => [
+  { label: t("Sans photos"), modes: modes.value.filter((m) => !m.photos) },
+  { label: t("Avec vos photos"), modes: modes.value.filter((m) => m.photos) },
+]);
+const mode = ref("quiz");
 const rounds = ref<number>(6);
 const status = ref<Status | null>(null);
 const gameUrl = `http://${location.hostname}/jeu`;
@@ -30,10 +35,28 @@ const DESCRIPTIONS: Record<string, () => string> = {
   memoire: () => t("6 photos à retenir, puis : laquelle n'y était pas ?"),
   proche: () => t("Des nombres à deviner sur vos photos : le plus proche gagne."),
   melange: () => t("Un peu de chaque jeu."),
+  quiz: () => t("Quatre réponses par question, sur tous les thèmes. Répondre tôt rapporte plus."),
+  quiz_enfants: () => t("Des questions faciles pour les plus jeunes."),
+  prefere: () => t("Deux choix amusants : devinez l'avis de la majorité. Dès 2 joueurs."),
+  epreuves: () => t("Calcul mental, couleur piège, intrus et réflexes."),
+  vrai_faux: () => t("Éliminé à la première erreur : le dernier en course gagne."),
+  emoji: () => t("Un film, un conte ou une expression à retrouver à partir d'émojis."),
+  prix: () => t("Estimer une hauteur, une distance, une date... : le plus proche gagne."),
+  bac: () => t("Une lettre, cinq catégories, puis chacun juge les réponses des autres. Dès 2 joueurs."),
+  menteur: () => t("Inventez une fausse réponse pour piéger les autres, puis trouvez la vraie. Dès 2 joueurs."),
+  imposteur: () => t("Un mot secret pour tous, sauf l'imposteur : à vous de le démasquer. Dès 3 joueurs."),
+  qui_de_nous: () => t("« Qui de nous est le plus tête en l'air ? » : chacun vote. Dès 2 joueurs."),
+  dessin: () => t("Le dessin d'un joueur apparaît en direct sur le cadre, les autres devinent. Dès 2 joueurs."),
+  telephone: () => t("Une phrase, un dessin, une description... et le résultat défile sur le cadre. Dès 3 joueurs."),
+  pendu: () => t("Le pendu en version ballons : tous ensemble contre le mot."),
+  mot_interdit: () => t("Deux équipes : faire deviner des mots à voix haute sans dire les mots interdits. Dès 4 joueurs."),
+  loup: () => t("Rôles secrets, nuits et votes : le cadre est le meneur de jeu. Dès 5 joueurs."),
+  blind: () => t("Reconnaître les musiques du cadre (page Son, au moins 4 morceaux)."),
   bingo: () => t("Une grille sur chaque téléphone pendant le diaporama : la première ligne complète gagne."),
 };
 const PHASES: Record<string, () => string> = {
   lobby: () => t("Salle d'attente"), memorize: () => t("Photos à retenir"), question: () => t("Question"), vote: () => t("Vote"),
+  secret: () => t("Mot secret"), ready: () => t("Préparation"), night: () => t("Nuit"), dawn: () => t("Lever du jour"), debate: () => t("Débat"), show: () => t("Défilé des dessins"),
   reveal: () => t("Réponse"), podium: () => t("Podium"), bingo: () => t("Bingo en cours"), over: () => t("Aucune partie"),
 };
 
@@ -47,6 +70,8 @@ const sections: Section[] = [
       { key: "game_timeline_seconds", label: () => t("Ligne du temps : temps pour remettre dans l'ordre"), type: "range", min: 10, max: 180, step: 5, unit: " s" },
       { key: "game_caption_seconds", label: () => t("Légende la plus drôle : temps pour écrire"), type: "range", min: 10, max: 300, step: 10, unit: " s" },
       { key: "game_challenge_seconds", label: () => t("Défi photo : temps pour prendre la photo"), type: "range", min: 30, max: 900, step: 30, unit: " s" },
+      { key: "game_draw_seconds", label: () => t("Dessine et devine, téléphone dessiné : temps pour dessiner"), type: "range", min: 20, max: 300, step: 10, unit: " s" },
+      { key: "game_debate_seconds", label: () => t("Loup-garou : temps pour débattre"), type: "range", min: 20, max: 600, step: 10, unit: " s" },
       { key: "game_vote_seconds", label: () => t("Temps pour voter"), type: "range", min: 5, max: 180, step: 5, unit: " s" },
       { key: "game_podium_seconds", label: () => t("Affichage du podium final"), type: "range", min: 5, max: 120, step: 5, unit: " s" },
       { key: "game_lobby_minutes", label: () => t("Salle d'attente abandonnée après"), type: "range", min: 1, max: 60, step: 1, unit: " min" },
@@ -84,7 +109,7 @@ async function stopGame() {
 
 let timer: number | undefined;
 onMounted(async () => {
-  get<{ modes: { key: string; label: string }[] }>("/jeu/modes").then((d) => (modes.value = d.modes)).catch(() => {});
+  get<{ modes: Mode[] }>("/jeu/modes").then((d) => (modes.value = d.modes)).catch(() => {});
   await loadStatus();
   rounds.value = Number(values.game_rounds ?? 6) || 6;
   timer = window.setInterval(loadStatus, 2000);
@@ -97,7 +122,8 @@ onUnmounted(() => window.clearInterval(timer));
     <section class="card">
       <div class="card-head"><h2><i class="fas fa-dice"></i>{{ t("Lancer une partie") }}</h2></div>
       <label class="field">{{ t("Jeu") }}
-        <select v-model="mode"><option v-for="m in modes" :key="m.key" :value="m.key">{{ m.label }}</option></select></label>
+        <select v-model="mode"><optgroup v-for="g in groups" :key="g.label" :label="g.label">
+          <option v-for="m in g.modes" :key="m.key" :value="m.key">{{ m.label }}</option></optgroup></select></label>
       <p class="small muted">{{ description }}</p>
       <label v-if="mode !== 'bingo'" class="field">{{ t("Nombre de questions") }}
         <input v-model.number="rounds" type="number" min="1" max="15"></label>

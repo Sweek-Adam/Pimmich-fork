@@ -57,6 +57,8 @@ def game_new_api():
         who = {}
     state = family_game.new_game(photo_index.load(), _labels(), rounds, mode=mode, people=who, timing=family_game.timing_from(config))
     if not state:
+        if mode == "blind":
+            return jsonify({"success": False, "message": _("Il faut au moins 4 musiques sur le cadre (page Son) pour le blind test.")}), 400
         return jsonify({"success": False, "message": _("Pas assez de photos pour ce jeu (dates, lieux ou personnes manquants).")}), 400
     return jsonify({"success": True, "message": _("Partie créée : entrez votre prénom pour jouer.")})
 
@@ -75,10 +77,16 @@ def game_join_api():
     return response
 
 
+def _cannot_start():
+    needed = family_game.min_players(family_game.current())
+    message = _("Il faut au moins %(count)s joueurs pour ce jeu.", count=needed) if needed > 1 else _("La partie ne peut pas commencer (aucun joueur ?).")
+    return jsonify({"success": False, "message": message}), 400
+
+
 @app.route('/jeu/start', methods=['POST'])
 def game_start_api():
     if not family_game.start():
-        return jsonify({"success": False, "message": _("La partie ne peut pas commencer (aucun joueur ?).")}), 400
+        return _cannot_start()
     return jsonify({"success": True})
 
 
@@ -88,6 +96,30 @@ def game_answer_api():
     if not family_game.answer(request.cookies.get(COOKIE), data.get("value")):
         return jsonify({"success": False, "message": _("Réponse non prise en compte (trop tard ou déjà répondu).")}), 400
     return jsonify({"success": True})
+
+
+@app.route('/jeu/act', methods=['POST'])
+def game_act_api():
+    """Jeux sans photos : réponse, vote, lettre, dessin... (selon l'étape en cours)."""
+    if (request.content_length or 0) > 300_000:
+        return jsonify({"success": False}), 413
+    translate = _
+    result = family_game.act(request.cookies.get(COOKIE), (request.get_json(silent=True) or {}).get("value"))
+    message = translate(result["message"]) if result.get("message") else ""
+    if not result.get("ok"):
+        return jsonify({"success": False, "message": message or _("Réponse non prise en compte (trop tard ou déjà répondu).")}), 400
+    return jsonify({"success": True, "message": message})
+
+
+@app.route('/jeu/drawing')
+def game_drawing_api():
+    """Un dessin de la partie en cours (traits), pour les téléphones."""
+    from utils import free_games
+    state = family_game.current()
+    number, seat = request.args.get("q", -1, type=int), request.args.get("s", -1, type=int)
+    if not state or number < 0 or seat < 0:
+        return jsonify({"success": False}), 404
+    return jsonify({"success": True, "strokes": free_games.load_drawing(state, number, seat)})
 
 
 @app.route('/jeu/photo', methods=['POST'])
@@ -145,8 +177,9 @@ def game_bingo_api():
 
 @app.route('/jeu/modes')
 def game_modes_api():
+    from utils import free_games
     translate = _
-    return jsonify({"success": True, "modes": [{"key": k, "label": translate(v)} for k, v in family_game.MODES.items()]})
+    return jsonify({"success": True, "modes": [{"key": k, "label": translate(v), "photos": k not in free_games.MODES} for k, v in family_game.MODES.items()]})
 
 
 @app.route('/api/game/status')
@@ -160,7 +193,7 @@ def game_status_api():
 @login_required
 def game_admin_start_api():
     if not family_game.start():
-        return jsonify({"success": False, "message": _("La partie ne peut pas commencer (aucun joueur ?).")}), 400
+        return _cannot_start()
     return jsonify({"success": True, "message": _("C'est parti !")})
 
 

@@ -492,6 +492,35 @@ def run_jukebox(screen, screen_width, screen_height, config):
         time.sleep(0.05)
 
 
+def play_game_extract(question):
+    """Blind test : joue l'extrait à la place de la musique de fond (None : la musique de fond reprend)."""
+    try:
+        if question:
+            if not pygame.mixer.get_init():
+                pygame.mixer.init()
+            pygame.mixer.music.load(str(Path(BASE_DIR) / "static" / "music" / question["audio"]))
+            pygame.mixer.music.set_volume(max(10, min(100, int(load_config().get("music_volume", 80)))) / 100)
+            pygame.mixer.music.play(-1, start=float(question.get("from", 0)))
+            return
+        if pygame.mixer.get_init():
+            pygame.mixer.music.stop()
+        if _beat.get("file") and not _background_music_state.get("paused"):
+            play_background_music(_beat["file"])
+    except Exception as e:
+        logger.warning(f"[Jeu] Extrait non joué : {e}")
+
+
+def drawing_stamp(state, number, question):
+    """Dernière modification du dessin en cours (« dessine et devine » : affiché en direct)."""
+    if question.get("kind") != "dessin":
+        return 0
+    from utils import free_games
+    try:
+        return free_games.drawing_file(state, number, question["drawer"]).stat().st_mtime
+    except OSError:
+        return 0
+
+
 def run_game(screen, screen_width, screen_height):
     """Jeu « Où et quand ? » : l'écran du jeu (rafraîchi chaque seconde) tant qu'une partie est ouverte."""
     from utils import family_game, game_screen
@@ -500,16 +529,23 @@ def run_game(screen, screen_width, screen_height):
     from utils.platform_info import guest_base_url
     url = f"{guest_base_url(ip)}/jeu" if ip else "http://cadre-photo.local/jeu"
     shown = None
+    playing = None  # extrait du blind test en cours
     while True:
         state = family_game.current()
         now = time.time()
         kind, number, left = family_game.phase(state, now)
+        question = state["questions"][number] if state and number is not None else {}
+        extract = (state["id"], number) if question.get("audio") and kind in ("question", "reveal") else None
+        if extract != playing:
+            play_game_extract(question if extract else None)
+            playing = extract
         if kind == "over":
             return
         handle_slideshow_events(screen_width)
         key = (kind, number, int(left), len((state or {}).get("players", {})),
                len((state or {}).get("answers", {}).get(str(number), {})) if number is not None else 0,
-               len((state or {}).get("votes", {}).get(str(number), {})) if number is not None else 0)
+               len((state or {}).get("votes", {}).get(str(number), {})) if number is not None else 0, (state or {}).get("moves", 0),
+               drawing_stamp(state, number, question))
         if key != shown:
             try:
                 image = game_screen.frame(state, now, screen_width, screen_height, url, _)

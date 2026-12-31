@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 29, date: "2026-12-31", icon: "fa-dice", title: () => t("Dix-sept jeux sans photos"),
+    text: () => t("Quiz, petit bac, dessine et devine, le menteur, loup-garou, blind test... toujours depuis les téléphones, avec le cadre comme plateau."), route: "/jeux" },
   { id: 28, date: "2026-12-31", icon: "fa-upload", title: () => t("Envoyer beaucoup de photos d'un coup"),
     text: () => t("Les fichiers partent un par un, sans limite de poids. Une page montre ce qu'il reste à envoyer, et garde les échecs pour les relancer."), route: "/envois" },
   { id: 27, date: "2026-10-26", icon: "fa-palette", title: () => t("Coloriser les photos noir et blanc"),

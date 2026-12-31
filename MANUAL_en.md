@@ -223,8 +223,13 @@ gap between screens (bezels), the time per photo, then "Start the wall". The oth
 "Family frames" (see § 7).
 
 ### Games
-**Games › Family games**: eleven games played from phones ("Where and when?", "Who is it?", bingo, timeline…). The
-frame shows the game and its rules next to the QR code.
+**Games › Family games**: games played from phones. The frame shows the game and its rules next to the QR code.
+- **With your photos**: "Where and when?", "Who is it?", bingo, timeline…
+- **Without photos**: quiz (and a kids' quiz), would you rather, mental maths and reflexes, true or false, emoji mystery,
+  guess the number, categories, the liar, the impostor, which one of us, draw and guess, telephone drawing, balloon
+  hangman, forbidden word, werewolf (5 players or more) and a music quiz (tracks from the **Sound** page).
+
+> 💡 The questions are in French, in `resources/games/`: one file per game, one line per question.
 
 ## 7. Staying close: messages, hearts, twin frames
 

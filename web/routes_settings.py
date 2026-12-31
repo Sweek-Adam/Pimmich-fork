@@ -78,6 +78,8 @@ SETTINGS = {
     "game_caption_seconds": ("int", (10, 600), 60),
     "game_vote_seconds": ("int", (5, 300), 30),
     "game_challenge_seconds": ("int", (30, 1800), 180),
+    "game_draw_seconds": ("int", (20, 300), 80),
+    "game_debate_seconds": ("int", (20, 600), 90),
     "game_lobby_minutes": ("int", (1, 120), 15),
     "game_bingo_minutes": ("int", (5, 600), 45),
     "game_max_players": ("int", (2, 50), 20),

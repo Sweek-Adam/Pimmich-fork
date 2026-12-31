@@ -30,6 +30,16 @@
     .cell.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
     .photo-btn { display: inline-flex; justify-content: center; }
     textarea { width: 100%; font: inherit; }
+    .bigtext { font-size: 2rem; font-weight: 800; text-align: center; overflow-wrap: anywhere; line-height: 1.25; }
+    .option.on { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .keys .option { padding: 12px 0; }
+    .reflex { width: 100%; min-height: 45vh; border: 0; border-radius: 20px; background: #c62828; color: #fff; font: inherit; font-size: 2rem; font-weight: 800; touch-action: manipulation; }
+    .reflex.go { background: #1f9d5c; }
+    .board { width: 100%; aspect-ratio: 4 / 3; background: #fff; border: 2px solid var(--border); border-radius: 14px; touch-action: none; display: block; }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .tools button { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; font-size: 1rem; background: var(--surface); }
+    .tools button.on { outline: 3px solid var(--accent); outline-offset: 1px; }
   </style>
 </head>
 <body>
@@ -37,7 +47,7 @@
     <header class="brand hero">
       <div class="big">🎲</div>
       <h1>{{ _('Jeux de famille') }}</h1>
-      <p class="muted small">{{ _("Les jeux des photos de famille : devinez, retenez, votez... depuis votre téléphone, le cadre affiche la partie.") }}</p>
+      <p class="muted small">{{ _("Devinez, dessinez, votez... depuis votre téléphone : le cadre affiche la partie.") }}</p>
     </header>
     <section class="card" id="game"><p class="muted">{{ _('Chargement...') }}</p></section>
     <p class="center small"><a href="{{ url_for('upload_page') }}">← {{ _('Retour à la page invités') }}</a></p>
@@ -77,6 +87,12 @@
         bingo: {{ _("Cochez une case quand le cadre montre une photo qui correspond. Une ligne complète : BINGO !")|tojson }},
         bingoWin: {{ _("BINGO ! Bravo !")|tojson }},
         winners: {{ _("Gagnants :")|tojson }},
+        withPhotos: {{ _("Avec vos photos")|tojson }},
+        withoutPhotos: {{ _("Sans photos")|tojson }},
+        needed: {{ _("Il faut au moins %(count)s joueurs pour ce jeu.", count="{n}")|tojson }},
+        undo: {{ _("Annuler le dernier trait")|tojson }},
+        clear: {{ _("Tout effacer")|tojson }},
+        round: {{ _("Manche")|tojson }},
         minutes: {{ _("Encore %(minutes)s min", minutes="{m}")|tojson }},
       };
       const box = document.getElementById("game");
@@ -103,6 +119,7 @@
       }
       function render() {
         const v = view;
+        if (v.ui && v.phase !== "podium") return renderUi(v);
         const key = [v.phase, v.number, v.answered, v.voted, v.me, (v.players || []).length, (v.checked || []).join(), (v.winners || []).length].join("|");
         const timer = $("timer");
         if (key === shownKey) { if (timer) timer.textContent = `${v.left} s`; return; }
@@ -110,14 +127,19 @@
         if (!enabled) { box.innerHTML = `<p>${T.disabled}</p>`; return; }
         if (v.phase === "over") {
           box.innerHTML = `<p class="muted">${T.none}</p>
-            <label class="field">${T.game}<select id="mode">${modes.map((m) => `<option value="${m.key}">${esc(m.label)}</option>`).join("")}</select></label>
+            <label class="field">${T.game}<select id="mode">${[[T.withoutPhotos, false], [T.withPhotos, true]].map(([label, photos]) =>
+              `<optgroup label="${esc(label)}">${modes.filter((m) => m.photos === photos).map((m) => `<option value="${m.key}">${esc(m.label)}</option>`).join("")}</optgroup>`).join("")}</select></label>
             <label class="field">${T.rounds}<select id="rounds"><option>4</option><option selected>6</option><option>8</option><option>10</option></select></label>
             <button class="btn green" id="create">🎲 ${T.create}</button>`;
           $("create").onclick = async () => { await api("/jeu/new", { mode: $("mode").value, rounds: Number($("rounds").value) }); refresh(); };
         } else if (v.phase === "lobby") {
+          const typed = $("name")?.value, focused = document.activeElement === $("name");  // un autre joueur arrive : le prénom en cours de frappe reste
           box.innerHTML = joinForm(v) + `<p class="small muted">${T.players}</p><div class="players">${(v.players || []).map((p) => `<span>${esc(p)}</span>`).join("")}</div>` +
+            (v.min_players > (v.players || []).length && v.min_players > 1 ? `<p class="small muted">${T.needed.replace("{n}", v.min_players)}</p>` : "") +
             (v.me ? `<button class="btn green" id="start">▶️ ${T.start}</button>` : "");
           bindJoin();
+          if (typed && $("name")) $("name").value = typed;
+          if (focused && $("name")) $("name").focus();
           if ($("start")) $("start").onclick = async () => { await api("/jeu/start", {}); refresh(); };
         } else if (v.phase === "bingo") {
           if (!v.me) { box.innerHTML = joinForm(v); bindJoin(); return; }
@@ -185,6 +207,116 @@
         } else if (v.phase === "podium") {
           box.innerHTML = `<h2>🏆 ${T.podium}</h2>${ranking(v.ranking)}`;
         }
+      }
+      // --- Jeux sans photos : l'écran est décrit par le cadre (utils/free_games.py, phone) ---
+      const PALETTE = ["#1d2130", "#e53935", "#1e6fe0", "#2e9e4f", "#f5c518", "#8e44ad", "#8d5a2b", "#ffffff"];
+      let leave = null, autoSend = null;
+      const act = async (value) => { autoSend = null; const r = await api("/jeu/act", { value }); await refresh(); return r; };
+      function paint(ctx, strokes) {
+        const w = ctx.canvas.width, h = ctx.canvas.height;
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+        ctx.lineCap = ctx.lineJoin = "round";
+        for (const s of strokes) {
+          ctx.strokeStyle = PALETTE[s.c]; ctx.lineWidth = s.w * w / 1000;
+          ctx.beginPath(); ctx.moveTo(s.p[0] * w / 1000, s.p[1] * h / 1000);
+          for (let i = 2; i < s.p.length; i += 2) ctx.lineTo(s.p[i] * w / 1000, s.p[i + 1] * h / 1000);
+          if (s.p.length === 2) ctx.lineTo(s.p[0] * w / 1000 + 0.1, s.p[1] * h / 1000);
+          ctx.stroke();
+        }
+      }
+      const loadStrokes = (url) => fetch(url).then((r) => r.json()).then((d) => d.strokes || []).catch(() => []);
+      function board(ui) {
+        const canvas = $("board"), ctx = canvas.getContext("2d");
+        let strokes = [], color = 0, current = null, dirty = false, sending = false;
+        paint(ctx, strokes);
+        loadStrokes(ui.own).then((s) => { if (!strokes.length) { strokes = s; paint(ctx, strokes); } });
+        const at = (e) => {
+          const box = canvas.getBoundingClientRect();
+          return [(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height].map((n) => Math.round(Math.max(0, Math.min(1, n)) * 1000));
+        };
+        canvas.onpointerdown = (e) => { canvas.setPointerCapture(e.pointerId); current = { c: color, w: color === 7 ? 50 : 9, p: at(e) }; strokes.push(current); dirty = true; paint(ctx, strokes); };
+        canvas.onpointermove = (e) => {
+          if (!current) return;
+          const [x, y] = at(e), n = current.p.length;
+          if (Math.hypot(x - current.p[n - 2], y - current.p[n - 1]) < 5) return;
+          current.p.push(x, y); dirty = true; paint(ctx, strokes);
+        };
+        canvas.onpointerup = canvas.onpointercancel = () => { current = null; };
+        box.querySelectorAll("[data-c]").forEach((b) => b.onclick = () => {
+          color = Number(b.dataset.c);
+          box.querySelectorAll("[data-c]").forEach((o) => o.classList.toggle("on", o === b));
+        });
+        $("undo").onclick = () => { strokes.pop(); dirty = true; paint(ctx, strokes); };
+        $("clear").onclick = () => { strokes = []; dirty = true; paint(ctx, strokes); };
+        const push = async () => {  // le dessin part au fil de l'eau : rien n'est perdu si le temps est écoulé
+          if (!dirty || sending) return;
+          dirty = false; sending = true;
+          await fetch("/jeu/act", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ value: { strokes } }) }).catch(() => { dirty = true; });
+          sending = false;
+        };
+        const timer = setInterval(push, 600);
+        if ($("send")) $("send").onclick = () => act({ strokes, final: true });
+        leave = () => clearInterval(timer);
+      }
+      function reflex(ui) {
+        const button = $("reflex");
+        let green = 0, over = false;
+        const timer = setTimeout(() => { if (over) return; button.classList.add("go"); button.textContent = ui.go; requestAnimationFrame(() => { green = performance.now(); }); }, ui.delay * 1000);
+        button.onpointerdown = () => {
+          if (over) return;
+          over = true; clearTimeout(timer);
+          act(green ? Math.round(performance.now() - green) : -1);
+        };
+        leave = () => { over = true; clearTimeout(timer); };
+      }
+      function renderUi(v) {
+        const ui = v.ui, key = "ui|" + [v.phase, v.number, v.me, JSON.stringify(ui)].join("|"), timer = $("timer");
+        if (key === shownKey) {
+          if (timer) timer.textContent = `${v.left} s`;
+          if (v.left <= 1 && autoSend) autoSend();  // fin du temps : ce qui est écrit est envoyé
+          return;
+        }
+        shownKey = key;
+        if (leave) leave();
+        leave = autoSend = null;
+        const count = ["telephone", "loup"].includes(v.mode) ? "" : `<p class="small muted">${T.round} ${v.number}/${v.total}</p>`;
+        const lines = (ui.lines || []).map((l) => `<p>${esc(l)}</p>`).join("");
+        const send = ui.button ? `<button class="btn green" id="send">${esc(ui.button)}</button>` : "";
+        let body = "";
+        if (ui.type === "choices") body = `<div class="options">${ui.items.map((o, i) => `<button class="option" data-i="${i}" ${o.off ? "disabled" : ""}>${esc(o.t)}</button>`).join("")}</div>`;
+        else if (ui.type === "flags") body = `<div class="options">${ui.items.map((o, i) => `<button class="option" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>${send}`;
+        else if (ui.type === "text") body = `<input type="text" id="answer" maxlength="${ui.max}" placeholder="${esc(ui.hint)}" autocomplete="off"><p id="note" class="center"></p>${send}`;
+        else if (ui.type === "fields") body = ui.fields.map((f) => `<label class="field">${esc(f)}<input type="text" class="part" maxlength="40" autocomplete="off"></label>`).join("") + send;
+        else if (ui.type === "letters") body = `<div class="keys">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) => `<button class="option" data-l="${l}" ${ui.tried.includes(l) ? "disabled" : ""}>${l}</button>`).join("")}</div>`;
+        else if (ui.type === "reflex") body = `<button class="reflex" id="reflex">${esc(ui.wait)}</button>`;
+        else if (ui.type === "draw") body = `<canvas id="board" class="board" width="800" height="600"></canvas>
+          <div class="tools">${PALETTE.map((c, i) => `<button type="button" data-c="${i}" class="${i ? "" : "on"}" style="background:${c}">${i === 7 ? "🧽" : ""}</button>`).join("")}
+          <button type="button" id="undo" title="${esc(T.undo)}" aria-label="${esc(T.undo)}">↩️</button><button type="button" id="clear" title="${esc(T.clear)}" aria-label="${esc(T.clear)}">🗑️</button></div>${send}`;
+        const result = v.phase === "reveal" ? `<p>${v.me && v.gained ? T.you.replace("{points}", v.gained) : ""}</p>${ranking(v.ranking)}` : "";
+        box.innerHTML = `${count}<h2>${esc(ui.title)}</h2>${v.phase === "reveal" ? "" : `<div class="timer" id="timer">${v.left} s</div>`}
+          ${ui.big ? `<div class="bigtext" ${ui.color ? `style="color:${esc(ui.color)}"` : ""}>${esc(ui.big)}</div>` : ""}${lines}
+          ${ui.drawing ? `<canvas id="view" class="board" width="800" height="600"></canvas>` : ""}${body}${result}`;
+        if (ui.drawing) { const ctx = $("view").getContext("2d"); paint(ctx, []); loadStrokes(ui.drawing).then((s) => paint(ctx, s)); }
+        if (ui.type === "choices") box.querySelectorAll(".option").forEach((b) => b.onclick = () => act(ui.items[Number(b.dataset.i)].v));
+        if (ui.type === "letters") box.querySelectorAll(".option").forEach((b) => b.onclick = () => act(b.dataset.l));
+        if (ui.type === "flags") {
+          box.querySelectorAll(".option").forEach((b) => b.onclick = () => b.classList.toggle("on"));
+          $("send").onclick = () => act([...box.querySelectorAll(".option.on")].map((b) => ui.items[Number(b.dataset.i)].v));
+        }
+        if (ui.type === "text") {
+          const input = $("answer");
+          const submit = async () => {
+            if (!input.value.trim()) return;
+            const r = await act(input.value);
+            if ($("note") && r.success && ui.repeat) { $("note").textContent = r.message || ""; input.value = ""; input.focus(); }
+          };
+          $("send").onclick = submit;
+          input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
+        }
+        if (ui.type === "fields") $("send").onclick = () => act([...box.querySelectorAll(".part")].map((i) => i.value));
+        if (ui.auto) autoSend = () => { if (ui.type !== "text" || $("answer").value.trim()) $("send").onclick(); };
+        if (ui.type === "reflex") reflex(ui);
+        if (ui.type === "draw") board(ui);
       }
       async function refresh() {
         try {

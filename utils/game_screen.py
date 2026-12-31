@@ -184,7 +184,7 @@ def lobby(state, W, H, url, translate):
     draw = ImageDraw.Draw(canvas)
     mode = (state or {}).get("mode", "classique")
     _center(draw, translate(game.MODES.get(mode, game.MODES["classique"])), H * 0.06, _fit_font(draw, translate(game.MODES.get(mode, "")), TITLE, int(H * 0.11), W * 0.9), GOLD)
-    _center(draw, translate(N_("Le jeu des photos de famille")), H * 0.2, _font(HAND, int(H * 0.05)), SOFT, shadow=False)
+    _center(draw, translate(N_("Jeu de famille") if mode in game.free_games.MODES else N_("Le jeu des photos de famille")), H * 0.2, _font(HAND, int(H * 0.05)), SOFT, shadow=False)
     # QR code à gauche, règles au milieu, joueurs à droite
     side = int(min(H * 0.45, W * 0.24))
     top = int(H * 0.3)
@@ -214,7 +214,9 @@ def lobby(state, W, H, url, translate):
     draw.text((px, top), translate(N_("Joueurs (%(count)s)"), count=len(players)), font=_font(BOLD, int(H * 0.042)), fill=GOLD)
     for i, name in enumerate(sorted(players.values())[:9]):
         draw.text((px, top + H * 0.075 + i * H * 0.052), f"– {name}", font=_fit_font(draw, f"– {name}", BOLD, int(H * 0.038), W * 0.26), fill=WHITE)
-    hint = translate(N_("Appuyez sur « Commencer » sur un téléphone")) if players else translate(N_("Entrez votre prénom sur le téléphone"))
+    needed = game.min_players(state)
+    hint = translate(N_("Il faut au moins %(count)s joueurs"), count=needed) if len(players) < needed and needed > 1 else \
+        translate(N_("Appuyez sur « Commencer » sur un téléphone")) if players else translate(N_("Entrez votre prénom sur le téléphone"))
     _center(draw, hint, H * 0.9, _font(HAND, int(H * 0.045)), SOFT, shadow=False)
     return canvas
 
@@ -235,6 +237,9 @@ def frame(state, now, W, H, url, translate=lambda s, **k: s % k if k else s):
         return canvas
 
     question = state["questions"][number]
+    if question["kind"] in game.free_games.KINDS:
+        from utils import free_games_screen
+        return free_games_screen.frame(state, number, kind, left, W, H, translate)
     total = len(state["questions"])
     qkind = question["kind"]
     title = f"{number + 1}/{total} · {game.question_text(question, translate)}"
@@ -304,7 +309,7 @@ def frame(state, now, W, H, url, translate=lambda s, **k: s % k if k else s):
             return canvas
         # Réponse et points
         draw = ImageDraw.Draw(canvas)
-        answer = str(question["answer"])
+        answer = str(game.answer_text(question))
         if qkind in ("older", "timeline", "memory"):
             answer = translate(N_("Réponse : %(answer)s"), answer=" → ".join(answer) if qkind == "timeline" else answer)
         _center(draw, answer, H * 0.2, _fit_font(draw, answer, TITLE, int(H * 0.14), W * 0.9), GOLD)

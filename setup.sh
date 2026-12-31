@@ -6,10 +6,10 @@ sudo apt update
 
 echo "=== [2/12] Installation des dépendances ==="
 # Remplacement de libatlas-base-dev (obsolète sur Debian 12+) par libopenblas-dev pour la compilation de numpy.
-if ! sudo apt install -y sway xterm python3 python3-venv python3-pip libjpeg-dev libopenjp2-7-dev libtiff-dev libopenblas-dev ffmpeg git cifs-utils smbclient network-manager jq mpv gettext portaudio19-dev unzip libheif-dev; then
+if ! sudo apt install -y sway xterm python3 python3-venv python3-pip libjpeg-dev libopenjp2-7-dev libtiff-dev libopenblas-dev ffmpeg git cifs-utils smbclient network-manager jq mpv gettext portaudio19-dev unzip libheif-dev fonts-noto-color-emoji; then
     echo "L'installation avec portaudio19-dev a échoué. Tentative avec libportaudio-dev..."
     # Fallback pour les futures versions de Debian/Raspberry Pi OS où le paquet pourrait être renommé
-    sudo apt install -y sway xterm python3 python3-venv python3-pip libjpeg-dev libopenjp2-7-dev libtiff-dev libopenblas-dev ffmpeg git cifs-utils smbclient network-manager jq mpv gettext libportaudio-dev unzip libheif-dev
+    sudo apt install -y sway xterm python3 python3-venv python3-pip libjpeg-dev libopenjp2-7-dev libtiff-dev libopenblas-dev ffmpeg git cifs-utils smbclient network-manager jq mpv gettext libportaudio-dev unzip libheif-dev fonts-noto-color-emoji
 fi
 
 echo "=== [2.5/12] Configuration de la langue française (locale fr_FR) ==="
