@@ -119,6 +119,9 @@ def frame(state, number, phase, left, W, H, translate):
         base._ranking(ImageDraw.Draw(canvas), ranking, W * (0.42 if view.get("drawing") else 0.3), y, W, H, gained, limit=max(3, int((H * 0.97 - y) / (H * 0.065))))
         return canvas
     if view.get("drawing") is not None:
+        if view.get("big"):  # la phrase au-dessus du dessin qu'elle a inspiré
+            _text(canvas, view["big"], H * 0.14, H * 0.13, H * 0.07)
+            top = H * 0.285
         height = int(bottom - top)
         width = min(int(W * 0.94), height * 4 // 3)
         height = width * 3 // 4
@@ -127,7 +130,7 @@ def frame(state, number, phase, left, W, H, translate):
         _balloons(draw, view["balloons"], W, H * 0.3, H * 0.055)
         top = H * 0.46
     items, lines = view.get("items") or [], view["lines"]
-    if view.get("big"):
+    if view.get("big") and view.get("drawing") is None:
         height = (bottom - top) * (0.42 if items or len(lines) > 2 else 0.6 if lines else 1)
         picture = emoji_image(view["big"], int(H * 0.2)) if view.get("emoji") else None
         if picture:

@@ -1,6 +1,7 @@
 """Jeux sans photos : contenu, parties entières jouées par des joueurs simulés (avec l'écran de leur téléphone), règles et points."""
 import json
 import random
+import sys
 import time
 
 import pytest
@@ -246,8 +247,24 @@ def test_telephone_passes_from_player_to_player(table):
     ui = game.public_view(game.current(), seats[2])["ui"]
     assert ui["type"] == "text" and ui["drawing"] == "/jeu/drawing?q=1&s=1"
     go_to("show", 3)
-    assert game.act(seats[1], 1)["ok"] and not game.act(seats[0], 1)["ok"]  # on n'aime pas sa propre phrase
-    assert game.round_points(game.current(), 3)[seats[0]] == 20
+    view = free.screen(game.current(), 3, "show", 0, lambda text, **kw: text % kw if kw else text)
+    assert view["big"] == "phrase 0" and view["drawing"]  # la phrase et son dessin ensemble
+    assert not game.act(seats[0], 0)["ok"] and not game.act(seats[1], 2)["ok"]  # ni soi-même, ni quelqu'un qui n'est pas à l'écran
+    assert game.act(seats[1], 0)["ok"] and game.act(seats[2], 1)["ok"] and not game.act(seats[2], 0)["ok"]  # un seul cœur par écran
+    assert game.round_points(game.current(), 3) == {seats[0]: 20, seats[1]: 20, seats[2]: 0}
+    assert [i["v"] for i in game.public_view(game.current(), seats[0])["ui"]["items"]] == [1]
+    go_to("show", 4)  # dernière phrase : seule à l'écran
+    view = free.screen(game.current(), 4, "show", 0, lambda text, **kw: text % kw if kw else text)
+    assert view["big"] and view.get("drawing") is None
+
+
+@pytest.mark.parametrize("count, seconds", [(3, 36), (6, 108), (8, 144), (12, 144)])
+def test_telephone_final_show_stays_short(table, monkeypatch, count, seconds):
+    monkeypatch.setattr(sys.modules[__name__], "NAMES", [f"Joueur {i}" for i in range(count)])
+    open_game("telephone", count)
+    state = game.current()
+    shows = [n for n, q in enumerate(state["questions"]) if q["task"] == "show"]
+    assert sum(s for n in shows for _k, s in free.steps(state, n)) == seconds
 
 
 def test_werewolf_night_vote_and_victory(table):

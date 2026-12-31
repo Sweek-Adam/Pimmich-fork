@@ -220,7 +220,7 @@ def begin(state, rng=None):
         length = min(count, 6)
         starts = [r[0] for r in draw_deck("telephone", count, rng)]
         questions = [{"kind": "tel", "task": "write" if s == 0 else "draw" if s % 2 else "describe", "step": s, "starts": starts} for s in range(length)]
-        questions += [{"kind": "tel", "task": "show", "chain": c, "step": s, "starts": starts} for c in range(min(count, 8)) for s in range(length)]
+        questions += [{"kind": "tel", "task": "show", "chain": c, "step": s, "starts": starts, "pair": s + 1 < length} for c in range(min(count, 8)) for s in range(0, length, 2)]
     elif mode == "loup":
         wolves = max(1, count // 4)
         roles = ["loup"] * wolves + ["voyante", "garde"]
@@ -411,6 +411,12 @@ def _tel_text(state, chain, step):
     return state["questions"][0]["starts"][chain]
 
 
+def _tel_shown(state, q):
+    """Places des auteurs montrés à l'écran : la phrase, puis le dessin qu'elle a inspiré."""
+    first = q["chain"] + q["step"]
+    return [(first + i) % len(state["seats"]) for i in range(2 if q.get("pair") else 1)]
+
+
 # Loup-garou
 def _winner(state, alive):
     wolves = sum(state["roles"][s] == "loup" for s in alive)
@@ -550,8 +556,8 @@ def act(state, n, phase, player, value, remaining):
         return once("answers", True, len(seats) - 1)
     if kind == "tel":
         if phase == "show":
-            author = (q["chain"] + q["step"]) % len(seats)
-            return once("votes", 1, len(seats) + 1) if seat != author else NO
+            choice = _index(value, len(seats))
+            return once("votes", choice, len(seats) + 1) if choice in _tel_shown(state, q) and choice != seat else NO
         if q["task"] == "draw":
             result = _save_drawing(state, n, seat, value)
             if result["ok"] and isinstance(value, dict) and value.get("final"):
@@ -649,7 +655,8 @@ def points(state, n):
             out[player] = _fast(state, n, player, 100)
         out[seats[q["drawer"]]] = min(120, 40 * len(answers))
     elif kind == "tel" and q["task"] == "show":
-        out[seats[(q["chain"] + q["step"]) % len(seats)]] = 20 * len(votes)
+        for choice in votes.values():
+            out[seats[choice]] += 20
     elif kind == "pendu":
         tried = (state.get("data", {}).get(str(n)) or {}).get("tried", {})
         won = _hangman(state, n)[2]
@@ -856,9 +863,9 @@ def phone(state, n, phase, player, tr):
                    else [{"v": "buzz", "t": tr(N_("Buzz ! Mot interdit prononcé"))}], step=done)
     if kind == "tel":
         if q["task"] == "show":
-            chain, author = q["chain"], (q["chain"] + q["step"]) % len(seats)
-            say(tr(N_("Regardez le cadre !")), big=_name(state, author))
-            return say(type="choices", items=[{"v": 1, "t": "❤️"}]) if seat != author and player not in votes else ui
+            say(tr(N_("Regardez le cadre !")))
+            items = [{"v": s, "t": f"❤️ {'🎨' if i else '✏️'} {_name(state, s)}"} for i, s in enumerate(_tel_shown(state, q)) if s != seat]
+            return say(type="choices", items=items) if items and player not in votes else ui
         chain = (seat - q["step"]) % len(seats)
         if player in answers:
             return say(wait)
@@ -966,12 +973,11 @@ def screen(state, n, phase, progress, tr):
                    info="   ·   ".join(tr(label) + " : " + ", ".join(_name(state, s) for s in range(t, len(seats), 2)) for t, label in enumerate((N_("Équipe rouge"), N_("Équipe bleue")))))
     elif kind == "tel":
         if q["task"] == "show":
-            seat = (q["chain"] + q["step"]) % len(seats)
-            out["info"] = f"{_name(state, seat)}   ·   ♥ {len(votes)}"
-            if q["step"] % 2:
-                out["drawing"] = load_drawing(state, q["step"], seat)
-            else:
-                out["big"] = _answers(state, q["step"]).get(seats[seat]) or (q["starts"][q["chain"]] if q["step"] == 0 else "…")
+            shown, hearts = _tel_shown(state, q), Counter(votes.values())
+            out["info"] = "   ·   ".join(f"{_name(state, s)}  ♥ {hearts[s]}" for s in shown)
+            out["big"] = _answers(state, q["step"]).get(seats[shown[0]]) or (q["starts"][q["chain"]] if q["step"] == 0 else "…")
+            if q.get("pair"):
+                out["drawing"] = load_drawing(state, q["step"] + 1, shown[1])
         else:
             out.update(big={"write": tr(N_("Écrivez une phrase drôle")), "draw": tr(N_("Dessinez la phrase reçue")), "describe": tr(N_("Décrivez le dessin reçu"))}[q["task"]], info=done)
     elif kind == "loup":
