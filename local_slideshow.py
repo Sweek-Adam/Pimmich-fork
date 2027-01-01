@@ -1009,7 +1009,38 @@ def pop_memories_slide(config=None, width=1920, height=1080):
     if _recap["path"] and time.time() - _recap["shown_at"] > recap_every and os.path.exists(_recap["path"]):
         _recap["shown_at"] = time.time()
         return _recap["path"]
+    if config is not None:
+        from utils import surprises
+        return surprises.pop(config, width, height, _)
     return None
+
+
+def reveal_photo(screen, photo_path, config, width, height):
+    """Photo qui se dévoile (puzzle, polaroïd, grattage...) à la place de la transition : image finale, ou None."""
+    from utils import surprises
+    if animated.read(photo_path):  # GIF et photos animées : ils bougent déjà
+        return None
+    name = surprises.pick_reveal(config, photo_path)
+    if name is None:
+        return None
+    from slideshow import reveals
+
+    def keep_going():
+        handle_slideshow_events(width)
+        return not (next_photo_requested or previous_photo_requested or paused or NEW_POSTCARD_FLAG.exists())
+    try:
+        image = fit_to_screen(Image.open(photo_path).convert("RGB"), width, height)
+        if image.size != (width, height):  # photo plus petite que l'écran : centrée sur du noir
+            canvas = Image.new("RGB", (width, height))
+            canvas.paste(image, ((width - image.width) // 2, (height - image.height) // 2))
+            image = canvas
+        final, fps = reveals.play(name, screen, image, width, height, show_regions, keep_going,
+                                 original=compositions.load_photo(photo_path) if name == "polaroid" else None)
+        logger.info(f"[Surprises] « {name} » : {fps:.0f} images/s")
+        return final
+    except Exception as e:
+        logger.warning(f"[Surprises] « {name} » impossible : {e}")
+        return None
 
 
 def refresh_photo_index(config=None):
@@ -3331,6 +3362,8 @@ def start_slideshow():
                     prepare_memories(config, SCREEN_WIDTH, SCREEN_HEIGHT)
                     playlist = build_playlist(all_media, config, favorites)
                 playlist = arrange_playlist(playlist)
+                from utils import surprises
+                surprises.set_media(all_media, layout_engine.is_message)
 
                 # Médias tout juste publiés (nouveaux messages) : affichés en premier, le plus récent d'abord
                 playlist = apply_priority(playlist, all_media, pop_priority())
@@ -3475,6 +3508,7 @@ def start_slideshow():
 
                 # Disposition de cette diapositive : photo unique ou composition des photos suivantes
                 layout_plan = layout_engine.resolve(config, custom_layout if is_custom_run else None)
+                update_brightness(config)  # baisse du soir et teinte selon l'heure
                 forced_layout = pop_forced_layout()  # « afficher maintenant » depuis l'interface (une fois)
                 slide_plan = layout_engine.resolve(config, forced_layout) if forced_layout else layout_plan
                 composition_path, composition_used = None, 0
@@ -3548,6 +3582,9 @@ def start_slideshow():
                     try:
                         from utils import history
                         shown = [playlist[(playlist_index + k) % len(playlist)] for k in range(composition_used)] if composition_path else []
+                        if composition_path and not shown:
+                            from utils import surprises
+                            shown = surprises.photos_of(composition_path)
                         history.displayed(Path(CURRENT_PHOTO_FILE).read_text().strip(),
                                           [str(Path(p).relative_to(Path(BASE_DIR) / 'static')) for p in shown])  # en mémoire vive : pas d'écriture SD
                     except Exception:
@@ -3584,8 +3621,12 @@ def start_slideshow():
                 else: # C'est une image
                     current_pil_image = None # Initialize to None to ensure it's always defined
                     try:
+                        plain = not composition_path and not arrival and not layout_engine.is_message(photo_path)
+                        revealed = reveal_photo(screen, photo_path, config, SCREEN_WIDTH, SCREEN_HEIGHT) if plain else None
                         # Perform transition if it's not the first photo and transition is enabled
-                        if previous_photo_surface is not None and transition_enabled and transition_duration > 0 and transition_type != "none": # Added transition_type check
+                        if revealed is not None:
+                            current_pil_image = revealed
+                        elif previous_photo_surface is not None and transition_enabled and transition_duration > 0 and transition_type != "none": # Added transition_type check
                             rhythm = beat_sync(config)
                             if rhythm:  # musique de fond : la transition part sur un temps et dure un nombre entier de temps
                                 from utils import beat

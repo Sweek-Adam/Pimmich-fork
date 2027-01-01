@@ -1,0 +1,93 @@
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+import SettingField from "../components/SettingField.vue";
+import { post } from "../api";
+import { t } from "../i18n";
+import { loadSettings, loaded, setValue, values, type Field } from "../settings";
+import { notify, run } from "../toast";
+
+// Surprises : écrans et effets entre les photos. Chaque idée a son interrupteur (surprise_<nom>) et, si possible, un bouton « Voir »
+interface Idea { name: string; icon: string; field: Field }
+interface Group { title: () => string; icon: string; intro: () => string; show: boolean; rhythm?: Field; ideas: Idea[] }
+
+const idea = (name: string, icon: string, label: () => string, help: () => string): Idea =>
+  ({ name, icon, field: { key: `surprise_${name}`, label, help, type: "toggle" } });
+
+const groups: Group[] = [
+  { title: () => t("Écrans surprises"), icon: "fa-images", show: true,
+    intro: () => t("Ils passent chacun à leur tour, entre deux photos. En activer beaucoup ne les fait pas revenir plus souvent."),
+    rhythm: { key: "surprises_every_minutes", label: () => t("Un écran surprise toutes les (minutes)"), type: "number", min: 2, max: 1440 },
+    ideas: [
+      idea("museum", "fa-landmark", () => t("Cadre de musée"), () => t("Une photo encadrée sur un mur éclairé, avec son étiquette.")),
+      idea("newspaper", "fa-newspaper", () => t("La une du journal"), () => t("Votre photo à la une de la gazette familiale, avec de faux gros titres.")),
+      idea("movie", "fa-film", () => t("Affiche de film"), () => t("Une photo transformée en affiche de cinéma.")),
+      idea("mosaic", "fa-th", () => t("Mosaïque géante"), () => t("Une photo dessinée avec des centaines d'autres photos.")),
+      idea("colors", "fa-palette", () => t("Pêle-mêle par couleur"), () => t("Des photos réunies parce qu'elles ont la même couleur.")),
+      idea("season", "fa-leaf", () => t("La même saison, d'année en année"), () => t("Vos étés, ou vos hivers, côte à côte. Il faut des photos d'au moins deux années.")),
+    ] },
+  { title: () => t("Photos qui se dévoilent"), icon: "fa-eye", show: true,
+    intro: () => t("De temps en temps, une photo arrive d'une façon inattendue au lieu de la transition habituelle."),
+    rhythm: { key: "reveal_every", label: () => t("Une photo sur"), type: "number", min: 1, max: 200,
+      help: () => t("Les compositions et les vidéos ne sont pas concernées.") },
+    ideas: [
+      idea("puzzle", "fa-puzzle-piece", () => t("Puzzle"), () => t("Les pièces arrivent et s'assemblent toutes seules.")),
+      idea("polaroid", "fa-camera-retro", () => t("Polaroïd"), () => t("La photo se développe peu à peu.")),
+      idea("scratch", "fa-eraser", () => t("Carte à gratter"), () => t("La photo apparaît sous le grattage.")),
+      idea("painting", "fa-paint-brush", () => t("Photo peinte"), () => t("Un tableau peint coup de pinceau par coup de pinceau, qui devient la photo.")),
+      idea("recolor", "fa-tint", () => t("Retour des couleurs"), () => t("La photo arrive en noir et blanc, puis ses couleurs reviennent.")),
+    ] },
+  { title: () => t("Ambiance"), icon: "fa-sun", show: false,
+    intro: () => t("En continu, sur toutes les photos."),
+    ideas: [
+      idea("daylight", "fa-sun", () => t("Lumière du jour"), () => t("Des teintes un peu plus chaudes le soir, un peu plus fraîches le matin. L'heure du soleil vient de la ville de la météo.")),
+    ] },
+];
+
+const master: Field = { key: "surprises_enabled", label: () => t("Activer les surprises"), type: "toggle",
+  help: () => t("Décoché : plus aucune surprise, quels que soient les réglages ci-dessous.") };
+const asking = ref("");
+
+onMounted(() => loadSettings().catch((e) => notify((e as Error).message, true)));
+
+function setAll(group: Group, on: boolean) {
+  for (const { field } of group.ideas) if (values[field.key] !== on) setValue(field.key, on);
+}
+
+async function show(name: string) {
+  asking.value = name;
+  await run(() => post("/api/surprises/show", { name }));
+  asking.value = "";
+}
+</script>
+
+<template>
+  <div v-if="!loaded" class="card"><div class="skeleton" style="height: 320px"></div></div>
+  <template v-else>
+    <section class="card"><SettingField :field="master" /></section>
+    <section v-for="group in groups" v-show="values.surprises_enabled" :key="group.title()" class="card">
+      <div class="card-head">
+        <h2><i class="fas" :class="group.icon"></i>{{ group.title() }}</h2>
+        <div v-if="group.ideas.length > 1" class="all">
+          <button type="button" class="btn small" @click="setAll(group, true)">{{ t("Tout activer") }}</button>
+          <button type="button" class="btn small" @click="setAll(group, false)">{{ t("Tout désactiver") }}</button>
+        </div>
+      </div>
+      <p class="small muted">{{ group.intro() }}</p>
+      <SettingField v-if="group.rhythm" :field="group.rhythm" />
+      <div v-for="item in group.ideas" :key="item.name" class="idea">
+        <i class="fas picto" :class="item.icon" aria-hidden="true"></i>
+        <SettingField class="field" :field="item.field" />
+        <button v-if="group.show" type="button" class="btn small" :disabled="asking === item.name" :aria-label="`${t('Voir')} : ${item.field.label()}`" @click="show(item.name)">
+          <i class="fas fa-play"></i> {{ t("Voir") }}
+        </button>
+      </div>
+    </section>
+  </template>
+</template>
+
+<style scoped>
+.all { display: flex; gap: .4rem; flex-wrap: wrap; }
+.idea { display: flex; align-items: center; gap: .8rem; border-top: 1px solid var(--border); }
+.idea .field { flex: 1; min-width: 0; border-bottom: 0; }
+.picto { width: 1.4rem; text-align: center; color: var(--accent); }
+</style>

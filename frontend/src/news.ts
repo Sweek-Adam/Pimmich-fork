@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 33, date: "2027-01-01", icon: "fa-magic", title: () => t("Des surprises entre les photos"),
+    text: () => t("Cadre de musée, une du journal, affiche de film, mosaïque, puzzle, polaroïd, carte à gratter, tableau peint... Chacune a son interrupteur et un bouton pour l'essayer."), route: "/surprises" },
   { id: 32, date: "2027-01-01", icon: "fa-random", title: () => t("Moins de photos déjà vues"),
     text: () => t("Le cadre montre d'abord les photos vues il y a le plus longtemps, même après un redémarrage, et change l'ordre à chaque tour. Les photos réunies dans une composition sont maintenant comptées aussi."), route: "/bibliotheque" },
   { id: 31, date: "2026-12-31", icon: "fa-bolt", title: () => t("Forcer l'affichage"),

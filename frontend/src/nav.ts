@@ -38,6 +38,7 @@ export const groups: NavGroup[] = [
   { key: "ecran", label: () => t("Écran"), icon: "fa-desktop", items: [
     { label: () => t("Dispositions"), icon: "fa-th-large", tab: "tab-dispositions", route: "/dispositions" },
     { label: () => t("Affichage"), icon: "fa-desktop", tab: "tab-affichage", route: "/affichage" },
+    { label: () => t("Surprises"), icon: "fa-magic", tab: "tab-surprises", route: "/surprises" },
     { label: () => t("Horloge & météo"), icon: "fa-clock", tab: "tab-heure", route: "/horloge-meteo" },
     { label: () => t("Infos des photos"), icon: "fa-info-circle", tab: "tab-metadata", route: "/infos-photos" },
     { label: () => t("Légendes"), icon: "fa-closed-captioning", tab: "tab-legendes", route: "/legendes" },

@@ -5,6 +5,7 @@ import logging
 import math
 import os
 import threading
+from datetime import datetime
 from pathlib import Path
 
 import pygame
@@ -29,26 +30,26 @@ def _heartbeat(grace=0):
 
 
 # --- Luminosité du soir : les photos sont assombries au moment de l'affichage (tous écrans HDMI) ---
-_DIM = {"level": 1.0, "surface": None}
+_DIM = {"level": 1.0, "tint": (1.0, 1.0, 1.0)}  # `tint` : teinte selon l'heure (utils/surprises.py)
 
 
 _raw_flip = pygame.display.flip
 
 
+def _light():
+    """Couleur qui multiplie l'image (baisse du soir et teinte selon l'heure), None si rien à changer."""
+    color = tuple(int(255 * _DIM["level"] * c) for c in _DIM["tint"])
+    return None if min(color) >= 252 else color
+
+
 def _dimmed_flip(*args):
     _heartbeat()
-    level = _DIM["level"]
+    color = _light()
     screen = pygame.display.get_surface()
-    if level >= 0.99 or screen is None:
+    if color is None or screen is None:
         return _raw_flip()
-    surface = _DIM["surface"]
-    if surface is None or surface.get_size() != screen.get_size() or surface.get_alpha() != int(255 * (1 - level)):
-        surface = pygame.Surface(screen.get_size())
-        surface.fill((0, 0, 0))
-        surface.set_alpha(int(255 * (1 - level)))
-        _DIM["surface"] = surface
-    backup = screen.copy()  # l'image n'est assombrie qu'à l'écran : les dessins suivants partent de l'original
-    screen.blit(surface, (0, 0))
+    backup = screen.copy()  # l'image n'est assombrie ou teintée qu'à l'écran : les dessins suivants partent de l'original
+    screen.fill(color, special_flags=pygame.BLEND_RGB_MULT)
     _raw_flip()
     screen.blit(backup, (0, 0))
 
@@ -62,9 +63,15 @@ def update_brightness(config):
         from utils import night, sky
         sunset = sky.today(config).get("sunset") if config.get("dim_start") == "sunset" else None
         _DIM["level"] = night.brightness(config, sunset=sunset)
+        from utils import surprises
+        if surprises.enabled(config, "daylight"):
+            sun = sky.today(config)
+            _DIM["tint"] = surprises.daylight_tint(config, datetime.now(), sun.get("sunrise"), sun.get("sunset"))
+        else:
+            _DIM["tint"] = (1.0, 1.0, 1.0)
     except Exception as e:
         logger.debug(f"Luminosité du soir : {e}")
-        _DIM["level"] = 1.0
+        _DIM.update(level=1.0, tint=(1.0, 1.0, 1.0))
     return _DIM["level"]
 
 
@@ -165,16 +172,16 @@ def show_regions(screen, rects):
     if not rects:
         return
     _heartbeat()
-    level = _DIM["level"]
-    if level >= 0.99:
+    color = _light()
+    if color is None:
         pygame.display.update(rects)
         return
-    shade = pygame.Surface((1, 1))
-    shade.fill((0, 0, 0))
-    shade.set_alpha(int(255 * (1 - level)))
+    rects = [pygame.Rect(r) for r in rects]
+    if len(rects) > 1:  # zones qui se chevauchent : assombries une seule fois
+        rects = [rects[0].unionall(rects[1:])] if any(r.collidelist(rects[i + 1:]) >= 0 for i, r in enumerate(rects)) else rects
     backups = [(rect, screen.subsurface(rect).copy()) for rect in rects]
     for rect in rects:
-        screen.blit(pygame.transform.scale(shade, rect.size), rect.topleft)
+        screen.fill(color, rect, special_flags=pygame.BLEND_RGB_MULT)
     pygame.display.update(rects)
     for rect, backup in backups:  # l'image n'est assombrie qu'à l'écran
         screen.blit(backup, rect.topleft)

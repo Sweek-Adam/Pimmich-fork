@@ -12,6 +12,7 @@ export const router = createRouter({
     { path: "/messages", component: () => import("./views/MessagesView.vue") },
     { path: "/playlists", component: () => import("./views/PlaylistsView.vue") },
     { path: "/affichage", component: () => import("./views/DisplayView.vue") },
+    { path: "/surprises", component: () => import("./views/SurprisesView.vue") },
     { path: "/horloge-meteo", component: () => import("./views/ClockView.vue") },
     { path: "/infos-photos", component: () => import("./views/PhotoInfoView.vue") },
     { path: "/journaux", component: () => import("./views/LogsView.vue") },

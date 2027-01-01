@@ -9,6 +9,7 @@ import copy
 from web.core import *  # noqa: F401,F403 (application, constantes et utilitaires partagés)
 from web.core import _
 from web.routes_config import schedule_slideshow_restart
+from utils import surprises
 
 TIME = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 URL = re.compile(r"^https?://[^\s\x00-\x1f]+$")
@@ -18,6 +19,11 @@ TRANSITIONS = ["fade", "fade_black", "zoom", "slide_left", "slide_right", "slide
 
 # clé : (type, options, valeur par défaut) ; options = (min, max) pour les nombres, liste pour les choix
 SETTINGS = {
+    # Surprises (utils/surprises.py) : un interrupteur par idée
+    "surprises_enabled": ("bool", None, True),
+    "surprises_every_minutes": ("int", (2, 1440), 20),
+    "reveal_every": ("int", (1, 200), 10),
+    **{f"surprise_{name}": ("bool", None, True) for name in surprises.ALL},
     # Affichage
     "display_duration": ("int", (3, 3600), 10),
     "schedule_enabled": ("bool", None, True),
@@ -366,6 +372,19 @@ def settings_save_api():
         threading.Thread(target=reprepare_all_sources, daemon=True, name="reprepare").start()
     schedule_slideshow_restart()
     return jsonify({"success": True, "message": _("Enregistré"), "values": current_values(config)})
+
+
+@app.route('/api/surprises/show', methods=['POST'])
+@login_required
+def surprise_show_api():
+    """Montre une surprise sur le cadre dès que possible, pour l'essayer (même si elle est désactivée)."""
+    name = (request.get_json(silent=True) or {}).get("name")
+    if name not in surprises.SCREENS + surprises.REVEALS:
+        return jsonify({"success": False, "message": _("Surprise inconnue.")}), 400
+    if not is_slideshow_running():
+        return jsonify({"success": False, "message": _("Le diaporama est arrêté : allumez d'abord le cadre.")}), 409
+    surprises.ask(name)
+    return jsonify({"success": True, "message": _("Elle arrive sur le cadre, d'ici une minute ou deux.")})
 
 
 @app.route('/api/motion_sensor', methods=['GET'])
