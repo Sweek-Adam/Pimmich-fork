@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Pimmich\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 15:35+0100\n"
+"POT-Creation-Date: 2027-01-01 15:48+0100\n"
 "PO-Revision-Date: 2025-07-23 15:10+0200\n"
 "Last-Translator: \n"
 "Language: es\n"
@@ -282,7 +282,7 @@ msgstr "Seguimiento de envíos"
 msgid "Sources"
 msgstr "Fuentes"
 
-#: frontend/src/nav.ts:30 frontend/src/news.ts:71
+#: frontend/src/nav.ts:30 frontend/src/news.ts:73
 msgid "Préparation des médias"
 msgstr "Preparación de medios"
 
@@ -342,90 +342,108 @@ msgstr "Mostrar"
 msgid "Surprises"
 msgstr "Sorpresas"
 
-#: frontend/src/nav.ts:43 templates/configure.html.jinja:159
+#: frontend/src/nav.ts:43
+msgid "Tableau familial"
+msgstr "Tablón familiar"
+
+#: frontend/src/nav.ts:44 templates/configure.html.jinja:159
 msgid "Horloge & météo"
 msgstr "Reloj y tiempo"
 
-#: frontend/src/nav.ts:44 frontend/src/views/CaptionsView.vue:13
+#: frontend/src/nav.ts:45 frontend/src/views/CaptionsView.vue:13
 #: templates/configure.html.jinja:160
 #: templates/configure/tab_legendes.html.jinja:9
 msgid "Infos des photos"
 msgstr "Info de las fotos"
 
-#: frontend/src/nav.ts:45 templates/configure.html.jinja:161
+#: frontend/src/nav.ts:46 templates/configure.html.jinja:161
 msgid "Légendes"
 msgstr "Leyendas"
 
-#: frontend/src/nav.ts:46 templates/configure.html.jinja:162
+#: frontend/src/nav.ts:47 templates/configure.html.jinja:162
 msgid "Son"
 msgstr "Sonido"
 
-#: frontend/src/nav.ts:48 templates/configure.html.jinja:96
+#: frontend/src/nav.ts:49 templates/configure.html.jinja:96
 #: templates/configure.html.jinja:246 templates/configure/_tour.html.jinja:34
 msgid "Partage"
 msgstr "Compartir"
 
-#: frontend/src/nav.ts:49 templates/configure.html.jinja:167
+#: frontend/src/nav.ts:50 templates/configure.html.jinja:167
 #: templates/configure/_playlist_builder.html.jinja:44
 #: utils/import_progress.py:14
 msgid "Invités"
 msgstr "Invitados"
 
-#: frontend/src/nav.ts:50 templates/configure.html.jinja:168
+#: frontend/src/nav.ts:51 templates/configure.html.jinja:168
 msgid "À valider"
 msgstr "Por validar"
 
-#: frontend/src/nav.ts:51 templates/configure.html.jinja:169
+#: frontend/src/nav.ts:52 templates/configure.html.jinja:169
 msgid "Telegram"
 msgstr "Telegram"
 
-#: frontend/src/nav.ts:53 templates/game.html.jinja:6
+#: frontend/src/nav.ts:54 templates/game.html.jinja:6
 msgid "Jeux"
 msgstr "Juegos"
 
-#: frontend/src/nav.ts:54 frontend/src/views/GuestsView.vue:198
+#: frontend/src/nav.ts:55 frontend/src/views/GuestsView.vue:198
 #: templates/game.html.jinja:49
 msgid "Jeux de famille"
 msgstr "Juegos en familia"
 
-#: frontend/src/nav.ts:56 templates/configure.html.jinja:96
+#: frontend/src/nav.ts:57 templates/configure.html.jinja:96
 #: templates/configure.html.jinja:246 templates/configure/_tour.html.jinja:35
 msgid "Système"
 msgstr "Sistema"
 
-#: frontend/src/nav.ts:57 templates/configure.html.jinja:174
+#: frontend/src/nav.ts:58 templates/configure.html.jinja:174
 msgid "Comptes"
 msgstr "Cuentas"
 
-#: frontend/src/nav.ts:58 templates/configure.html.jinja:176
+#: frontend/src/nav.ts:59 templates/configure.html.jinja:176
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: frontend/src/nav.ts:59 templates/configure.html.jinja:177
+#: frontend/src/nav.ts:60 templates/configure.html.jinja:177
 msgid "Maintenance"
 msgstr "Mantenimiento"
 
-#: frontend/src/nav.ts:60 templates/configure.html.jinja:178
+#: frontend/src/nav.ts:61 templates/configure.html.jinja:178
 msgid "Réseau"
 msgstr "Red"
 
-#: frontend/src/nav.ts:61 templates/configure.html.jinja:180
+#: frontend/src/nav.ts:62 templates/configure.html.jinja:180
 msgid "Commande vocale"
 msgstr "Control por voz"
 
-#: frontend/src/nav.ts:62 templates/configure.html.jinja:182
+#: frontend/src/nav.ts:63 templates/configure.html.jinja:182
 msgid "Statistiques"
 msgstr "Estadística"
 
-#: frontend/src/nav.ts:63 templates/configure.html.jinja:183
+#: frontend/src/nav.ts:64 templates/configure.html.jinja:183
 msgid "Journaux"
 msgstr "Registros"
 
 #: frontend/src/news.ts:7
+msgid "Le tableau familial"
+msgstr "El tablón familiar"
+
+#: frontend/src/news.ts:8
+msgid ""
+"Notez les mots d'enfants, scellez une capsule temporelle, écrivez le menu"
+" de la semaine : le cadre les affiche. Aussi : un écran du matin, qui est"
+" à la maison, et les dodos avant la fête."
+msgstr ""
+"Anote las frases de los niños, selle una cápsula del tiempo, escriba el "
+"menú de la semana: el marco los muestra. Además: una pantalla de la "
+"mañana, quién está en casa y las noches que faltan para la fiesta."
+
+#: frontend/src/news.ts:9
 msgid "Le cadre raconte vos souvenirs"
 msgstr "El marco cuenta sus recuerdos"
 
-#: frontend/src/news.ts:8
+#: frontend/src/news.ts:10
 msgid ""
 "Frise des années, journée en bande dessinée, rafales en petit film, avant"
 " et maintenant. Avec les prénoms : grandir, premières fois et arbre de "
@@ -434,11 +452,11 @@ msgstr ""
 "Línea de los años, un día en cómic, ráfagas en pequeña película, antes y "
 "ahora. Con los nombres: crecer, primeras veces y árbol genealógico."
 
-#: frontend/src/news.ts:9
+#: frontend/src/news.ts:11
 msgid "Question du soir, défi photo et dessin à plusieurs"
 msgstr "Pregunta de la noche, reto fotográfico y dibujo en grupo"
 
-#: frontend/src/news.ts:10
+#: frontend/src/news.ts:12
 msgid ""
 "Sur la page des invités : répondez à la question du soir, envoyez une "
 "photo pour le défi de la semaine, ou dessinez tous ensemble sur le cadre,"
@@ -448,12 +466,12 @@ msgstr ""
 "foto para el reto de la semana o dibujen todos juntos en el marco, en "
 "directo."
 
-#: frontend/src/news.ts:11 frontend/src/views/SurprisesView.vue:45
+#: frontend/src/news.ts:13 frontend/src/views/SurprisesView.vue:55
 #: templates/_guest_play.html.jinja:16
 msgid "Duel de photos"
 msgstr "Duelo de fotos"
 
-#: frontend/src/news.ts:12
+#: frontend/src/news.ts:14
 msgid ""
 "Deux photos à l'écran, et chacun vote depuis son téléphone sur la page "
 "des invités. Les votes et les réactions désignent ensuite la photo de la "
@@ -463,11 +481,11 @@ msgstr ""
 "invitados. Los votos y las reacciones eligen después la foto de la "
 "semana."
 
-#: frontend/src/news.ts:13
+#: frontend/src/news.ts:15
 msgid "Des ambiances animées"
 msgstr "Escenas animadas entre las fotos"
 
-#: frontend/src/news.ts:14
+#: frontend/src/news.ts:16
 msgid ""
 "Aquarium, feu de cheminée, fenêtre sur un paysage, ciel de ce soir et "
 "petit train s'invitent entre les photos. Et un chat vient parfois vous "
@@ -478,11 +496,11 @@ msgstr ""
 "noche y un trenecito aparecen entre las fotos. Y a veces un gato viene a "
 "saludar: envíe un ❤️ para verlo saltar. Cada idea tiene su interruptor."
 
-#: frontend/src/news.ts:15 frontend/src/views/NamesView.vue:84
+#: frontend/src/news.ts:17 frontend/src/views/NamesView.vue:84
 msgid "Qui est sur les photos ?"
 msgstr "¿Quién sale en las fotos?"
 
-#: frontend/src/news.ts:16
+#: frontend/src/news.ts:18
 msgid ""
 "Donnez un prénom à un groupe de visages : le cadre retrouve la personne "
 "sur les autres photos. Tout est calculé sur le cadre, rien n'est envoyé "
@@ -492,11 +510,11 @@ msgstr ""
 "las demás fotos. Todo se calcula en el marco, no se envía nada a "
 "internet."
 
-#: frontend/src/news.ts:17
+#: frontend/src/news.ts:19
 msgid "Des surprises entre les photos"
 msgstr "Sorpresas entre las fotos"
 
-#: frontend/src/news.ts:18
+#: frontend/src/news.ts:20
 msgid ""
 "Cadre de musée, une du journal, affiche de film, mosaïque, puzzle, "
 "polaroïd, carte à gratter, tableau peint... Chacune a son interrupteur et"
@@ -506,11 +524,11 @@ msgstr ""
 "polaroid, tarjeta de rascar, cuadro pintado... Cada una tiene su "
 "interruptor y un botón para probarla."
 
-#: frontend/src/news.ts:19
+#: frontend/src/news.ts:21
 msgid "Moins de photos déjà vues"
 msgstr "Menos fotos repetidas"
 
-#: frontend/src/news.ts:20
+#: frontend/src/news.ts:22
 msgid ""
 "Le cadre montre d'abord les photos vues il y a le plus longtemps, même "
 "après un redémarrage, et change l'ordre à chaque tour. Les photos réunies"
@@ -520,11 +538,11 @@ msgstr ""
 "un reinicio, y cambia el orden en cada vuelta. Las fotos reunidas en una "
 "composición ahora también se cuentan."
 
-#: frontend/src/news.ts:21 frontend/src/views/HomeView.vue:181
+#: frontend/src/news.ts:23 frontend/src/views/HomeView.vue:181
 msgid "Forcer l'affichage"
 msgstr "Forzar la visualización"
 
-#: frontend/src/news.ts:22
+#: frontend/src/news.ts:24
 msgid ""
 "Sur l'accueil : un bouton garde le cadre allumé en dehors des heures, "
 "jusqu'au prochain allumage. Et une case dans Affichage permet de ne plus "
@@ -534,11 +552,11 @@ msgstr ""
 "hasta el próximo encendido previsto. Y una casilla en Pantalla permite no"
 " seguir el horario en absoluto."
 
-#: frontend/src/news.ts:23
+#: frontend/src/news.ts:25
 msgid "Combien de fois chaque image a été affichée"
 msgstr "Cuántas veces se ha mostrado cada imagen"
 
-#: frontend/src/news.ts:24
+#: frontend/src/news.ts:26
 msgid ""
 "Dans la bibliothèque : le nombre d'affichages sur chaque image, la date "
 "du dernier, et un tri des plus aux moins affichées."
@@ -546,11 +564,11 @@ msgstr ""
 "En la biblioteca: el número de veces que se ha mostrado cada imagen, la "
 "fecha de la última y un orden de las más a las menos mostradas."
 
-#: frontend/src/news.ts:25
+#: frontend/src/news.ts:27
 msgid "Dix-sept jeux sans photos"
 msgstr "Diecisiete juegos sin fotos"
 
-#: frontend/src/news.ts:26
+#: frontend/src/news.ts:28
 msgid ""
 "Quiz, petit bac, dessine et devine, le menteur, loup-garou, blind test..."
 " toujours depuis les téléphones, avec le cadre comme plateau."
@@ -558,11 +576,11 @@ msgstr ""
 "Quiz, categorías, dibuja y adivina, el mentiroso, hombre lobo, adivina la"
 " canción... siempre desde los teléfonos, con el marco como tablero."
 
-#: frontend/src/news.ts:27
+#: frontend/src/news.ts:29
 msgid "Envoyer beaucoup de photos d'un coup"
 msgstr "Enviar muchas fotos a la vez"
 
-#: frontend/src/news.ts:28
+#: frontend/src/news.ts:30
 msgid ""
 "Les fichiers partent un par un, sans limite de poids. Une page montre ce "
 "qu'il reste à envoyer, et garde les échecs pour les relancer."
@@ -570,11 +588,11 @@ msgstr ""
 "Los archivos se envían uno a uno, sin límite de tamaño. Una página "
 "muestra lo que queda por enviar y guarda los fallos para reintentarlos."
 
-#: frontend/src/news.ts:29
+#: frontend/src/news.ts:31
 msgid "Coloriser les photos noir et blanc"
 msgstr "Colorear fotos en blanco y negro"
 
-#: frontend/src/news.ts:30
+#: frontend/src/news.ts:32
 msgid ""
 "Les vieilles photos noir et blanc retrouvent des couleurs, calculées sur "
 "le cadre (une copie, l'original ne change pas). À installer une fois dans"
@@ -583,11 +601,11 @@ msgstr ""
 "Las fotos antiguas en blanco y negro recuperan el color, calculado en el "
 "marco (una copia, el original no cambia). Se instala una vez en Importar."
 
-#: frontend/src/components/AutoCaptionsCard.vue:25 frontend/src/news.ts:31
+#: frontend/src/components/AutoCaptionsCard.vue:25 frontend/src/news.ts:33
 msgid "Légendes proposées automatiquement"
 msgstr "Leyendas propuestas automáticamente"
 
-#: frontend/src/news.ts:32
+#: frontend/src/news.ts:34
 msgid ""
 "Une courte description et des mots-clés pour chaque photo, pour la "
 "recherche ; à adopter en un clic (Immich, ou Claude en option)."
@@ -595,21 +613,21 @@ msgstr ""
 "Una breve descripción y palabras clave para cada foto, para la búsqueda; "
 "se adoptan con un clic (Immich, o Claude como opción)."
 
-#: frontend/src/components/CastCard.vue:40 frontend/src/news.ts:33
+#: frontend/src/components/CastCard.vue:40 frontend/src/news.ts:35
 msgid "Diffuser sur une télé"
 msgstr "Enviar a una TV"
 
-#: frontend/src/news.ts:34
+#: frontend/src/news.ts:36
 msgid "Le diaporama ou le film de l'année sur une télé Chromecast, sans câble."
 msgstr ""
 "El pase de diapositivas o la película del año en una TV Chromecast, sin "
 "cable."
 
-#: frontend/src/news.ts:35
+#: frontend/src/news.ts:37
 msgid "Plus proches"
 msgstr "Más cerca"
 
-#: frontend/src/news.ts:36
+#: frontend/src/news.ts:38
 msgid ""
 "« Je pense à vous » fait s'envoler des cœurs sur les autres cadres ; "
 "commentaires des invités sur la photo affichée ; rappels d'anniversaire ;"
@@ -619,11 +637,11 @@ msgstr ""
 "comentarios de los invitados en la foto mostrada; avisos de cumpleaños; "
 "resumen del mes por correo."
 
-#: frontend/src/news.ts:37
+#: frontend/src/news.ts:39
 msgid "Photos oubliées et extraits vidéo"
 msgstr "Fotos olvidadas y extractos de vídeo"
 
-#: frontend/src/news.ts:38
+#: frontend/src/news.ts:40
 msgid ""
 "Les photos rarement montrées reviennent plus souvent ; les longues vidéos"
 " n'en montrent que le passage le plus animé."
@@ -631,11 +649,11 @@ msgstr ""
 "Las fotos poco mostradas vuelven más a menudo; los vídeos largos solo "
 "muestran su parte más animada."
 
-#: frontend/src/news.ts:39
+#: frontend/src/news.ts:41
 msgid "Scanner, souvenirs vocaux, Ken Burns"
 msgstr "Escáner, recuerdos de voz, Ken Burns"
 
-#: frontend/src/news.ts:40
+#: frontend/src/news.ts:42
 msgid ""
 "Numérisez les tirages papier avec le téléphone, racontez une photo de "
 "vive voix, et laissez le cadre zoomer lentement vers les visages."
@@ -643,11 +661,11 @@ msgstr ""
 "Digitaliza las copias en papel con el teléfono, cuenta una foto en voz "
 "alta y deja que el marco haga un zoom lento hacia las caras."
 
-#: frontend/src/news.ts:41
+#: frontend/src/news.ts:43
 msgid "Livre, calendrier et film de l'année"
 msgstr "Libro, calendario y película del año"
 
-#: frontend/src/news.ts:42
+#: frontend/src/news.ts:44
 msgid ""
 "Un livre photo prêt à imprimer, un calendrier avec les anniversaires et "
 "un petit film en musique, en bas de la bibliothèque."
@@ -655,11 +673,11 @@ msgstr ""
 "Un libro de fotos listo para imprimir, un calendario con los cumpleaños y"
 " una pequeña película con música, al final de la biblioteca."
 
-#: frontend/src/news.ts:43
+#: frontend/src/news.ts:45
 msgid "Photomaton et mur de cadres"
 msgstr "Fotomatón y muro de marcos"
 
-#: frontend/src/news.ts:44
+#: frontend/src/news.ts:46
 msgid ""
 "Pendant une fête, les invités impriment la photo affichée ; plusieurs "
 "cadres côte à côte montrent ensemble une grande photo."
@@ -667,11 +685,11 @@ msgstr ""
 "Durante una fiesta, los invitados imprimen la foto mostrada; varios "
 "marcos juntos muestran una gran foto."
 
-#: frontend/src/components/SimpleModeCard.vue:34 frontend/src/news.ts:45
+#: frontend/src/components/SimpleModeCard.vue:34 frontend/src/news.ts:47
 msgid "Mode grands-parents"
 msgstr "Modo abuelos"
 
-#: frontend/src/news.ts:46
+#: frontend/src/news.ts:48
 msgid ""
 "Une page à très gros boutons pour le téléphone de ceux qui n'aiment pas "
 "les applications, ouverte par un QR code."
@@ -679,11 +697,11 @@ msgstr ""
 "Una página con botones muy grandes para el teléfono de quienes no se "
 "llevan bien con las aplicaciones, abierta con un código QR."
 
-#: frontend/src/news.ts:47
+#: frontend/src/news.ts:49
 msgid "Télécommande de la télé et détecteur de mouvement"
 msgstr "Mando de la TV y detector de movimiento"
 
-#: frontend/src/news.ts:48
+#: frontend/src/news.ts:50
 msgid ""
 "Pilotez le cadre avec la télécommande de la télé (HDMI-CEC) ; avec un "
 "petit capteur, l'écran s'éteint quand personne n'est là."
@@ -691,11 +709,11 @@ msgstr ""
 "Controla el marco con el mando de la TV (HDMI-CEC); con un pequeño "
 "sensor, la pantalla se apaga cuando no hay nadie."
 
-#: frontend/src/components/DailyPhotoCard.vue:33 frontend/src/news.ts:49
+#: frontend/src/components/DailyPhotoCard.vue:33 frontend/src/news.ts:51
 msgid "Photo du jour par e-mail"
 msgstr "Foto del día por correo"
 
-#: frontend/src/news.ts:50
+#: frontend/src/news.ts:52
 msgid ""
 "Pour les proches sans cadre : une photo par jour, un souvenir « ce "
 "jour-là » de préférence."
@@ -703,11 +721,11 @@ msgstr ""
 "Para los seres queridos sin marco: una foto al día, un recuerdo de «este "
 "día» si es posible."
 
-#: frontend/src/news.ts:51
+#: frontend/src/news.ts:53
 msgid "Sauvegarde automatique chaque semaine"
 msgstr "Copia automática cada semana"
 
-#: frontend/src/news.ts:52
+#: frontend/src/news.ts:54
 msgid ""
 "Photos, réglages et messages copiés chaque semaine sur un disque USB ou "
 "un NAS, la nuit."
@@ -715,11 +733,11 @@ msgstr ""
 "Fotos, ajustes y mensajes copiados cada semana a un disco USB o un NAS, "
 "por la noche."
 
-#: frontend/src/news.ts:53
+#: frontend/src/news.ts:55
 msgid "Pimmich sur un ordinateur"
 msgstr "Pimmich en un ordenador"
 
-#: frontend/src/news.ts:54
+#: frontend/src/news.ts:56
 msgid ""
 "Édition « événement » pour un mariage ou une fête : Pimmich sur un Mac ou"
 " un PC, le diaporama sur une télé ou un vidéoprojecteur (voir "
@@ -728,11 +746,11 @@ msgstr ""
 "Edición «evento» para una boda o una fiesta: Pimmich en un Mac o PC, la "
 "presentación en una tele o un proyector (ver EVENEMENT.md en GitHub)."
 
-#: frontend/src/news.ts:55
+#: frontend/src/news.ts:57
 msgid "Le cadre parle votre langue"
 msgstr "El marco habla su idioma"
 
-#: frontend/src/news.ts:56
+#: frontend/src/news.ts:58
 msgid ""
 "Les textes affichés sur le cadre (jeux, fête, compositions) suivent la "
 "langue choisie dans Affichage."
@@ -740,11 +758,11 @@ msgstr ""
 "Los textos del marco (juegos, fiesta, composiciones) siguen el idioma "
 "elegido en Pantalla."
 
-#: frontend/src/news.ts:57
+#: frontend/src/news.ts:59
 msgid "Menu Jeux"
 msgstr "Menú Juegos"
 
-#: frontend/src/news.ts:58
+#: frontend/src/news.ts:60
 msgid ""
 "Onze jeux de famille joués depuis les téléphones : lancez une partie, "
 "suivez-la en direct et réglez les temps."
@@ -752,21 +770,21 @@ msgstr ""
 "Once juegos en familia desde los teléfonos: empiece una partida, sígala "
 "en directo y ajuste los tiempos."
 
-#: frontend/src/news.ts:59
+#: frontend/src/news.ts:61
 msgid "Recherche par contenu"
 msgstr "Búsqueda por contenido"
 
-#: frontend/src/news.ts:60
+#: frontend/src/news.ts:62
 msgid ""
 "Avec un serveur Immich : cherchez « plage », « chien »... dans la "
 "bibliothèque."
 msgstr "Con un servidor Immich: busque «playa», «perro»... en la biblioteca."
 
-#: frontend/src/news.ts:61 frontend/src/views/GuestsView.vue:176
+#: frontend/src/news.ts:63 frontend/src/views/GuestsView.vue:176
 msgid "Mode fête"
 msgstr "Modo fiesta"
 
-#: frontend/src/news.ts:62
+#: frontend/src/news.ts:64
 msgid ""
 "Un grand QR code à l'écran : les photos des invités s'affichent tout de "
 "suite, puis dans le Mur de la fête."
@@ -774,11 +792,11 @@ msgstr ""
 "Un gran código QR en pantalla: las fotos de los invitados aparecen al "
 "instante y luego en el Muro de la fiesta."
 
-#: frontend/src/news.ts:63 frontend/src/views/MaintenanceView.vue:220
+#: frontend/src/news.ts:65 frontend/src/views/MaintenanceView.vue:220
 msgid "Profil matériel"
 msgstr "Perfil de hardware"
 
-#: frontend/src/news.ts:64
+#: frontend/src/news.ts:66
 msgid ""
 "Pimmich s'adapte à votre Raspberry Pi (2, 3, 4 ou 5) et propose des "
 "réglages conseillés."
@@ -786,11 +804,11 @@ msgstr ""
 "Pimmich se adapta a su Raspberry Pi (2, 3, 4 o 5) y propone ajustes "
 "recomendados."
 
-#: frontend/src/news.ts:65
+#: frontend/src/news.ts:67
 msgid "Photos animées et courtes vidéos"
 msgstr "Fotos en movimiento y vídeos cortos"
 
-#: frontend/src/news.ts:66
+#: frontend/src/news.ts:68
 msgid ""
 "Les photos animées des téléphones s'animent comme des GIF ; les courtes "
 "vidéos tournent en boucle dans les dispositions."
@@ -798,11 +816,11 @@ msgstr ""
 "Las fotos en movimiento se animan como GIF; los vídeos cortos se repiten "
 "en las composiciones."
 
-#: frontend/src/news.ts:67 frontend/src/views/MediaView.vue:184
+#: frontend/src/news.ts:69 frontend/src/views/MediaView.vue:184
 msgid "Gagner de la place"
 msgstr "Liberar espacio"
 
-#: frontend/src/news.ts:68
+#: frontend/src/news.ts:70
 msgid ""
 "Les très gros originaux déjà prêts peuvent être remplacés par une version"
 " réduite."
@@ -810,11 +828,11 @@ msgstr ""
 "Los originales muy grandes ya preparados pueden sustituirse por una "
 "versión reducida."
 
-#: frontend/src/news.ts:69
+#: frontend/src/news.ts:71
 msgid "Le travail lourd la nuit"
 msgstr "El trabajo pesado de noche"
 
-#: frontend/src/news.ts:70
+#: frontend/src/news.ts:72
 msgid ""
 "Les grosses vidéos sont préparées quand le cadre est éteint ; les échecs "
 "sont réessayés chaque nuit."
@@ -822,7 +840,7 @@ msgstr ""
 "Los vídeos grandes se preparan con el marco apagado; los errores se "
 "reintentan cada noche."
 
-#: frontend/src/news.ts:72
+#: frontend/src/news.ts:74
 msgid ""
 "Tous les médias, préparés ou non, avec un bouton pour rattraper ceux "
 "restés de côté ; détails de l'import en cours."
@@ -830,11 +848,11 @@ msgstr ""
 "Todos los medios, preparados o no, con un botón para recuperar los que "
 "quedaron; detalles de la importación en curso."
 
-#: frontend/src/news.ts:73
+#: frontend/src/news.ts:75
 msgid "Zone de dessin en plein écran"
 msgstr "Zona de dibujo a pantalla completa"
 
-#: frontend/src/news.ts:74
+#: frontend/src/news.ts:76
 msgid ""
 "Feutre fluo, texte, autocollants, gomme, fonds, pression du stylet : la "
 "page invités a été améliorée."
@@ -842,14 +860,14 @@ msgstr ""
 "Rotulador, texto, pegatinas, goma, fondos, presión del lápiz: la página "
 "de invitados ha mejorado."
 
-#: frontend/src/components/sources/CloudCards.vue:121 frontend/src/news.ts:75
+#: frontend/src/components/sources/CloudCards.vue:121 frontend/src/news.ts:77
 #: frontend/src/views/NetworkView.vue:144
 #: frontend/src/views/NetworkView.vue:194
 #: templates/configure/tab_sources.html.jinja:529
 msgid "Adresse du cadre"
 msgstr "Dirección del marco"
 
-#: frontend/src/news.ts:76
+#: frontend/src/news.ts:78
 msgid ""
 "cadre-photo.local, .home ou Tailscale : plus besoin de connaître "
 "l'adresse IP."
@@ -857,11 +875,11 @@ msgstr ""
 "cadre-photo.local, .home o Tailscale: ya no hace falta conocer la "
 "dirección IP."
 
-#: frontend/src/news.ts:77
+#: frontend/src/news.ts:79
 msgid "GIF animés"
 msgstr "GIF animados"
 
-#: frontend/src/news.ts:78
+#: frontend/src/news.ts:80
 msgid ""
 "Acceptés par tous les imports et animés à l'écran, en photo seule comme "
 "dans les dispositions."
@@ -973,7 +991,7 @@ msgstr "P. ej. Vacaciones, Boda de Julia, Navidad"
 
 #: frontend/src/components/AgendaCard.vue:65
 #: frontend/src/components/PresenceCard.vue:70
-#: frontend/src/components/RadioCard.vue:71
+#: frontend/src/components/RadioCard.vue:71 frontend/src/views/BoardView.vue:67
 #: templates/configure/_son_radio.html.jinja:20
 #: templates/configure/tab_affichage.html.jinja:360
 #: templates/configure/tab_heure.html.jinja:19
@@ -1042,7 +1060,8 @@ msgstr "Clave de API de Anthropic (sk-ant-…)"
 #: frontend/src/components/SpotifyCard.vue:136
 #: frontend/src/components/sources/CloudCards.vue:132
 #: frontend/src/components/sources/GdriveCard.vue:75
-#: frontend/src/views/NamesView.vue:118 frontend/src/views/NetworkView.vue:181
+#: frontend/src/views/BoardView.vue:57 frontend/src/views/NamesView.vue:118
+#: frontend/src/views/NetworkView.vue:181
 #: frontend/src/views/PlaylistsView.vue:202
 #: frontend/src/views/SoundView.vue:166
 #: templates/configure/_playlist_builder.html.jinja:39
@@ -1910,7 +1929,7 @@ msgstr ""
 "muestra «Bienvenido a casa» y puede iniciar su playlist."
 
 #: frontend/src/components/PresenceCard.vue:55
-#: templates/configure/tab_affichage.html.jinja:360
+#: templates/configure/tab_affichage.html.jinja:360 utils/home_scenes.py:324
 msgid "à la maison"
 msgstr "en casa"
 
@@ -2363,9 +2382,9 @@ msgid "Changer le lien"
 msgstr "Cambiar el enlace"
 
 #: frontend/src/components/SimpleModeCard.vue:45
-#: frontend/src/views/AccountsView.vue:75
-#: frontend/src/views/LayoutsView.vue:121 frontend/src/views/MediaView.vue:250
-#: frontend/src/views/NamesView.vue:120
+#: frontend/src/views/AccountsView.vue:75 frontend/src/views/BoardView.vue:71
+#: frontend/src/views/BoardView.vue:88 frontend/src/views/LayoutsView.vue:121
+#: frontend/src/views/MediaView.vue:250 frontend/src/views/NamesView.vue:120
 #: frontend/src/views/PlaylistsView.vue:167
 #: frontend/src/views/TelegramView.vue:111
 #: templates/configure/tab_comptes.html.jinja:95
@@ -2523,7 +2542,7 @@ msgid "Statut Home Assistant :"
 msgstr "Estado de Home Assistant:"
 
 #: frontend/src/components/SpotifyCard.vue:36
-#: frontend/src/views/HomeView.vue:238 frontend/src/views/SurprisesView.vue:61
+#: frontend/src/views/HomeView.vue:238 frontend/src/views/SurprisesView.vue:71
 #: templates/configure/_son_spotify.html.jinja:100
 #: templates/configure/tab_accueil.html.jinja:73
 msgid "Ambiance"
@@ -3438,6 +3457,80 @@ msgid ""
 msgstr ""
 "Cada cuenta tiene sus propios envíos y listas; un usuario no ve los "
 "ajustes sensibles."
+
+#: frontend/src/views/BoardView.vue:43
+msgid "Supprimer cette capsule sans l'avoir ouverte ?"
+msgstr "¿Eliminar esta cápsula sin haberla abierto?"
+
+#: frontend/src/views/BoardView.vue:51
+msgid "Menu de la semaine"
+msgstr "Menú de la semana"
+
+#: frontend/src/views/BoardView.vue:53 utils/themed_compositions_extra.py:611
+msgid "Cette semaine"
+msgstr "Esta semana"
+
+#: frontend/src/views/BoardView.vue:53
+msgid "La suivante"
+msgstr "La siguiente"
+
+#: frontend/src/views/BoardView.vue:62 frontend/src/views/SurprisesView.vue:43
+msgid "Mots d'enfants"
+msgstr "Frases de niños"
+
+#: frontend/src/views/BoardView.vue:64
+msgid "Ex : « Maman, c'est quand hier ? »"
+msgstr "Ej.: «Mamá, ¿cuándo es ayer?»"
+
+#: frontend/src/views/BoardView.vue:64
+msgid "Mot d'enfant"
+msgstr "Frase de niño"
+
+#: frontend/src/views/BoardView.vue:65
+msgid "Qui l'a dit ? (avec l'âge, si vous voulez)"
+msgstr "¿Quién lo dijo? (con la edad, si quiere)"
+
+#: frontend/src/views/BoardView.vue:66
+msgid "Date"
+msgstr "Fecha"
+
+#: frontend/src/views/BoardView.vue:76
+msgid "Capsules temporelles"
+msgstr "Cápsulas del tiempo"
+
+#: frontend/src/views/BoardView.vue:77
+msgid ""
+"Écrivez un message, choisissez le jour de l'ouverture : d'ici là, "
+"personne ne peut le relire, pas même ici."
+msgstr ""
+"Escriba un mensaje y elija el día de apertura: hasta entonces nadie podrá"
+" releerlo, ni siquiera aquí."
+
+#: frontend/src/views/BoardView.vue:79
+msgid "Votre message pour plus tard"
+msgstr "Su mensaje para más adelante"
+
+#: frontend/src/views/BoardView.vue:80
+msgid "De la part de"
+msgstr "De parte de"
+
+#: frontend/src/views/BoardView.vue:81
+msgid "S'ouvre le"
+msgstr "Se abre el"
+
+#: frontend/src/views/BoardView.vue:82
+msgid "Sceller"
+msgstr "Sellar"
+
+#: frontend/src/views/BoardView.vue:86
+#, python-brace-format
+msgid "Scellée jusqu'au {date}"
+msgstr "Sellada hasta el {date}"
+
+#: frontend/src/views/BoardView.vue:87
+#, python-brace-format
+msgid "écrite le {date}"
+msgstr "escrita el {date}"
 
 #: frontend/src/views/CaptionsView.vue:11
 #: templates/configure/tab_legendes.html.jinja:7
@@ -6011,37 +6104,37 @@ msgstr "Tarjeta SD"
 msgid "Déplacer les photos de « {source} » vers « {target} » ?"
 msgstr "¿Mover las fotos de «{source}» a «{target}»?"
 
-#: frontend/src/views/MaintenanceView.vue:109
+#: frontend/src/views/MaintenanceView.vue:109 utils/home_scenes.py:16
 #: utils/themed_compositions_extra.py:608 web/workers.py:1364
 msgid "lundi"
 msgstr "lunes"
 
-#: frontend/src/views/MaintenanceView.vue:109
+#: frontend/src/views/MaintenanceView.vue:109 utils/home_scenes.py:16
 #: utils/themed_compositions_extra.py:608 web/workers.py:1364
 msgid "mardi"
 msgstr "martes"
 
-#: frontend/src/views/MaintenanceView.vue:109
+#: frontend/src/views/MaintenanceView.vue:109 utils/home_scenes.py:16
 #: utils/themed_compositions_extra.py:608 web/workers.py:1364
 msgid "mercredi"
 msgstr "miércoles"
 
-#: frontend/src/views/MaintenanceView.vue:109
+#: frontend/src/views/MaintenanceView.vue:109 utils/home_scenes.py:16
 #: utils/themed_compositions_extra.py:608 web/workers.py:1364
 msgid "jeudi"
 msgstr "jueves"
 
-#: frontend/src/views/MaintenanceView.vue:109
+#: frontend/src/views/MaintenanceView.vue:109 utils/home_scenes.py:16
 #: utils/themed_compositions_extra.py:608 web/workers.py:1364
 msgid "vendredi"
 msgstr "viernes"
 
-#: frontend/src/views/MaintenanceView.vue:109
+#: frontend/src/views/MaintenanceView.vue:109 utils/home_scenes.py:16
 #: utils/themed_compositions_extra.py:608 web/workers.py:1364
 msgid "samedi"
 msgstr "sábado"
 
-#: frontend/src/views/MaintenanceView.vue:109
+#: frontend/src/views/MaintenanceView.vue:109 utils/home_scenes.py:16
 #: utils/themed_compositions_extra.py:608 web/workers.py:1364
 msgid "dimanche"
 msgstr "domingo"
@@ -7643,8 +7736,8 @@ msgstr "Preguntas frecuentes"
 msgid "Nouveau"
 msgstr "Nuevo"
 
-#: frontend/src/views/NewsView.vue:31 frontend/src/views/SurprisesView.vue:104
-#: frontend/src/views/SurprisesView.vue:105
+#: frontend/src/views/NewsView.vue:31 frontend/src/views/SurprisesView.vue:114
+#: frontend/src/views/SurprisesView.vue:115
 msgid "Voir"
 msgstr "Ver"
 
@@ -8674,10 +8767,78 @@ msgstr ""
 "en la página Nombres."
 
 #: frontend/src/views/SurprisesView.vue:36
+msgid "La vie de la maison"
+msgstr "La vida en casa"
+
+#: frontend/src/views/SurprisesView.vue:37
+msgid ""
+"Ils passent à leur heure, avec les écrans surprises. Mots d'enfants, "
+"capsules et menus s'écrivent dans la page Tableau familial."
+msgstr ""
+"Aparecen a su hora, junto con las pantallas sorpresa. Las frases de "
+"niños, cápsulas y menús se escriben en la página Tablón familiar."
+
+#: frontend/src/views/SurprisesView.vue:39
+msgid "L'écran du matin"
+msgstr "La pantalla de la mañana"
+
+#: frontend/src/views/SurprisesView.vue:39
+msgid ""
+"Entre 6 h et 10 h : la météo, l'agenda du jour, le menu et ce qui "
+"approche."
+msgstr ""
+"Entre las 6 y las 10 h: el tiempo, la agenda del día, el menú y lo que se"
+" acerca."
+
+#: frontend/src/views/SurprisesView.vue:40
+msgid "Le menu de la semaine"
+msgstr "El menú de la semana"
+
+#: frontend/src/views/SurprisesView.vue:40
+msgid "Sur une ardoise, avec le jour entouré."
+msgstr "En una pizarra, con el día marcado."
+
+#: frontend/src/views/SurprisesView.vue:41
+msgid "Qui est à la maison"
+msgstr "Quién está en casa"
+
+#: frontend/src/views/SurprisesView.vue:41
+msgid ""
+"D'après les téléphones suivis par la détection de présence, à activer "
+"dans Affichage."
+msgstr ""
+"Según los teléfonos seguidos por la detección de presencia, que se activa"
+" en Pantalla."
+
+#: frontend/src/views/SurprisesView.vue:42
+msgid "Dodos avant la fête"
+msgstr "Noches hasta la fiesta"
+
+#: frontend/src/views/SurprisesView.vue:42
+msgid "Une lune par nuit avant le prochain compte à rebours ou anniversaire."
+msgstr "Una luna por noche hasta la próxima cuenta atrás o cumpleaños."
+
+#: frontend/src/views/SurprisesView.vue:43
+msgid "Les perles de la famille, dans une bulle."
+msgstr "Las perlas de la familia, en un bocadillo."
+
+#: frontend/src/views/SurprisesView.vue:44 utils/home_scenes.py:126
+msgid "Capsule temporelle"
+msgstr "Cápsula del tiempo"
+
+#: frontend/src/views/SurprisesView.vue:44
+msgid ""
+"Un coffre fermé qui s'ouvre le jour choisi, et montre le message pendant "
+"une semaine."
+msgstr ""
+"Un cofre cerrado que se abre el día elegido y muestra el mensaje durante "
+"una semana."
+
+#: frontend/src/views/SurprisesView.vue:46
 msgid "Ambiances animées"
 msgstr "Escenas animadas"
 
-#: frontend/src/views/SurprisesView.vue:37
+#: frontend/src/views/SurprisesView.vue:47
 msgid ""
 "De petites scènes qui bougent, une demi-minute environ. Elles passent à "
 "tour de rôle avec les écrans surprises, au même rythme."
@@ -8685,35 +8846,35 @@ msgstr ""
 "Pequeñas escenas en movimiento, de medio minuto aproximadamente. Se "
 "turnan con las pantallas sorpresa, al mismo ritmo."
 
-#: frontend/src/views/SurprisesView.vue:39
+#: frontend/src/views/SurprisesView.vue:49
 msgid "Aquarium"
 msgstr "Acuario"
 
-#: frontend/src/views/SurprisesView.vue:39
+#: frontend/src/views/SurprisesView.vue:49
 msgid "Des photos dans des bulles, au milieu des poissons."
 msgstr "Fotos en burbujas, entre los peces."
 
-#: frontend/src/views/SurprisesView.vue:40
+#: frontend/src/views/SurprisesView.vue:50
 msgid "Feu de cheminée"
 msgstr "Chimenea"
 
-#: frontend/src/views/SurprisesView.vue:40
+#: frontend/src/views/SurprisesView.vue:50
 msgid "Un feu qui crépite sous vos photos encadrées."
 msgstr "Un fuego que crepita bajo sus fotos enmarcadas."
 
-#: frontend/src/views/SurprisesView.vue:41
+#: frontend/src/views/SurprisesView.vue:51
 msgid "Fenêtre sur un paysage"
 msgstr "Ventana a un paisaje"
 
-#: frontend/src/views/SurprisesView.vue:41
+#: frontend/src/views/SurprisesView.vue:51
 msgid "Le paysage suit l'heure, la saison et la météo du moment."
 msgstr "El paisaje sigue la hora, la estación y el tiempo del momento."
 
-#: frontend/src/views/SurprisesView.vue:42
+#: frontend/src/views/SurprisesView.vue:52
 msgid "Le ciel de ce soir"
 msgstr "El cielo de esta noche"
 
-#: frontend/src/views/SurprisesView.vue:42
+#: frontend/src/views/SurprisesView.vue:52
 msgid ""
 "Les étoiles et les constellations au-dessus de chez vous, seulement la "
 "nuit. Il faut la ville de la météo."
@@ -8721,19 +8882,19 @@ msgstr ""
 "Las estrellas y constelaciones sobre su casa, solo de noche. Hace falta "
 "la ciudad del tiempo."
 
-#: frontend/src/views/SurprisesView.vue:43
+#: frontend/src/views/SurprisesView.vue:53
 msgid "Petit train"
 msgstr "Trenecito"
 
-#: frontend/src/views/SurprisesView.vue:43
+#: frontend/src/views/SurprisesView.vue:53
 msgid "Un train miniature qui transporte vos photos."
 msgstr "Un tren en miniatura que transporta sus fotos."
 
-#: frontend/src/views/SurprisesView.vue:44
+#: frontend/src/views/SurprisesView.vue:54
 msgid "La musique en images"
 msgstr "La música en imágenes"
 
-#: frontend/src/views/SurprisesView.vue:44
+#: frontend/src/views/SurprisesView.vue:54
 msgid ""
 "Des barres qui dansent autour d'une photo. Seulement avec une musique de "
 "fond du cadre, pas avec Spotify ni les radios."
@@ -8741,7 +8902,7 @@ msgstr ""
 "Barras que bailan alrededor de una foto. Solo con una música de fondo del"
 " marco, no con Spotify ni las radios."
 
-#: frontend/src/views/SurprisesView.vue:45
+#: frontend/src/views/SurprisesView.vue:55
 msgid ""
 "Deux photos s'affrontent, chacun vote depuis son téléphone sur la page "
 "des invités. N'importe qui peut lancer un duel depuis cette page."
@@ -8749,11 +8910,11 @@ msgstr ""
 "Dos fotos se enfrentan y cada uno vota desde su teléfono en la página de "
 "invitados. Cualquiera puede lanzar un duelo desde esa página."
 
-#: frontend/src/views/SurprisesView.vue:46 templates/_guest_play.html.jinja:81
+#: frontend/src/views/SurprisesView.vue:56 templates/_guest_play.html.jinja:81
 msgid "Dessin à plusieurs"
 msgstr "Dibujo en grupo"
 
-#: frontend/src/views/SurprisesView.vue:46
+#: frontend/src/views/SurprisesView.vue:56
 msgid ""
 "Un tableau commun, ouvert depuis la page des invités : chacun dessine sur"
 " son téléphone, le cadre montre tout en direct. N'apparaît jamais tout "
@@ -8763,19 +8924,19 @@ msgstr ""
 "dibuja en su teléfono y el marco lo muestra en directo. Nunca aparece "
 "sola."
 
-#: frontend/src/views/SurprisesView.vue:47
+#: frontend/src/views/SurprisesView.vue:57
 msgid "Folioscope"
 msgstr "Folioscopio"
 
-#: frontend/src/views/SurprisesView.vue:47
+#: frontend/src/views/SurprisesView.vue:57
 msgid "Les photos prises en rafale défilent comme un petit film."
 msgstr "Las fotos tomadas en ráfaga pasan como una pequeña película."
 
-#: frontend/src/views/SurprisesView.vue:48
+#: frontend/src/views/SurprisesView.vue:58
 msgid "Avant, maintenant"
 msgstr "Antes y ahora"
 
-#: frontend/src/views/SurprisesView.vue:48
+#: frontend/src/views/SurprisesView.vue:58
 msgid ""
 "Deux photos séparées par les années, et un rideau qui passe de l'une à "
 "l'autre. Avec la page Prénoms : la même personne."
@@ -8783,11 +8944,11 @@ msgstr ""
 "Dos fotos separadas por los años y una cortina que pasa de una a otra. "
 "Con la página Nombres: la misma persona."
 
-#: frontend/src/views/SurprisesView.vue:50
+#: frontend/src/views/SurprisesView.vue:60
 msgid "Photos qui se dévoilent"
 msgstr "Fotos que se revelan"
 
-#: frontend/src/views/SurprisesView.vue:51
+#: frontend/src/views/SurprisesView.vue:61
 msgid ""
 "De temps en temps, une photo arrive d'une façon inattendue au lieu de la "
 "transition habituelle."
@@ -8795,65 +8956,65 @@ msgstr ""
 "De vez en cuando, una foto llega de forma inesperada en lugar de la "
 "transición habitual."
 
-#: frontend/src/views/SurprisesView.vue:52
+#: frontend/src/views/SurprisesView.vue:62
 msgid "Une photo sur"
 msgstr "Una foto de cada"
 
-#: frontend/src/views/SurprisesView.vue:53
+#: frontend/src/views/SurprisesView.vue:63
 msgid "Les compositions et les vidéos ne sont pas concernées."
 msgstr "No afecta a las composiciones ni a los vídeos."
 
-#: frontend/src/views/SurprisesView.vue:55
+#: frontend/src/views/SurprisesView.vue:65
 msgid "Puzzle"
 msgstr "Puzle"
 
-#: frontend/src/views/SurprisesView.vue:55
+#: frontend/src/views/SurprisesView.vue:65
 msgid "Les pièces arrivent et s'assemblent toutes seules."
 msgstr "Las piezas llegan y se encajan solas."
 
-#: frontend/src/views/SurprisesView.vue:56
+#: frontend/src/views/SurprisesView.vue:66
 msgid "Polaroïd"
 msgstr "Polaroid"
 
-#: frontend/src/views/SurprisesView.vue:56
+#: frontend/src/views/SurprisesView.vue:66
 msgid "La photo se développe peu à peu."
 msgstr "La foto se revela poco a poco."
 
-#: frontend/src/views/SurprisesView.vue:57
+#: frontend/src/views/SurprisesView.vue:67
 msgid "Carte à gratter"
 msgstr "Tarjeta de rascar"
 
-#: frontend/src/views/SurprisesView.vue:57
+#: frontend/src/views/SurprisesView.vue:67
 msgid "La photo apparaît sous le grattage."
 msgstr "La foto aparece al rascar."
 
-#: frontend/src/views/SurprisesView.vue:58
+#: frontend/src/views/SurprisesView.vue:68
 msgid "Photo peinte"
 msgstr "Foto pintada"
 
-#: frontend/src/views/SurprisesView.vue:58
+#: frontend/src/views/SurprisesView.vue:68
 msgid ""
 "Un tableau peint coup de pinceau par coup de pinceau, qui devient la "
 "photo."
 msgstr "Un cuadro pintado pincelada a pincelada que se convierte en la foto."
 
-#: frontend/src/views/SurprisesView.vue:59
+#: frontend/src/views/SurprisesView.vue:69
 msgid "Retour des couleurs"
 msgstr "El regreso de los colores"
 
-#: frontend/src/views/SurprisesView.vue:59
+#: frontend/src/views/SurprisesView.vue:69
 msgid "La photo arrive en noir et blanc, puis ses couleurs reviennent."
 msgstr "La foto llega en blanco y negro y luego recupera sus colores."
 
-#: frontend/src/views/SurprisesView.vue:62
+#: frontend/src/views/SurprisesView.vue:72
 msgid "En continu, sur toutes les photos."
 msgstr "De forma continua, en todas las fotos."
 
-#: frontend/src/views/SurprisesView.vue:64
+#: frontend/src/views/SurprisesView.vue:74
 msgid "Lumière du jour"
 msgstr "Luz del día"
 
-#: frontend/src/views/SurprisesView.vue:64
+#: frontend/src/views/SurprisesView.vue:74
 msgid ""
 "Des teintes un peu plus chaudes le soir, un peu plus fraîches le matin. "
 "L'heure du soleil vient de la ville de la météo."
@@ -8861,11 +9022,11 @@ msgstr ""
 "Tonos algo más cálidos por la noche y algo más frescos por la mañana. Las"
 " horas del sol dependen de la ciudad del tiempo."
 
-#: frontend/src/views/SurprisesView.vue:65
+#: frontend/src/views/SurprisesView.vue:75
 msgid "Fond flou qui bouge"
 msgstr "Fondo borroso en movimiento"
 
-#: frontend/src/views/SurprisesView.vue:65
+#: frontend/src/views/SurprisesView.vue:75
 msgid ""
 "Autour des photos en hauteur, le fond flou dérive lentement. Sans effet "
 "quand le zoom lent est activé."
@@ -8873,11 +9034,11 @@ msgstr ""
 "Alrededor de las fotos verticales, el fondo borroso se desplaza "
 "lentamente. Sin efecto si el zoom lento está activado."
 
-#: frontend/src/views/SurprisesView.vue:66
+#: frontend/src/views/SurprisesView.vue:76
 msgid "Le chat du cadre"
 msgstr "El gato del marco"
 
-#: frontend/src/views/SurprisesView.vue:66
+#: frontend/src/views/SurprisesView.vue:76
 msgid ""
 "Il pointe son nez en bas d'une photo sur trois environ, dort la nuit, et "
 "saute de joie dès qu'un invité envoie une réaction. Absent quand le zoom "
@@ -8887,19 +9048,19 @@ msgstr ""
 "duerme de noche y salta de alegría cuando un invitado envía una reacción."
 " Ausente si el zoom lento está activado."
 
-#: frontend/src/views/SurprisesView.vue:70
+#: frontend/src/views/SurprisesView.vue:80
 msgid "Activer les surprises"
 msgstr "Activar las sorpresas"
 
-#: frontend/src/views/SurprisesView.vue:71
+#: frontend/src/views/SurprisesView.vue:81
 msgid "Décoché : plus aucune surprise, quels que soient les réglages ci-dessous."
 msgstr "Desmarcado: ninguna sorpresa, sean cuales sean los ajustes de abajo."
 
-#: frontend/src/views/SurprisesView.vue:95
+#: frontend/src/views/SurprisesView.vue:105
 msgid "Tout activer"
 msgstr "Activar todo"
 
-#: frontend/src/views/SurprisesView.vue:96
+#: frontend/src/views/SurprisesView.vue:106
 msgid "Tout désactiver"
 msgstr "Desactivar todo"
 
@@ -9826,7 +9987,7 @@ msgstr "El marco de fotos"
 msgid "Bonjour %(name)s !"
 msgstr "¡Hola, %(name)s!"
 
-#: templates/simple.html.jinja:35
+#: templates/simple.html.jinja:35 utils/home_scenes.py:201
 msgid "Bonjour !"
 msgstr "¡Hola!"
 
@@ -14069,6 +14230,109 @@ msgstr "Invitar a la familia (QR code, Telegram)"
 msgid "Sécuriser la connexion (HTTPS)"
 msgstr "Proteger la conexión (HTTPS)"
 
+#: utils/home_scenes.py:115
+msgid "La capsule est ouverte !"
+msgstr "¡La cápsula está abierta!"
+
+#: utils/home_scenes.py:120
+#, python-brace-format
+msgid "Écrit le {date}"
+msgstr "Escrito el {date}"
+
+#: utils/home_scenes.py:147
+msgid "Elle s'ouvre demain !"
+msgstr "¡Se abre mañana!"
+
+#: utils/home_scenes.py:147
+#, python-brace-format
+msgid "Elle s'ouvrira dans {n} jours"
+msgstr "Se abrirá dentro de {n} días"
+
+#: utils/home_scenes.py:151
+#, python-brace-format
+msgid "Un mot de {name} attend à l'intérieur"
+msgstr "Dentro espera un mensaje de {name}"
+
+#: utils/home_scenes.py:167
+#, python-brace-format
+msgid "Jusqu'à {n}° aujourd'hui"
+msgstr "Hasta {n}° hoy"
+
+#: utils/home_scenes.py:169
+msgid "Pluie prévue : prenez un parapluie"
+msgstr "Se espera lluvia: lleve paraguas"
+
+#: utils/home_scenes.py:180 utils/home_scenes.py:247
+#: utils/themed_compositions_extra.py:620
+#: utils/themed_compositions_extra.py:641
+msgid "Aujourd'hui"
+msgstr "Hoy"
+
+#: utils/home_scenes.py:180
+msgid "Toute la journée"
+msgstr "Todo el día"
+
+#: utils/home_scenes.py:183
+msgid "Au menu"
+msgstr "En el menú"
+
+#: utils/home_scenes.py:187
+#, python-brace-format
+msgid "Anniversaire de {name}"
+msgstr "Cumpleaños de {name}"
+
+#: utils/home_scenes.py:187
+#, python-brace-format
+msgid "Anniversaire de mariage de {name}"
+msgstr "Aniversario de boda de {name}"
+
+#: utils/home_scenes.py:191
+msgid "Bientôt"
+msgstr "Próximamente"
+
+#: utils/home_scenes.py:247 utils/themed_compositions_extra.py:620
+msgid "Demain"
+msgstr "Mañana"
+
+#: utils/home_scenes.py:247
+#, python-brace-format
+msgid "Dans {n} jours"
+msgstr "Dentro de {n} días"
+
+#: utils/home_scenes.py:263
+msgid "Au menu cette semaine"
+msgstr "El menú de esta semana"
+
+#: utils/home_scenes.py:303
+msgid "Tout le monde est là !"
+msgstr "¡Todos están en casa!"
+
+#: utils/home_scenes.py:303
+msgid "Qui est à la maison ?"
+msgstr "¿Quién está en casa?"
+
+#: utils/home_scenes.py:324
+msgid "en balade"
+msgstr "de paseo"
+
+#: utils/home_scenes.py:347
+#, python-brace-format
+msgid "l'anniversaire de {name}"
+msgstr "el cumpleaños de {name}"
+
+#: utils/home_scenes.py:355 web/workers.py:1371
+msgid "C'est aujourd'hui !"
+msgstr "¡Es hoy!"
+
+#: utils/home_scenes.py:358
+msgid "Plus qu'un dodo avant"
+msgstr "Solo falta una noche para"
+
+#: utils/home_scenes.py:358
+#, python-brace-format
+msgid "Encore {n} dodos avant"
+msgstr "Faltan {n} noches para"
+
 #: utils/import_progress.py:14
 msgid "Films de l'année"
 msgstr "Películas del año"
@@ -14862,19 +15126,6 @@ msgstr "%(num)s corazones"
 msgid "Merci à %(names)s"
 msgstr "Gracias a %(names)s"
 
-#: utils/themed_compositions_extra.py:611
-msgid "Cette semaine"
-msgstr "Esta semana"
-
-#: utils/themed_compositions_extra.py:620
-#: utils/themed_compositions_extra.py:641
-msgid "Aujourd'hui"
-msgstr "Hoy"
-
-#: utils/themed_compositions_extra.py:620
-msgid "Demain"
-msgstr "Mañana"
-
 #: utils/themed_compositions_extra.py:633
 msgid "Rien de prévu cette semaine."
 msgstr "Nada previsto esta semana."
@@ -15068,6 +15319,30 @@ msgid ""
 "C'est parti : les propositions apparaissent dans la bibliothèque au fur "
 "et à mesure."
 msgstr "En marcha: las propuestas aparecen en la biblioteca poco a poco."
+
+#: web/routes_board.py:32
+msgid "Déjà supprimé."
+msgstr "Ya eliminado."
+
+#: web/routes_board.py:33 web/routes_settings.py:478
+msgid "Supprimé."
+msgstr "Eliminado."
+
+#: web/routes_board.py:36 web/routes_family_names.py:88
+msgid "C'est noté."
+msgstr "Anotado."
+
+#: web/routes_board.py:39
+msgid "Capsule scellée : rendez-vous le jour venu."
+msgstr "Cápsula sellada: nos vemos ese día."
+
+#: web/routes_board.py:42
+msgid "Menu enregistré."
+msgstr "Menú guardado."
+
+#: web/routes_board.py:46
+msgid "Il manque quelque chose, ou la date ne convient pas."
+msgstr "Falta algo, o la fecha no es válida."
 
 #: web/routes_captions.py:14
 msgid "Vacances à la mer avec mamie"
@@ -15286,10 +15561,6 @@ msgstr "La lectura de caras ya está en curso."
 #: web/routes_family_names.py:61
 msgid "Lecture des nouvelles photos…"
 msgstr "Leyendo las fotos nuevas…"
-
-#: web/routes_family_names.py:88
-msgid "C'est noté."
-msgstr "Anotado."
 
 #: web/routes_family_names.py:96
 msgid "Aucun visage choisi."
@@ -16688,10 +16959,6 @@ msgstr ""
 msgid "Elle arrive sur le cadre, d'ici une minute ou deux."
 msgstr "Aparecerá en el marco en uno o dos minutos."
 
-#: web/routes_settings.py:478
-msgid "Supprimé."
-msgstr "Eliminado."
-
 #: web/routes_settings.py:586
 msgid "Ordinateur (pas un Raspberry Pi)"
 msgstr "Ordenador (no es una Raspberry Pi)"
@@ -17382,10 +17649,6 @@ msgstr "el cumpleaños de %(name)s (%(years)s años)"
 #, python-format
 msgid "l'anniversaire de %(name)s"
 msgstr "el cumpleaños de %(name)s"
-
-#: web/workers.py:1371
-msgid "C'est aujourd'hui !"
-msgstr "¡Es hoy!"
 
 #: web/workers.py:1371
 #, python-format

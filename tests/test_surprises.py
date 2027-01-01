@@ -1,7 +1,7 @@
 """Surprises : un interrupteur par idée, un seul rythme, rien de préparé pour une idée désactivée."""
 import random
 import re
-from datetime import datetime, time as clock
+from datetime import date, datetime, time as clock, timedelta
 from pathlib import Path
 
 import pytest
@@ -12,7 +12,7 @@ from utils import family, photo_index, surprise_scenes, surprises
 ROOT = Path(__file__).resolve().parent.parent
 H = {"Sec-Fetch-Site": "same-origin"}
 NO_LIVE = {f"surprise_{n}": False for n in surprises.LIVE}
-WITHOUT_PHOTOS = {"question", "challenge", "tree"}
+WITHOUT_PHOTOS = {"question", "challenge", "tree", "kidwords", "capsule", "morning", "menu", "whoshome", "sleeps"}
 ROTATING = [n for n in surprises.SCREENS if n not in surprises.PLAN]
 
 
@@ -46,7 +46,14 @@ def fresh(monkeypatch, tmp_path):
     monkeypatch.setattr(compositions, "OUTPUT_DIR", tmp_path / "out")
     monkeypatch.setattr(surprises, "REQUEST", tmp_path / "ask.json")
     monkeypatch.setattr(surprises, "SHOWN_FILE", tmp_path / "shown.json")
-    from utils import board, duel, evening, reactions
+    from utils import board, duel, evening, home_board, home_scenes, presence, reactions
+    monkeypatch.setattr(home_board, "STORE", tmp_path / "home.json")
+    monkeypatch.setattr(presence, "STATE_FILE", tmp_path / "presence.json")
+    home_board.add_word("C'est quand hier ?", "Léa")
+    home_board.add_capsule("Coucou", "Papa", (date.today() + timedelta(days=9)).isoformat())
+    home_board.set_menu(home_board.monday().isoformat(), ["Pâtes"] * 7)
+    monkeypatch.setattr(home_scenes, "_config", lambda: {"presence_enabled": True, "presence_devices": [{"mac": "a", "name": "Léa"}],
+                                                         "countdowns": [{"title": "Fête", "date": (date.today() + timedelta(days=3)).isoformat()}]})
     monkeypatch.setattr(evening, "STORE", tmp_path / "evening.json")
     monkeypatch.setattr(board, "FILE", tmp_path / "board.jsonl")
     monkeypatch.setattr(duel, "STATE", tmp_path / "duel.json")
@@ -98,7 +105,7 @@ def test_one_rhythm_for_all_and_each_in_turn(media, monkeypatch):
     real = surprise_scenes.render
     monkeypatch.setattr(surprise_scenes, "render", lambda name, *a: names.append(name) or real(name, *a))
     turns = len(ROTATING) + 2
-    shown = _run(dict(NO_LIVE, surprises_every_minutes=20), media, 20 * turns)
+    shown = _run(dict(NO_LIVE, **{f"surprise_{n}": False for n in surprises.PLAN}, surprises_every_minutes=20), media, 20 * turns)
     assert turns - 2 <= len(shown) <= turns and all(b[0] - a[0] >= 1200 for a, b in zip(shown, shown[1:]))
     assert set([n for n in names if n in ROTATING][:len(ROTATING)]) == set(ROTATING)
     assert shown[-1][1] in surprises._photos

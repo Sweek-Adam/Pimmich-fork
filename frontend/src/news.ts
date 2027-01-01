@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 39, date: "2027-01-01", icon: "fa-clipboard-list", title: () => t("Le tableau familial"),
+    text: () => t("Notez les mots d'enfants, scellez une capsule temporelle, écrivez le menu de la semaine : le cadre les affiche. Aussi : un écran du matin, qui est à la maison, et les dodos avant la fête."), route: "/tableau-familial" },
   { id: 38, date: "2027-01-01", icon: "fa-book-open", title: () => t("Le cadre raconte vos souvenirs"),
     text: () => t("Frise des années, journée en bande dessinée, rafales en petit film, avant et maintenant. Avec les prénoms : grandir, premières fois et arbre de famille."), route: "/surprises" },
   { id: 37, date: "2027-01-01", icon: "fa-comments", title: () => t("Question du soir, défi photo et dessin à plusieurs"),

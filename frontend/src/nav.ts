@@ -40,6 +40,7 @@ export const groups: NavGroup[] = [
     { label: () => t("Dispositions"), icon: "fa-th-large", tab: "tab-dispositions", route: "/dispositions" },
     { label: () => t("Affichage"), icon: "fa-desktop", tab: "tab-affichage", route: "/affichage" },
     { label: () => t("Surprises"), icon: "fa-magic", tab: "tab-surprises", route: "/surprises" },
+    { label: () => t("Tableau familial"), icon: "fa-clipboard-list", tab: "tab-tableau", route: "/tableau-familial" },
     { label: () => t("Horloge & météo"), icon: "fa-clock", tab: "tab-heure", route: "/horloge-meteo" },
     { label: () => t("Infos des photos"), icon: "fa-info-circle", tab: "tab-metadata", route: "/infos-photos" },
     { label: () => t("Légendes"), icon: "fa-closed-captioning", tab: "tab-legendes", route: "/legendes" },

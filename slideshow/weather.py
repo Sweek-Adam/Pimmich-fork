@@ -118,7 +118,9 @@ def get_weather_and_forecast(config):
                 'description': midday_desc.capitalize()
             })
         
-        _weather_and_forecast_data = {'current': current_weather, 'forecast': processed_forecast}
+        coming = [f for f in api_data['list'] if datetime.fromtimestamp(f['dt']).strftime('%Y-%m-%d') == today_str]
+        today = {'max': round(max(f['main']['temp'] for f in coming)), 'rain': any(f['weather'][0]['icon'][:2] in ('09', '10', '11') for f in coming)} if coming else None
+        _weather_and_forecast_data = {'current': current_weather, 'forecast': processed_forecast, 'today': today}
         try:
             from utils import sky
             coord = (api_data.get('city') or {}).get('coord') or {}

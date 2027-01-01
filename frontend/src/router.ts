@@ -14,6 +14,7 @@ export const router = createRouter({
     { path: "/affichage", component: () => import("./views/DisplayView.vue") },
     { path: "/prenoms", component: () => import("./views/NamesView.vue") },
     { path: "/surprises", component: () => import("./views/SurprisesView.vue") },
+    { path: "/tableau-familial", component: () => import("./views/BoardView.vue") },
     { path: "/horloge-meteo", component: () => import("./views/ClockView.vue") },
     { path: "/infos-photos", component: () => import("./views/PhotoInfoView.vue") },
     { path: "/journaux", component: () => import("./views/LogsView.vue") },

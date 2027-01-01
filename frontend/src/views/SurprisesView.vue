@@ -33,6 +33,16 @@ const groups: Group[] = [
       idea("firsts", "fa-medal", () => t("Premières fois"), () => t("La première photo de quelqu'un, ou de deux personnes ensemble. Il faut la page Prénoms.")),
       idea("tree", "fa-sitemap", () => t("L'arbre de famille"), () => t("Les parents, les enfants et leurs visages. Indiquez les liens sur la fiche de chacun, page Prénoms.")),
     ] },
+  { title: () => t("La vie de la maison"), icon: "fa-home", show: true,
+    intro: () => t("Ils passent à leur heure, avec les écrans surprises. Mots d'enfants, capsules et menus s'écrivent dans la page Tableau familial."),
+    ideas: [
+      idea("morning", "fa-mug-hot", () => t("L'écran du matin"), () => t("Entre 6 h et 10 h : la météo, l'agenda du jour, le menu et ce qui approche.")),
+      idea("menu", "fa-utensils", () => t("Le menu de la semaine"), () => t("Sur une ardoise, avec le jour entouré.")),
+      idea("whoshome", "fa-house-user", () => t("Qui est à la maison"), () => t("D'après les téléphones suivis par la détection de présence, à activer dans Affichage.")),
+      idea("sleeps", "fa-bed", () => t("Dodos avant la fête"), () => t("Une lune par nuit avant le prochain compte à rebours ou anniversaire.")),
+      idea("kidwords", "fa-quote-left", () => t("Mots d'enfants"), () => t("Les perles de la famille, dans une bulle.")),
+      idea("capsule", "fa-box", () => t("Capsule temporelle"), () => t("Un coffre fermé qui s'ouvre le jour choisi, et montre le message pendant une semaine.")),
+    ] },
   { title: () => t("Ambiances animées"), icon: "fa-fire", show: true,
     intro: () => t("De petites scènes qui bougent, une demi-minute environ. Elles passent à tour de rôle avec les écrans surprises, au même rythme."),
     ideas: [
