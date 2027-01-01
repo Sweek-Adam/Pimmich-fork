@@ -31,7 +31,7 @@ SCREENS = ("museum", "colors", "season", "newspaper", "movie", "mosaic", "photo_
            "timeline", "story", "growing", "firsts", "tree",
            "kidwords", "capsule", "morning", "menu", "whoshome", "sleeps",
            "almanac", "word", "artwork", "space")  # écrans composés (utils/surprise_scenes.py)
-LIVE = ("aquarium", "fireplace", "window", "stars", "train", "visualizer", "duel", "board", "flipbook", "then_now")  # scènes animées (slideshow/live.py)
+LIVE = ("aquarium", "fireplace", "window", "stars", "train", "visualizer", "duel", "board", "flipbook", "then_now", "relief")  # scènes animées (slideshow/live.py)
 TURNS = SCREENS + LIVE  # chacun son tour, entre deux photos
 REVEALS = ("puzzle", "polaroid", "scratch", "painting", "recolor")  # photo qui se dévoile (slideshow/reveals.py)
 AMBIENT = ("daylight", "backdrop", "pet")  # en continu, sur les photos (slideshow/display.py et slideshow/alive.py)

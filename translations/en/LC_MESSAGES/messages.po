@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 15:54+0100\n"
+"POT-Creation-Date: 2027-01-01 15:57+0100\n"
 "PO-Revision-Date: 2025-08-09 17:21+0200\n"
 "Last-Translator: \n"
 "Language: en\n"
@@ -458,11 +458,12 @@ msgstr "The frame tells your memories"
 #: frontend/src/news.ts:12
 msgid ""
 "Frise des années, journée en bande dessinée, rafales en petit film, avant"
-" et maintenant. Avec les prénoms : grandir, premières fois et arbre de "
-"famille."
+" et maintenant, photos en relief. Avec les prénoms : grandir, premières "
+"fois et arbre de famille."
 msgstr ""
 "Timeline of the years, a day as a comic strip, bursts as a little film, "
-"then and now. With names: growing up, first times and family tree."
+"then and now, photos in relief. With names: growing up, first times and "
+"family tree."
 
 #: frontend/src/news.ts:13
 msgid "Question du soir, défi photo et dessin à plusieurs"
@@ -2540,7 +2541,7 @@ msgid "Statut Home Assistant :"
 msgstr "Home Assistant status:"
 
 #: frontend/src/components/SpotifyCard.vue:36
-#: frontend/src/views/HomeView.vue:238 frontend/src/views/SurprisesView.vue:79
+#: frontend/src/views/HomeView.vue:238 frontend/src/views/SurprisesView.vue:80
 #: templates/configure/_son_spotify.html.jinja:100
 #: templates/configure/tab_accueil.html.jinja:73
 msgid "Ambiance"
@@ -7676,8 +7677,8 @@ msgstr "Frequently asked questions"
 msgid "Nouveau"
 msgstr "New"
 
-#: frontend/src/views/NewsView.vue:31 frontend/src/views/SurprisesView.vue:122
-#: frontend/src/views/SurprisesView.vue:123
+#: frontend/src/views/NewsView.vue:31 frontend/src/views/SurprisesView.vue:123
+#: frontend/src/views/SurprisesView.vue:124
 msgid "Voir"
 msgstr "View"
 
@@ -8928,11 +8929,23 @@ msgstr ""
 "Two photos years apart, and a curtain sliding from one to the other. With"
 " the Names page: the same person."
 
-#: frontend/src/views/SurprisesView.vue:68
+#: frontend/src/views/SurprisesView.vue:67
+msgid "Photo en relief"
+msgstr "Photo in relief"
+
+#: frontend/src/views/SurprisesView.vue:67
+msgid ""
+"Une ou deux personnes se détachent doucement du décor. Le contour est "
+"calculé par le cadre : il est parfois imparfait."
+msgstr ""
+"One or two people gently stand out from the background. The outline is "
+"computed by the frame, so it is sometimes imperfect."
+
+#: frontend/src/views/SurprisesView.vue:69
 msgid "Photos qui se dévoilent"
 msgstr "Photos that reveal themselves"
 
-#: frontend/src/views/SurprisesView.vue:69
+#: frontend/src/views/SurprisesView.vue:70
 msgid ""
 "De temps en temps, une photo arrive d'une façon inattendue au lieu de la "
 "transition habituelle."
@@ -8940,65 +8953,65 @@ msgstr ""
 "Now and then, a photo arrives in an unexpected way instead of the usual "
 "transition."
 
-#: frontend/src/views/SurprisesView.vue:70
+#: frontend/src/views/SurprisesView.vue:71
 msgid "Une photo sur"
 msgstr "One photo in"
 
-#: frontend/src/views/SurprisesView.vue:71
+#: frontend/src/views/SurprisesView.vue:72
 msgid "Les compositions et les vidéos ne sont pas concernées."
 msgstr "Layouts and videos are not affected."
 
-#: frontend/src/views/SurprisesView.vue:73
+#: frontend/src/views/SurprisesView.vue:74
 msgid "Puzzle"
 msgstr "Jigsaw puzzle"
 
-#: frontend/src/views/SurprisesView.vue:73
+#: frontend/src/views/SurprisesView.vue:74
 msgid "Les pièces arrivent et s'assemblent toutes seules."
 msgstr "The pieces arrive and assemble by themselves."
 
-#: frontend/src/views/SurprisesView.vue:74
+#: frontend/src/views/SurprisesView.vue:75
 msgid "Polaroïd"
 msgstr "Polaroid"
 
-#: frontend/src/views/SurprisesView.vue:74
+#: frontend/src/views/SurprisesView.vue:75
 msgid "La photo se développe peu à peu."
 msgstr "The photo develops little by little."
 
-#: frontend/src/views/SurprisesView.vue:75
+#: frontend/src/views/SurprisesView.vue:76
 msgid "Carte à gratter"
 msgstr "Scratch card"
 
-#: frontend/src/views/SurprisesView.vue:75
+#: frontend/src/views/SurprisesView.vue:76
 msgid "La photo apparaît sous le grattage."
 msgstr "The photo appears as the card is scratched."
 
-#: frontend/src/views/SurprisesView.vue:76
+#: frontend/src/views/SurprisesView.vue:77
 msgid "Photo peinte"
 msgstr "Painted photo"
 
-#: frontend/src/views/SurprisesView.vue:76
+#: frontend/src/views/SurprisesView.vue:77
 msgid ""
 "Un tableau peint coup de pinceau par coup de pinceau, qui devient la "
 "photo."
 msgstr "A painting made stroke by stroke, which turns into the photo."
 
-#: frontend/src/views/SurprisesView.vue:77
+#: frontend/src/views/SurprisesView.vue:78
 msgid "Retour des couleurs"
 msgstr "Colours return"
 
-#: frontend/src/views/SurprisesView.vue:77
+#: frontend/src/views/SurprisesView.vue:78
 msgid "La photo arrive en noir et blanc, puis ses couleurs reviennent."
 msgstr "The photo arrives in black and white, then its colours return."
 
-#: frontend/src/views/SurprisesView.vue:80
+#: frontend/src/views/SurprisesView.vue:81
 msgid "En continu, sur toutes les photos."
 msgstr "All the time, on every photo."
 
-#: frontend/src/views/SurprisesView.vue:82
+#: frontend/src/views/SurprisesView.vue:83
 msgid "Lumière du jour"
 msgstr "Daylight"
 
-#: frontend/src/views/SurprisesView.vue:82
+#: frontend/src/views/SurprisesView.vue:83
 msgid ""
 "Des teintes un peu plus chaudes le soir, un peu plus fraîches le matin. "
 "L'heure du soleil vient de la ville de la météo."
@@ -9006,11 +9019,11 @@ msgstr ""
 "Slightly warmer tones in the evening, slightly cooler in the morning. Sun"
 " times come from the weather city."
 
-#: frontend/src/views/SurprisesView.vue:83
+#: frontend/src/views/SurprisesView.vue:84
 msgid "Fond flou qui bouge"
 msgstr "Moving blurred background"
 
-#: frontend/src/views/SurprisesView.vue:83
+#: frontend/src/views/SurprisesView.vue:84
 msgid ""
 "Autour des photos en hauteur, le fond flou dérive lentement. Sans effet "
 "quand le zoom lent est activé."
@@ -9018,11 +9031,11 @@ msgstr ""
 "Around portrait photos, the blurred background drifts slowly. No effect "
 "when the slow zoom is on."
 
-#: frontend/src/views/SurprisesView.vue:84
+#: frontend/src/views/SurprisesView.vue:85
 msgid "Le chat du cadre"
 msgstr "The frame's cat"
 
-#: frontend/src/views/SurprisesView.vue:84
+#: frontend/src/views/SurprisesView.vue:85
 msgid ""
 "Il pointe son nez en bas d'une photo sur trois environ, dort la nuit, et "
 "saute de joie dès qu'un invité envoie une réaction. Absent quand le zoom "
@@ -9032,19 +9045,19 @@ msgstr ""
 "and jumps for joy whenever a guest sends a reaction. Absent when the slow"
 " zoom is on."
 
-#: frontend/src/views/SurprisesView.vue:88
+#: frontend/src/views/SurprisesView.vue:89
 msgid "Activer les surprises"
 msgstr "Turn on surprises"
 
-#: frontend/src/views/SurprisesView.vue:89
+#: frontend/src/views/SurprisesView.vue:90
 msgid "Décoché : plus aucune surprise, quels que soient les réglages ci-dessous."
 msgstr "Unchecked: no surprises at all, whatever the settings below."
 
-#: frontend/src/views/SurprisesView.vue:113
+#: frontend/src/views/SurprisesView.vue:114
 msgid "Tout activer"
 msgstr "Turn all on"
 
-#: frontend/src/views/SurprisesView.vue:114
+#: frontend/src/views/SurprisesView.vue:115
 msgid "Tout désactiver"
 msgstr "Turn all off"
 
@@ -17740,4 +17753,17 @@ msgstr ""
 #~ "a little train appear between photos."
 #~ " Each has its own switch and a"
 #~ " button to try it."
+
+#~ msgid ""
+#~ "Frise des années, journée en bande "
+#~ "dessinée, rafales en petit film, avant"
+#~ " et maintenant. Avec les prénoms :"
+#~ " grandir, premières fois et arbre de"
+#~ " famille."
+#~ msgstr ""
+#~ "Timeline of the years, a day as"
+#~ " a comic strip, bursts as a "
+#~ "little film, then and now. With "
+#~ "names: growing up, first times and "
+#~ "family tree."
 

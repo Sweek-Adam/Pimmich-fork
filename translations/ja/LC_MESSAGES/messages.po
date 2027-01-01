@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 15:54+0100\n"
+"POT-Creation-Date: 2027-01-01 15:57+0100\n"
 "PO-Revision-Date: 2026-05-17 14:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -453,9 +453,9 @@ msgstr "フレームが思い出を語ります"
 #: frontend/src/news.ts:12
 msgid ""
 "Frise des années, journée en bande dessinée, rafales en petit film, avant"
-" et maintenant. Avec les prénoms : grandir, premières fois et arbre de "
-"famille."
-msgstr "年ごとのタイムライン、漫画になった一日、連写の小さな映画、昔と今。名前を設定すると、成長・はじめての一枚・家系図も。"
+" et maintenant, photos en relief. Avec les prénoms : grandir, premières "
+"fois et arbre de famille."
+msgstr "年ごとのタイムライン、漫画になった一日、連写の小さな映画、昔と今、立体写真。名前を設定すると、成長・はじめての一枚・家系図も。"
 
 #: frontend/src/news.ts:13
 msgid "Question du soir, défi photo et dessin à plusieurs"
@@ -2397,7 +2397,7 @@ msgid "Statut Home Assistant :"
 msgstr "Home Assistant の状態："
 
 #: frontend/src/components/SpotifyCard.vue:36
-#: frontend/src/views/HomeView.vue:238 frontend/src/views/SurprisesView.vue:79
+#: frontend/src/views/HomeView.vue:238 frontend/src/views/SurprisesView.vue:80
 #: templates/configure/_son_spotify.html.jinja:100
 #: templates/configure/tab_accueil.html.jinja:73
 msgid "Ambiance"
@@ -7332,8 +7332,8 @@ msgstr "よくある質問"
 msgid "Nouveau"
 msgstr "新着"
 
-#: frontend/src/views/NewsView.vue:31 frontend/src/views/SurprisesView.vue:122
-#: frontend/src/views/SurprisesView.vue:123
+#: frontend/src/views/NewsView.vue:31 frontend/src/views/SurprisesView.vue:123
+#: frontend/src/views/SurprisesView.vue:124
 msgid "Voir"
 msgstr "見る"
 
@@ -8515,114 +8515,124 @@ msgid ""
 "l'autre. Avec la page Prénoms : la même personne."
 msgstr "年月を隔てた2枚の写真の間をカーテンが行き来します。「名前」ページを使うと同じ人で比べます。"
 
-#: frontend/src/views/SurprisesView.vue:68
+#: frontend/src/views/SurprisesView.vue:67
+msgid "Photo en relief"
+msgstr "立体写真"
+
+#: frontend/src/views/SurprisesView.vue:67
+msgid ""
+"Une ou deux personnes se détachent doucement du décor. Le contour est "
+"calculé par le cadre : il est parfois imparfait."
+msgstr "一人か二人が背景からふわりと浮かび上がります。輪郭はフレームが計算するため、少し乱れることがあります。"
+
+#: frontend/src/views/SurprisesView.vue:69
 msgid "Photos qui se dévoilent"
 msgstr "少しずつ現れる写真"
 
-#: frontend/src/views/SurprisesView.vue:69
+#: frontend/src/views/SurprisesView.vue:70
 msgid ""
 "De temps en temps, une photo arrive d'une façon inattendue au lieu de la "
 "transition habituelle."
 msgstr "ときどき、いつもの切り替え効果の代わりに、写真が意外な方法で現れます。"
 
-#: frontend/src/views/SurprisesView.vue:70
+#: frontend/src/views/SurprisesView.vue:71
 msgid "Une photo sur"
 msgstr "何枚に1枚"
 
-#: frontend/src/views/SurprisesView.vue:71
+#: frontend/src/views/SurprisesView.vue:72
 msgid "Les compositions et les vidéos ne sont pas concernées."
 msgstr "コラージュと動画は対象外です。"
 
-#: frontend/src/views/SurprisesView.vue:73
+#: frontend/src/views/SurprisesView.vue:74
 msgid "Puzzle"
 msgstr "パズル"
 
-#: frontend/src/views/SurprisesView.vue:73
+#: frontend/src/views/SurprisesView.vue:74
 msgid "Les pièces arrivent et s'assemblent toutes seules."
 msgstr "ピースが飛んできて、ひとりでに組み上がります。"
 
-#: frontend/src/views/SurprisesView.vue:74
+#: frontend/src/views/SurprisesView.vue:75
 msgid "Polaroïd"
 msgstr "ポラロイド"
 
-#: frontend/src/views/SurprisesView.vue:74
+#: frontend/src/views/SurprisesView.vue:75
 msgid "La photo se développe peu à peu."
 msgstr "写真がゆっくりと現像されます。"
 
-#: frontend/src/views/SurprisesView.vue:75
+#: frontend/src/views/SurprisesView.vue:76
 msgid "Carte à gratter"
 msgstr "スクラッチカード"
 
-#: frontend/src/views/SurprisesView.vue:75
+#: frontend/src/views/SurprisesView.vue:76
 msgid "La photo apparaît sous le grattage."
 msgstr "削ると写真が現れます。"
 
-#: frontend/src/views/SurprisesView.vue:76
+#: frontend/src/views/SurprisesView.vue:77
 msgid "Photo peinte"
 msgstr "絵画風の写真"
 
-#: frontend/src/views/SurprisesView.vue:76
+#: frontend/src/views/SurprisesView.vue:77
 msgid ""
 "Un tableau peint coup de pinceau par coup de pinceau, qui devient la "
 "photo."
 msgstr "一筆ずつ描かれた絵が、やがて写真に変わります。"
 
-#: frontend/src/views/SurprisesView.vue:77
+#: frontend/src/views/SurprisesView.vue:78
 msgid "Retour des couleurs"
 msgstr "よみがえる色"
 
-#: frontend/src/views/SurprisesView.vue:77
+#: frontend/src/views/SurprisesView.vue:78
 msgid "La photo arrive en noir et blanc, puis ses couleurs reviennent."
 msgstr "白黒で現れた写真に、色が戻ってきます。"
 
-#: frontend/src/views/SurprisesView.vue:80
+#: frontend/src/views/SurprisesView.vue:81
 msgid "En continu, sur toutes les photos."
 msgstr "すべての写真に常に適用されます。"
 
-#: frontend/src/views/SurprisesView.vue:82
+#: frontend/src/views/SurprisesView.vue:83
 msgid "Lumière du jour"
 msgstr "一日の光"
 
-#: frontend/src/views/SurprisesView.vue:82
+#: frontend/src/views/SurprisesView.vue:83
 msgid ""
 "Des teintes un peu plus chaudes le soir, un peu plus fraîches le matin. "
 "L'heure du soleil vient de la ville de la météo."
 msgstr "夜は少し暖かく、朝は少し涼しい色合いになります。日の出と日の入りは、天気の都市に基づきます。"
 
-#: frontend/src/views/SurprisesView.vue:83
+#: frontend/src/views/SurprisesView.vue:84
 msgid "Fond flou qui bouge"
 msgstr "動くぼかし背景"
 
-#: frontend/src/views/SurprisesView.vue:83
+#: frontend/src/views/SurprisesView.vue:84
 msgid ""
 "Autour des photos en hauteur, le fond flou dérive lentement. Sans effet "
 "quand le zoom lent est activé."
 msgstr "縦長の写真の周りで、ぼかした背景がゆっくり動きます。スローズームが有効なときは動きません。"
 
-#: frontend/src/views/SurprisesView.vue:84
+#: frontend/src/views/SurprisesView.vue:85
 msgid "Le chat du cadre"
 msgstr "フレームのネコ"
 
-#: frontend/src/views/SurprisesView.vue:84
+#: frontend/src/views/SurprisesView.vue:85
 msgid ""
 "Il pointe son nez en bas d'une photo sur trois environ, dort la nuit, et "
 "saute de joie dès qu'un invité envoie une réaction. Absent quand le zoom "
 "lent est activé."
 msgstr "約3枚に1枚の写真の下から顔を出し、夜は眠り、ゲストがリアクションを送ると喜んで跳びはねます。スローズームが有効なときは現れません。"
 
-#: frontend/src/views/SurprisesView.vue:88
+#: frontend/src/views/SurprisesView.vue:89
 msgid "Activer les surprises"
 msgstr "サプライズを有効にする"
 
-#: frontend/src/views/SurprisesView.vue:89
+#: frontend/src/views/SurprisesView.vue:90
 msgid "Décoché : plus aucune surprise, quels que soient les réglages ci-dessous."
 msgstr "オフにすると、下の設定にかかわらずサプライズは表示されません。"
 
-#: frontend/src/views/SurprisesView.vue:113
+#: frontend/src/views/SurprisesView.vue:114
 msgid "Tout activer"
 msgstr "すべてオン"
 
-#: frontend/src/views/SurprisesView.vue:114
+#: frontend/src/views/SurprisesView.vue:115
 msgid "Tout désactiver"
 msgstr "すべてオフ"
 
@@ -17092,4 +17102,12 @@ msgstr "%(day)sは%(what)sです。音声メッセージや一言を（メッセ
 #~ "photos. Chacun a son interrupteur et "
 #~ "un bouton pour l'essayer."
 #~ msgstr "水族館、暖炉、風景の見える窓、今夜の星空、小さな汽車が写真の合間に登場します。それぞれ個別にオン・オフでき、試すボタンもあります。"
+
+#~ msgid ""
+#~ "Frise des années, journée en bande "
+#~ "dessinée, rafales en petit film, avant"
+#~ " et maintenant. Avec les prénoms :"
+#~ " grandir, premières fois et arbre de"
+#~ " famille."
+#~ msgstr "年ごとのタイムライン、漫画になった一日、連写の小さな映画、昔と今。名前を設定すると、成長・はじめての一枚・家系図も。"
 

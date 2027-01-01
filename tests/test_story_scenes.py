@@ -99,3 +99,30 @@ def test_links(admin_client, faces):  # noqa: F811
     assert person(tom)["parents"] == ["m3", "m1"]
     family.delete_person("m3")
     assert story_scenes.generations(family.people())
+
+
+def test_cut_out_follows_the_person():
+    from PIL import ImageDraw
+    from slideshow import live
+    picture = Image.effect_noise((600, 400), 12).convert("RGB")
+    picture.paste((70, 120, 190), (0, 0), Image.new("L", (600, 400), 200))
+    d = ImageDraw.Draw(picture)
+    d.rectangle([220, 210, 380, 400], fill=(150, 40, 40))
+    d.ellipse([255, 90, 345, 215], fill=(220, 170, 140))
+    face = (260 / 600, 110 / 400, 80 / 600, 95 / 400)
+    mask = live.cut_out(picture, [face]).resize((600, 400))
+    assert mask.getpixel((300, 150)) > 200 and mask.getpixel((300, 330)) > 200 and mask.getpixel((60, 60)) < 30 and mask.getpixel((560, 380)) < 30
+    for size in ((640, 360), (360, 640)):
+        back, people, place = live.relief_layers(picture, [face], *size)
+        assert back.width >= size[0] and back.height >= size[1] and place[0] + people.width <= back.width
+        x, y = back.width // 2, back.height // 2
+        assert back.getpixel((x, y))[2] > back.getpixel((x, y))[0]  # la personne n'est plus dans le décor
+
+
+def test_relief_needs_someone_close(dated, monkeypatch):
+    from slideshow import live
+    from utils import faces as smart
+    media = dated(datetime(2026, 7, 14))
+    for found in ([], [(0.4, 0.4, 0.04, 0.05)], [(0.1 * i, 0.2, 0.1, 0.2) for i in range(3)]):
+        monkeypatch.setattr(smart, "for_file", lambda path, image, found=found: found)
+        assert live.relief(media, 640, 360, random.Random(1), T, {}) is None

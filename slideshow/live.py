@@ -964,10 +964,117 @@ def play_then_now(screen, scene, W, H, rng, seconds):
         yield [pygame.Rect(left, 0, right - left, H)]
 
 
+# --- Photo en relief ---
+
+CUT_SIDE = 400  # découpe calculée sur une petite copie
+
+
+def cut_out(image, faces):
+    """Masque (image L) des personnes, à partir de leurs visages ; None si la découpe n'est pas nette."""
+    import cv2
+    small = image.convert("RGB").copy()
+    small.thumbnail((CUT_SIDE, CUT_SIDE))
+    w, h = small.size
+    marks = np.full((h, w), cv2.GC_BGD, np.uint8)
+    sure = np.zeros((h, w), np.uint8)
+    for x, y, fw, fh in faces:
+        cx, fw, fh, top = (x + fw / 2) * w, fw * w, fh * h, y * h
+        body = np.array([[cx - fw * 0.95, top - fh * 0.55], [cx + fw * 0.95, top - fh * 0.55], [cx + fw * 1.1, top + fh * 1.1],
+                         [cx + fw * 2.4, top + fh * 1.9], [cx + fw * 2.6, h], [cx - fw * 2.6, h], [cx - fw * 2.4, top + fh * 1.9], [cx - fw * 1.1, top + fh * 1.1]])
+        cv2.fillPoly(marks, [body.astype(np.int32)], cv2.GC_PR_FGD)
+        cv2.ellipse(sure, (int(cx), int(top + fh * 0.36)), (max(1, int(fw * 0.57)), max(1, int(fh * 0.6))), 0, 0, 360, 1, -1)
+        cv2.rectangle(sure, (int(cx - fw * 0.5), int(top + fh * 1.5)), (int(cx + fw * 0.5), h), 1, -1)
+    marks[sure > 0] = cv2.GC_FGD
+    cv2.grabCut(np.asarray(small)[:, :, ::-1].copy(), marks, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK)
+    found = np.isin(marks, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8)
+    found = cv2.morphologyEx(found, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    count, labels, _stats, _centers = cv2.connectedComponentsWithStats(found)  # seulement ce qui tient à un visage
+    kept = np.zeros_like(found)
+    for label in range(1, count):
+        if sure[labels == label].any():
+            kept[labels == label] = 1
+    if not 0.06 <= kept.mean() <= 0.62:
+        return None
+    return Image.fromarray(cv2.GaussianBlur(kept * 255, (0, 0), 1.1))
+
+
+def relief_layers(image, faces, W, H):
+    """(décor sans les personnes, personnes détourées), un peu plus grands que l'écran."""
+    import cv2
+    mask = cut_out(image, faces)
+    if mask is None:
+        return None
+    small = image.convert("RGB").resize(mask.size)
+    hole = cv2.dilate((np.asarray(mask) > 20).astype(np.uint8), np.ones((13, 13), np.uint8))
+    filled = Image.fromarray(cv2.inpaint(np.asarray(small).copy(), hole, 5, cv2.INPAINT_TELEA))
+    size = (int(W * (1 + 2 * RELIEF)) + 2, int(H * (1 + 2 * RELIEF)) + 2)
+    left, top, right, bottom = _cover_box(image, size, faces)
+
+    def view(picture):
+        kx, ky = picture.width / image.width, picture.height / image.height
+        return picture.resize(size, Image.LANCZOS, box=(max(0, left * kx), max(0, top * ky), min(picture.width, right * kx), min(picture.height, bottom * ky)))
+    front, alpha = view(image.convert("RGB")), view(mask)
+    wide = view(Image.fromarray(hole * 255).filter(ImageFilter.GaussianBlur(2)))
+    back = Image.composite(view(filled).filter(ImageFilter.GaussianBlur(W / 480)), front, wide)
+    box = alpha.getbbox()
+    people = front.crop(box).convert("RGBA")
+    people.putalpha(alpha.crop(box))
+    return back, people, box[:2]
+
+
+def _cover_box(image, size, faces):
+    from utils import faces as smart
+    k = min(image.width / size[0], image.height / size[1])
+    w, h = size[0] * k, size[1] * k
+    left, top = smart.window(image.width, image.height, int(w), int(h), faces)
+    return left, top, left + w, top + h
+
+
+RELIEF = 0.014  # amplitude du mouvement, en proportion de l'écran
+
+
+def relief(media, W, H, rng, t, config):
+    from utils import faces as smart
+    for path in rng.sample(media, min(14, len(media))):
+        image = base.load_photo(path, 1920)
+        if image is None or (image.width > image.height) != (W > H):
+            continue
+        faces = smart.for_file(path, image)
+        if len(faces) not in (1, 2) or faces[0][3] > 0.5 or faces[-1][3] < 0.12:  # une ou deux personnes, assez proches
+            continue
+        layers = relief_layers(image, faces, W, H)
+        if layers is None:
+            continue
+        back, people, place = layers
+        scene = {"back": back, "people": people, "place": place, "photos": [path]}
+        mx, my = (back.width - W) // 2, (back.height - H) // 2
+        first = back.crop((mx, my, mx + W, my + H)).convert("RGB")
+        first.paste(people, (place[0] - mx, place[1] - my), people)
+        return dict(scene, background=first)
+    return None
+
+
+def play_relief(screen, scene, W, H, rng, seconds):
+    back, people, (px, py) = _surface(scene["back"]), _surface(scene["people"]), scene["place"]
+    mx, my = (back.get_width() - W) // 2, (back.get_height() - H) // 2
+    started, last = time.time(), None
+    while (now := time.time() - started) < seconds:
+        angle = 2 * math.pi * now / 9
+        dx, dy = math.sin(angle) * mx, (1 - math.cos(angle)) * my * 0.35
+        place = (round(dx), round(dy))
+        if place == last:
+            yield []
+            continue
+        last = place
+        screen.blit(back, (-mx - place[0], -my - place[1]))  # le décor et les personnes glissent en sens contraire
+        screen.blit(people, (px - mx + round(dx * 0.55), py - my + round(dy * 0.4)))
+        yield [screen.get_rect()]
+
+
 SCENES = {"aquarium": (aquarium, play_aquarium, 30), "fireplace": (fireplace, play_fireplace, 30), "window": (window, play_window, 25),
           "stars": (stars, play_stars, 30), "train": (train, play_train, 24), "visualizer": (visualizer, play_visualizer, 30),
           "duel": (duel, play_duel, 40), "board": (board, play_board, 60),
-          "flipbook": (flipbook, play_flipbook, 15), "then_now": (then_now, play_then_now, 22)}
+          "flipbook": (flipbook, play_flipbook, 15), "then_now": (then_now, play_then_now, 22), "relief": (relief, play_relief, 18)}
 
 
 def prepare(name, media, W, H, rng, t, config, asked=False):

@@ -37,6 +37,8 @@ def media(tmp_path, monkeypatch):
     monkeypatch.setattr(family, "people", lambda: [dict(p) for p in people])
     monkeypatch.setattr(photo_index, "load", lambda: {})
     monkeypatch.setattr(photo_index, "taken", lambda p, index=None: dates.get(p))
+    from utils import faces as smart
+    monkeypatch.setattr(smart, "for_file", lambda path, image: [(0.4, 0.2, 0.2, 0.3)])
     return paths
 
 

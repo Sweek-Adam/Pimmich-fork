@@ -64,6 +64,7 @@ const groups: Group[] = [
       idea("board", "fa-pencil-alt", () => t("Dessin à plusieurs"), () => t("Un tableau commun, ouvert depuis la page des invités : chacun dessine sur son téléphone, le cadre montre tout en direct. N'apparaît jamais tout seul.")),
       idea("flipbook", "fa-film", () => t("Folioscope"), () => t("Les photos prises en rafale défilent comme un petit film.")),
       idea("then_now", "fa-history", () => t("Avant, maintenant"), () => t("Deux photos séparées par les années, et un rideau qui passe de l'une à l'autre. Avec la page Prénoms : la même personne.")),
+      idea("relief", "fa-layer-group", () => t("Photo en relief"), () => t("Une ou deux personnes se détachent doucement du décor. Le contour est calculé par le cadre : il est parfois imparfait.")),
     ] },
   { title: () => t("Photos qui se dévoilent"), icon: "fa-eye", show: true,
     intro: () => t("De temps en temps, une photo arrive d'une façon inattendue au lieu de la transition habituelle."),

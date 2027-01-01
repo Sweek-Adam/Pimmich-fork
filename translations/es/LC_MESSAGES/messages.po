@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Pimmich\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 15:54+0100\n"
+"POT-Creation-Date: 2027-01-01 15:57+0100\n"
 "PO-Revision-Date: 2025-07-23 15:10+0200\n"
 "Last-Translator: \n"
 "Language: es\n"
@@ -458,11 +458,12 @@ msgstr "El marco cuenta sus recuerdos"
 #: frontend/src/news.ts:12
 msgid ""
 "Frise des années, journée en bande dessinée, rafales en petit film, avant"
-" et maintenant. Avec les prénoms : grandir, premières fois et arbre de "
-"famille."
+" et maintenant, photos en relief. Avec les prénoms : grandir, premières "
+"fois et arbre de famille."
 msgstr ""
 "Línea de los años, un día en cómic, ráfagas en pequeña película, antes y "
-"ahora. Con los nombres: crecer, primeras veces y árbol genealógico."
+"ahora, fotos en relieve. Con los nombres: crecer, primeras veces y árbol "
+"genealógico."
 
 #: frontend/src/news.ts:13
 msgid "Question du soir, défi photo et dessin à plusieurs"
@@ -2554,7 +2555,7 @@ msgid "Statut Home Assistant :"
 msgstr "Estado de Home Assistant:"
 
 #: frontend/src/components/SpotifyCard.vue:36
-#: frontend/src/views/HomeView.vue:238 frontend/src/views/SurprisesView.vue:79
+#: frontend/src/views/HomeView.vue:238 frontend/src/views/SurprisesView.vue:80
 #: templates/configure/_son_spotify.html.jinja:100
 #: templates/configure/tab_accueil.html.jinja:73
 msgid "Ambiance"
@@ -7748,8 +7749,8 @@ msgstr "Preguntas frecuentes"
 msgid "Nouveau"
 msgstr "Nuevo"
 
-#: frontend/src/views/NewsView.vue:31 frontend/src/views/SurprisesView.vue:122
-#: frontend/src/views/SurprisesView.vue:123
+#: frontend/src/views/NewsView.vue:31 frontend/src/views/SurprisesView.vue:123
+#: frontend/src/views/SurprisesView.vue:124
 msgid "Voir"
 msgstr "Ver"
 
@@ -9005,11 +9006,23 @@ msgstr ""
 "Dos fotos separadas por los años y una cortina que pasa de una a otra. "
 "Con la página Nombres: la misma persona."
 
-#: frontend/src/views/SurprisesView.vue:68
+#: frontend/src/views/SurprisesView.vue:67
+msgid "Photo en relief"
+msgstr "Foto en relieve"
+
+#: frontend/src/views/SurprisesView.vue:67
+msgid ""
+"Une ou deux personnes se détachent doucement du décor. Le contour est "
+"calculé par le cadre : il est parfois imparfait."
+msgstr ""
+"Una o dos personas se separan suavemente del fondo. El contorno lo "
+"calcula el marco: a veces es imperfecto."
+
+#: frontend/src/views/SurprisesView.vue:69
 msgid "Photos qui se dévoilent"
 msgstr "Fotos que se revelan"
 
-#: frontend/src/views/SurprisesView.vue:69
+#: frontend/src/views/SurprisesView.vue:70
 msgid ""
 "De temps en temps, une photo arrive d'une façon inattendue au lieu de la "
 "transition habituelle."
@@ -9017,65 +9030,65 @@ msgstr ""
 "De vez en cuando, una foto llega de forma inesperada en lugar de la "
 "transición habitual."
 
-#: frontend/src/views/SurprisesView.vue:70
+#: frontend/src/views/SurprisesView.vue:71
 msgid "Une photo sur"
 msgstr "Una foto de cada"
 
-#: frontend/src/views/SurprisesView.vue:71
+#: frontend/src/views/SurprisesView.vue:72
 msgid "Les compositions et les vidéos ne sont pas concernées."
 msgstr "No afecta a las composiciones ni a los vídeos."
 
-#: frontend/src/views/SurprisesView.vue:73
+#: frontend/src/views/SurprisesView.vue:74
 msgid "Puzzle"
 msgstr "Puzle"
 
-#: frontend/src/views/SurprisesView.vue:73
+#: frontend/src/views/SurprisesView.vue:74
 msgid "Les pièces arrivent et s'assemblent toutes seules."
 msgstr "Las piezas llegan y se encajan solas."
 
-#: frontend/src/views/SurprisesView.vue:74
+#: frontend/src/views/SurprisesView.vue:75
 msgid "Polaroïd"
 msgstr "Polaroid"
 
-#: frontend/src/views/SurprisesView.vue:74
+#: frontend/src/views/SurprisesView.vue:75
 msgid "La photo se développe peu à peu."
 msgstr "La foto se revela poco a poco."
 
-#: frontend/src/views/SurprisesView.vue:75
+#: frontend/src/views/SurprisesView.vue:76
 msgid "Carte à gratter"
 msgstr "Tarjeta de rascar"
 
-#: frontend/src/views/SurprisesView.vue:75
+#: frontend/src/views/SurprisesView.vue:76
 msgid "La photo apparaît sous le grattage."
 msgstr "La foto aparece al rascar."
 
-#: frontend/src/views/SurprisesView.vue:76
+#: frontend/src/views/SurprisesView.vue:77
 msgid "Photo peinte"
 msgstr "Foto pintada"
 
-#: frontend/src/views/SurprisesView.vue:76
+#: frontend/src/views/SurprisesView.vue:77
 msgid ""
 "Un tableau peint coup de pinceau par coup de pinceau, qui devient la "
 "photo."
 msgstr "Un cuadro pintado pincelada a pincelada que se convierte en la foto."
 
-#: frontend/src/views/SurprisesView.vue:77
+#: frontend/src/views/SurprisesView.vue:78
 msgid "Retour des couleurs"
 msgstr "El regreso de los colores"
 
-#: frontend/src/views/SurprisesView.vue:77
+#: frontend/src/views/SurprisesView.vue:78
 msgid "La photo arrive en noir et blanc, puis ses couleurs reviennent."
 msgstr "La foto llega en blanco y negro y luego recupera sus colores."
 
-#: frontend/src/views/SurprisesView.vue:80
+#: frontend/src/views/SurprisesView.vue:81
 msgid "En continu, sur toutes les photos."
 msgstr "De forma continua, en todas las fotos."
 
-#: frontend/src/views/SurprisesView.vue:82
+#: frontend/src/views/SurprisesView.vue:83
 msgid "Lumière du jour"
 msgstr "Luz del día"
 
-#: frontend/src/views/SurprisesView.vue:82
+#: frontend/src/views/SurprisesView.vue:83
 msgid ""
 "Des teintes un peu plus chaudes le soir, un peu plus fraîches le matin. "
 "L'heure du soleil vient de la ville de la météo."
@@ -9083,11 +9096,11 @@ msgstr ""
 "Tonos algo más cálidos por la noche y algo más frescos por la mañana. Las"
 " horas del sol dependen de la ciudad del tiempo."
 
-#: frontend/src/views/SurprisesView.vue:83
+#: frontend/src/views/SurprisesView.vue:84
 msgid "Fond flou qui bouge"
 msgstr "Fondo borroso en movimiento"
 
-#: frontend/src/views/SurprisesView.vue:83
+#: frontend/src/views/SurprisesView.vue:84
 msgid ""
 "Autour des photos en hauteur, le fond flou dérive lentement. Sans effet "
 "quand le zoom lent est activé."
@@ -9095,11 +9108,11 @@ msgstr ""
 "Alrededor de las fotos verticales, el fondo borroso se desplaza "
 "lentamente. Sin efecto si el zoom lento está activado."
 
-#: frontend/src/views/SurprisesView.vue:84
+#: frontend/src/views/SurprisesView.vue:85
 msgid "Le chat du cadre"
 msgstr "El gato del marco"
 
-#: frontend/src/views/SurprisesView.vue:84
+#: frontend/src/views/SurprisesView.vue:85
 msgid ""
 "Il pointe son nez en bas d'une photo sur trois environ, dort la nuit, et "
 "saute de joie dès qu'un invité envoie une réaction. Absent quand le zoom "
@@ -9109,19 +9122,19 @@ msgstr ""
 "duerme de noche y salta de alegría cuando un invitado envía una reacción."
 " Ausente si el zoom lento está activado."
 
-#: frontend/src/views/SurprisesView.vue:88
+#: frontend/src/views/SurprisesView.vue:89
 msgid "Activer les surprises"
 msgstr "Activar las sorpresas"
 
-#: frontend/src/views/SurprisesView.vue:89
+#: frontend/src/views/SurprisesView.vue:90
 msgid "Décoché : plus aucune surprise, quels que soient les réglages ci-dessous."
 msgstr "Desmarcado: ninguna sorpresa, sean cuales sean los ajustes de abajo."
 
-#: frontend/src/views/SurprisesView.vue:113
+#: frontend/src/views/SurprisesView.vue:114
 msgid "Tout activer"
 msgstr "Activar todo"
 
-#: frontend/src/views/SurprisesView.vue:114
+#: frontend/src/views/SurprisesView.vue:115
 msgid "Tout désactiver"
 msgstr "Desactivar todo"
 
@@ -17887,4 +17900,17 @@ msgstr ""
 #~ " noche y un trenecito aparecen entre"
 #~ " las fotos. Cada uno tiene su "
 #~ "interruptor y un botón para probarlo."
+
+#~ msgid ""
+#~ "Frise des années, journée en bande "
+#~ "dessinée, rafales en petit film, avant"
+#~ " et maintenant. Avec les prénoms :"
+#~ " grandir, premières fois et arbre de"
+#~ " famille."
+#~ msgstr ""
+#~ "Línea de los años, un día en "
+#~ "cómic, ráfagas en pequeña película, "
+#~ "antes y ahora. Con los nombres: "
+#~ "crecer, primeras veces y árbol "
+#~ "genealógico."
 
