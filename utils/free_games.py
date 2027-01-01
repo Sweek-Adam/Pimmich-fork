@@ -107,7 +107,7 @@ def draw_deck(name, count, rng, rows=None):
 
 def norm(text):
     """Texte comparable : sans accents, majuscules, ponctuation ni article."""
-    text = unicodedata.normalize("NFKD", str(text or "").replace("œ", "oe")).encode("ascii", "ignore").decode().lower()
+    text = unicodedata.normalize("NFKD", str(text or "").lower().replace("œ", "oe")).encode("ascii", "ignore").decode().lower()
     text = re.sub(r"[^a-z0-9]+", " ", text).strip()
     return re.sub(r"^(le|la|les|l|un|une|des|du|de la|de l|de|d|au|aux|a)\s+(?=\S)", "", text)
 

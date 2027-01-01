@@ -469,8 +469,8 @@ SCENES = {"museum": museum, "colors": colors, "season": season, "newspaper": new
 
 
 def scenes():
-    from utils import home_scenes, story_scenes  # importent ce module : pas en tête de fichier
-    return {**SCENES, **story_scenes.SCENES, **home_scenes.SCENES}
+    from utils import daily_scenes, home_scenes, story_scenes  # importent ce module : pas en tête de fichier
+    return {**SCENES, **story_scenes.SCENES, **home_scenes.SCENES, **daily_scenes.SCENES}
 
 
 def render(name, media, width, height, rng, translate=lambda text: text):

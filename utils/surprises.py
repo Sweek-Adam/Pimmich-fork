@@ -24,11 +24,13 @@ logger = logging.getLogger("pimmich.slideshow")
 PLAN = {"photo_week": {"gap": 20 * 3600}, "question": {"hours": (17.5, 22), "gap": 75 * 60}, "challenge": {"hours": (8, 22), "gap": 8 * 3600},
         "morning": {"hours": (6, 10), "gap": 45 * 60}, "menu": {"hours": (10, 20.5), "gap": 4 * 3600}, "capsule": {"gap": 20 * 3600},
         "whoshome": {"hours": (7, 22), "gap": 5 * 3600}, "sleeps": {"gap": 10 * 3600},
+        "almanac": {"gap": 20 * 3600}, "word": {"gap": 8 * 3600}, "artwork": {"gap": 8 * 3600}, "space": {"gap": 8 * 3600},
         "board": {"hours": (0, 0)}}  # le tableau commun : seulement quand quelqu'un l'ouvre
 SHOWN_FILE = Path(__file__).resolve().parent.parent / "cache" / "surprises_shown.json"  # survit aux redémarrages
 SCREENS = ("museum", "colors", "season", "newspaper", "movie", "mosaic", "photo_week", "question", "challenge",
            "timeline", "story", "growing", "firsts", "tree",
-           "kidwords", "capsule", "morning", "menu", "whoshome", "sleeps")  # écrans composés (utils/surprise_scenes.py)
+           "kidwords", "capsule", "morning", "menu", "whoshome", "sleeps",
+           "almanac", "word", "artwork", "space")  # écrans composés (utils/surprise_scenes.py)
 LIVE = ("aquarium", "fireplace", "window", "stars", "train", "visualizer", "duel", "board", "flipbook", "then_now")  # scènes animées (slideshow/live.py)
 TURNS = SCREENS + LIVE  # chacun son tour, entre deux photos
 REVEALS = ("puzzle", "polaroid", "scratch", "painting", "recolor")  # photo qui se dévoile (slideshow/reveals.py)

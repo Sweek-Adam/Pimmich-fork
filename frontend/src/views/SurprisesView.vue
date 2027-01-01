@@ -43,6 +43,14 @@ const groups: Group[] = [
       idea("kidwords", "fa-quote-left", () => t("Mots d'enfants"), () => t("Les perles de la famille, dans une bulle.")),
       idea("capsule", "fa-box", () => t("Capsule temporelle"), () => t("Un coffre fermé qui s'ouvre le jour choisi, et montre le message pendant une semaine.")),
     ] },
+  { title: () => t("La découverte du jour"), icon: "fa-lightbulb", show: true,
+    intro: () => t("Une à trois fois par jour chacune. L'œuvre et l'image de l'espace viennent d'internet, une fois par jour ; rien sur votre famille n'est envoyé."),
+    ideas: [
+      idea("almanac", "fa-calendar-day", () => t("L'éphéméride"), () => t("La page du jour : le soleil, la lune, et une photo prise à la même date une autre année.")),
+      idea("word", "fa-book", () => t("Le mot du jour"), () => t("Un joli mot, sa définition et un exemple. La liste est dans le cadre.")),
+      idea("artwork", "fa-palette", () => t("L'œuvre du jour"), () => t("Un tableau du musée de Cleveland, libre de droits, avec son cartel en anglais.")),
+      idea("space", "fa-rocket", () => t("L'image de l'espace"), () => t("Une image de la photothèque de la NASA, avec son titre en anglais.")),
+    ] },
   { title: () => t("Ambiances animées"), icon: "fa-fire", show: true,
     intro: () => t("De petites scènes qui bougent, une demi-minute environ. Elles passent à tour de rôle avec les écrans surprises, au même rythme."),
     ideas: [

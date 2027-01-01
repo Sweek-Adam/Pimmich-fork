@@ -12,7 +12,7 @@ from utils import family, photo_index, surprise_scenes, surprises
 ROOT = Path(__file__).resolve().parent.parent
 H = {"Sec-Fetch-Site": "same-origin"}
 NO_LIVE = {f"surprise_{n}": False for n in surprises.LIVE}
-WITHOUT_PHOTOS = {"question", "challenge", "tree", "kidwords", "capsule", "morning", "menu", "whoshome", "sleeps"}
+WITHOUT_PHOTOS = {"question", "challenge", "tree", "kidwords", "capsule", "morning", "menu", "whoshome", "sleeps", "almanac", "word", "artwork", "space"}
 ROTATING = [n for n in surprises.SCREENS if n not in surprises.PLAN]
 
 
@@ -49,6 +49,11 @@ def fresh(monkeypatch, tmp_path):
     from utils import board, duel, evening, home_board, home_scenes, presence, reactions
     monkeypatch.setattr(home_board, "STORE", tmp_path / "home.json")
     monkeypatch.setattr(presence, "STATE_FILE", tmp_path / "presence.json")
+    from utils import daily, daily_scenes
+    Image.new("RGB", (300, 200), (90, 60, 120)).save(tmp_path / "day.jpg")
+    notes = {"title": "Ruin by the Sea", "by": "Arnold Böcklin", "date": "1881", "technique": "oil on fabric", "credit": "NASA"}
+    monkeypatch.setattr(daily, "today", lambda kind: (str(tmp_path / "day.jpg"), notes))
+    monkeypatch.setattr(daily_scenes, "_config", lambda: {"latitude": 50.6, "longitude": 3.1})
     home_board.add_word("C'est quand hier ?", "Léa")
     home_board.add_capsule("Coucou", "Papa", (date.today() + timedelta(days=9)).isoformat())
     home_board.set_menu(home_board.monday().isoformat(), ["Pâtes"] * 7)

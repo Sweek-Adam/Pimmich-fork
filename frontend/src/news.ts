@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 40, date: "2027-01-01", icon: "fa-lightbulb", title: () => t("La découverte du jour"),
+    text: () => t("Chaque jour : l'éphéméride, un mot rare, un tableau de musée et une image de l'espace. Chacun se coupe séparément."), route: "/surprises" },
   { id: 39, date: "2027-01-01", icon: "fa-clipboard-list", title: () => t("Le tableau familial"),
     text: () => t("Notez les mots d'enfants, scellez une capsule temporelle, écrivez le menu de la semaine : le cadre les affiche. Aussi : un écran du matin, qui est à la maison, et les dodos avant la fête."), route: "/tableau-familial" },
   { id: 38, date: "2027-01-01", icon: "fa-book-open", title: () => t("Le cadre raconte vos souvenirs"),

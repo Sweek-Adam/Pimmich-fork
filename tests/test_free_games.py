@@ -155,6 +155,11 @@ def test_petit_bac_votes_and_points(table):
     assert game.round_points(game.current(), 0) == {a: 30, b: 30, c: 0}
 
 
+def test_answers_compare_in_capitals():
+    from utils.free_games import norm
+    assert norm("DES ŒUFS") == norm("Des œufs") == norm("oeufs") and norm("L'ÉTÉ !") == norm("été")
+
+
 def test_liar_points_and_true_answer_refused(table):
     a, b, c = open_game("menteur", 3)
     truth = game.current()["questions"][0]["answer"]
