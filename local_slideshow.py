@@ -275,6 +275,8 @@ def play_background_music(filename):
             pygame.mixer.music.play(-1) # -1 pour boucler à l'infini
             _background_music_state["paused"] = False
             _beat["info"], _beat["file"] = None, filename
+            from slideshow import live
+            live.MUSIC["path"] = str(music_path)
             threading.Thread(target=_analyse_beat, args=(music_path, filename), daemon=True, name="beat").start()
             now_playing.update("pimmich", state="playing", title=now_playing.pretty_title(filename), artist="", album="", cover=None, changed=time.time())
             logger.info(f"🎵 Musique de fond lancée : {filename}")
@@ -2555,6 +2557,10 @@ def display_photo_with_pan_zoom(screen, pil_image, screen_width, screen_height, 
             shown_music_key = (now_playing_key(config), bingo_key())
             weather_fx = weather_particles(config, screen_width, screen_height)
             fx_background = screen.copy() if weather_fx else None
+            from slideshow.alive import Alive
+            alive = None if gifs.expected or weather_fx else Alive(photo_path, pygame_image_base, pil_image, config)
+            if alive:
+                alive.set_overlay(screen)
             last_frame = time.time()
             reaction_since = time.time()
             comment_since, comment_shown = time.time(), False
@@ -2605,6 +2611,8 @@ def display_photo_with_pan_zoom(screen, pil_image, screen_width, screen_height, 
                         fx_background = screen.copy()
                     pygame.display.flip()
                     gifs.set_overlay(screen)
+                    if alive:
+                        alive.set_overlay(screen)
 
                 # Réaction d'un invité (❤️...) sur cette photo : elle s'envole à l'écran
                 reaction_since = check_reaction(screen, photo_path, reaction_since)
@@ -2625,9 +2633,10 @@ def display_photo_with_pan_zoom(screen, pil_image, screen_width, screen_height, 
                     fx_background = None
 
                 # GIF animés : image suivante de chacun, dès qu'elle est due
-                rects, wait = gifs.step(screen, time.time())
+                begin = time.time()
+                rects, wait = gifs.step(screen, begin) if alive is None else alive.step(screen, begin)
                 show_regions(screen, rects)
-                time.sleep(wait)
+                time.sleep(wait if alive is None else max(0.01, wait - (time.time() - begin)))
         elif config.get("pan_zoom_style", "kenburns") == "kenburns":
             ken_burns(screen, pygame_image_base, pil_image, photo_path, config, display_duration, main_font, photo_metadata,
                       screen_width, ignore_postcard_flag)

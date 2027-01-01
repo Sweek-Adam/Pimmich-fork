@@ -19,10 +19,10 @@ from utils.platform_info import tmp_path
 logger = logging.getLogger("pimmich.slideshow")
 
 SCREENS = ("museum", "colors", "season", "newspaper", "movie", "mosaic")  # écrans composés (utils/surprise_scenes.py)
-LIVE = ("aquarium", "fireplace", "window", "stars", "train")  # scènes animées (slideshow/live.py)
+LIVE = ("aquarium", "fireplace", "window", "stars", "train", "visualizer")  # scènes animées (slideshow/live.py)
 TURNS = SCREENS + LIVE  # chacun son tour, entre deux photos
 REVEALS = ("puzzle", "polaroid", "scratch", "painting", "recolor")  # photo qui se dévoile (slideshow/reveals.py)
-AMBIENT = ("daylight",)  # en continu
+AMBIENT = ("daylight", "backdrop", "pet")  # en continu, sur les photos (slideshow/display.py et slideshow/alive.py)
 ALL = TURNS + REVEALS + AMBIENT
 MIN_SLIDES = 5  # au moins autant de diapositives ordinaires entre deux écrans
 RETRY_SECONDS = 600  # une idée sans matière (pas assez de photos datées...) n'est pas retentée tout de suite

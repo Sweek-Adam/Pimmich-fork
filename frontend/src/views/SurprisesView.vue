@@ -33,6 +33,7 @@ const groups: Group[] = [
       idea("window", "fa-cloud-sun", () => t("Fenêtre sur un paysage"), () => t("Le paysage suit l'heure, la saison et la météo du moment.")),
       idea("stars", "fa-star", () => t("Le ciel de ce soir"), () => t("Les étoiles et les constellations au-dessus de chez vous, seulement la nuit. Il faut la ville de la météo.")),
       idea("train", "fa-train", () => t("Petit train"), () => t("Un train miniature qui transporte vos photos.")),
+      idea("visualizer", "fa-music", () => t("La musique en images"), () => t("Des barres qui dansent autour d'une photo. Seulement avec une musique de fond du cadre, pas avec Spotify ni les radios.")),
     ] },
   { title: () => t("Photos qui se dévoilent"), icon: "fa-eye", show: true,
     intro: () => t("De temps en temps, une photo arrive d'une façon inattendue au lieu de la transition habituelle."),
@@ -49,6 +50,8 @@ const groups: Group[] = [
     intro: () => t("En continu, sur toutes les photos."),
     ideas: [
       idea("daylight", "fa-sun", () => t("Lumière du jour"), () => t("Des teintes un peu plus chaudes le soir, un peu plus fraîches le matin. L'heure du soleil vient de la ville de la météo.")),
+      idea("backdrop", "fa-wind", () => t("Fond flou qui bouge"), () => t("Autour des photos en hauteur, le fond flou dérive lentement. Sans effet quand le zoom lent est activé.")),
+      idea("pet", "fa-cat", () => t("Le chat du cadre"), () => t("Il pointe son nez en bas d'une photo sur trois environ, dort la nuit, et saute de joie dès qu'un invité envoie une réaction. Absent quand le zoom lent est activé.")),
     ] },
 ];
 

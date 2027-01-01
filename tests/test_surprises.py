@@ -167,7 +167,19 @@ def small_screen(monkeypatch):
     return lambda size: pygame.display.set_mode(size)
 
 
-@pytest.mark.parametrize("name", surprises.LIVE)
+@pytest.fixture
+def song(tmp_path, monkeypatch):
+    import shutil
+    import subprocess
+    from slideshow import live
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg absent")
+    path = tmp_path / "la.wav"
+    subprocess.run(["ffmpeg", "-v", "quiet", "-f", "lavfi", "-i", "sine=frequency=440:duration=8", str(path)], check=True)
+    monkeypatch.setitem(live.MUSIC, "path", str(path))
+
+
+@pytest.mark.parametrize("name", [n for n in surprises.LIVE if n != "visualizer"])
 @pytest.mark.parametrize("size", [(640, 360), (360, 640)])
 def test_live_scenes_play_and_only_report_what_changed(media, small_screen, name, size):
     import pygame
@@ -224,3 +236,97 @@ def test_stars_need_a_place(admin_client, monkeypatch):
     monkeypatch.setattr(r, "is_slideshow_running", lambda: True)
     monkeypatch.setattr(r.sky, "location", lambda config=None: None)
     assert admin_client.post("/api/surprises/show", json={"name": "stars"}, headers=H).status_code == 409
+
+
+def test_visualizer_follows_the_sound(media, small_screen, song, monkeypatch):
+    import numpy
+    from slideshow import live
+    screen = small_screen((640, 360))
+    scene = live.prepare("visualizer", media, 640, 360, random.Random(3), str, {})
+    edges = numpy.arange(2, 513, 10)
+    loudest = int(live._levels(scene["samples"], 2.0, edges).argmax())
+    assert edges[loudest] <= 440 / (live.MUSIC_RATE / live.WINDOW) + 1 and edges[loudest + 1] >= 440 / (live.MUSIC_RATE / live.WINDOW) - 1
+    assert live.play(scene, screen, 640, 360, lambda s, r: None, lambda: True, seconds=1) > 1
+    monkeypatch.setitem(live.MUSIC, "path", None)
+    assert live.prepare("visualizer", media, 640, 360, random.Random(3), str, {}) is None
+
+
+def test_visualizer_needs_a_background_music(admin_client, monkeypatch):
+    from web import routes_settings as r
+    monkeypatch.setattr(r, "is_slideshow_running", lambda: True)
+    monkeypatch.setattr(r, "load_config", lambda: {})
+    assert admin_client.post("/api/surprises/show", json={"name": "visualizer"}, headers=H).status_code == 409
+
+
+@pytest.fixture
+def portrait(tmp_path, small_screen):
+    """Photo en hauteur préparée : nette au milieu, fond flou de chaque côté ; un « habillage » blanc posé sur la bande."""
+    import piexif
+    import pygame
+    folder = tmp_path / "prepared" / "x"
+    folder.mkdir(parents=True)
+    image = Image.linear_gradient("L").resize((640, 360)).convert("RGB")
+    image.paste((200, 60, 60), (200, 0, 440, 360))
+    exif = piexif.dump({"Exif": {piexif.ExifIFD.UserComment: b"pimmich_bbox:200,0,240,360"}})
+    image.save(folder / "a.jpg", exif=exif)
+    image = Image.open(folder / "a.jpg").convert("RGB")
+    screen = small_screen((640, 360))
+    base = pygame.image.frombytes(image.tobytes(), image.size, "RGB")
+
+    def draw():
+        screen.blit(base, (0, 0))
+        pygame.draw.rect(screen, (255, 255, 255), (50, 40, 30, 20))
+    draw()
+    return str(folder / "a.jpg"), image, base, screen, draw
+
+
+def test_backdrop_moves_behind_the_clock_and_never_touches_the_photo(portrait):
+    import pygame
+    from slideshow.alive import Alive
+    path, image, base, screen, _draw = portrait
+    alive = Alive(path, base, image, {"surprise_pet": False}, now=1000.0)
+    assert [tuple(b["box"]) for b in alive.bands] == [(0, 0, 200, 360), (440, 0, 200, 360)]
+    before, moved = screen.copy(), 0
+    for i in range(1, 60):
+        rects, _wait = alive.step(screen, 1000 + i * 0.3)
+        assert all(r.right <= 200 or r.left >= 440 for r in rects)
+        moved += bool(rects)
+    assert moved > 20
+    assert screen.get_at((60, 50))[:3] == (255, 255, 255)
+    assert screen.get_at((320, 180)) == before.get_at((320, 180)) and screen.get_at((20, 200)) != before.get_at((20, 200))
+    assert Alive(path, base, image, {"surprise_backdrop": False, "surprise_pet": False}).step(screen)[0] == []
+
+
+def test_pet_jumps_for_a_heart_then_leaves_the_photo_intact(portrait, monkeypatch):
+    import pygame
+    from slideshow.alive import Alive
+    from utils import reactions
+    path, image, base, screen, _draw = portrait
+    event = {"photo": "ailleurs.jpg", "kind": "love", "at": 1003.0}
+    monkeypatch.setattr(reactions, "latest_event", lambda since: event if since < event["at"] <= clock_now[0] else None)
+    clock_now = [1000.0]
+    alive = Alive(path, base, image, {"surprise_backdrop": False}, now=1000.0)
+    alive.pet.update({"from": None, "until": 0.0})  # cette fois il ne venait pas de lui-même
+    before, poses = pygame.image.tobytes(screen, "RGB"), {}
+    for i in range(1, 130):
+        clock_now[0] = 1000 + i * 0.1
+        alive.step(screen, clock_now[0])
+        if alive.shown:
+            poses.setdefault(alive.shown[0], clock_now[0])
+    assert poses["happy"] >= 1003 and alive.shown is None
+    assert pygame.image.tobytes(screen, "RGB") == before
+    assert Alive(path, base, image, {"surprise_pet": False}).pet is None
+    assert not Alive("/x/message.jpg", base, image, {}).pet  # jamais sur un message
+
+
+def test_pet_never_covers_the_clock(portrait):
+    import pygame
+    from slideshow.alive import Alive
+    path, image, base, screen, _draw = portrait
+    alive = Alive(path, base, image, {"surprise_backdrop": False})
+    pygame.draw.rect(screen, (255, 255, 255), (20, 330, 60, 20))
+    alive.set_overlay(screen)
+    assert alive.pet["box"].x > 320
+    pygame.draw.rect(screen, (255, 255, 255), (560, 330, 60, 20))
+    alive.set_overlay(screen)
+    assert alive.pet["box"] is None and alive.step(screen)[0] == []

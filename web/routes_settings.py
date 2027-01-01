@@ -385,6 +385,8 @@ def surprise_show_api():
         return jsonify({"success": False, "message": _("Le diaporama est arrêté : allumez d'abord le cadre.")}), 409
     if name == "stars" and sky.location(load_config()) is None:
         return jsonify({"success": False, "message": _("Indiquez d'abord la ville de la météo : le ciel dépend de l'endroit.")}), 409
+    if name == "visualizer" and not load_config().get("background_music"):
+        return jsonify({"success": False, "message": _("Choisissez d'abord une musique de fond (page Son) : le visualiseur ne peut pas lire Spotify ni les radios.")}), 409
     surprises.ask(name)
     return jsonify({"success": True, "message": _("Elle arrive sur le cadre, d'ici une minute ou deux.")})
 

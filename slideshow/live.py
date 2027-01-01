@@ -660,8 +660,75 @@ def play_train(screen, scene, W, H, rng, seconds):
         yield [area.clip(sky_strip)] if area.clip(sky_strip).w else []
 
 
+# --- Visualiseur de musique ---
+
+MUSIC = {"path": None}  # musique de fond locale en cours (donnée par le diaporama) ; Spotify et les radios ne laissent pas lire le son
+MUSIC_RATE, WINDOW, BARS = 11025, 1024, 56
+
+
+def _levels(samples, position, edges):
+    """Force de chaque bande de fréquences (0 à 1) à `position` secondes."""
+    start = int(position * MUSIC_RATE) % max(1, len(samples) - WINDOW)
+    spectrum = np.abs(np.fft.rfft(samples[start:start + WINDOW].astype(np.float32) / 32768 * np.hanning(WINDOW)))
+    bands = np.array([spectrum[a:b].max() for a, b in zip(edges[:-1], edges[1:])])
+    return np.clip(np.log1p(bands * np.linspace(1, 3.5, len(bands))) / 4.2, 0, 1)
+
+
+def visualizer(media, W, H, rng, t, config):
+    import subprocess
+    if not MUSIC["path"]:
+        return None
+    photos = _photos(media, rng, 1, 900)
+    if not photos:
+        return None
+    sound = subprocess.run(["ffmpeg", "-v", "quiet", "-t", "900", "-i", str(MUSIC["path"]), "-ac", "1", "-ar", str(MUSIC_RATE), "-f", "s16le", "-"],
+                           capture_output=True, timeout=120).stdout
+    samples = np.frombuffer(sound[:len(sound) // 2 * 2], dtype=np.int16)
+    if len(samples) < MUSIC_RATE * 5:
+        return None
+    unit, image = min(W, H), photos[0][1]
+    background = soft_blur(base.cover(image, W, H).convert("RGB"), unit * 0.05)
+    background = _vignette(Image.blend(background, Image.new("RGB", (W, H), (6, 6, 16)), 0.66), 0.5).convert("RGBA")
+    size = int(unit * 0.44)
+    disc = base.cover(image, size, size).convert("RGBA")
+    disc.putalpha(_smooth((size, size), lambda d, s: d.ellipse([s, s, (size - 1) * s, (size - 1) * s], fill=(255, 255, 255, 255))).getchannel("A"))
+    ring = size + int(unit * 0.02)
+    background.alpha_composite(_smooth((ring, ring), lambda d, s: d.ellipse([0, 0, ring * s - 1, ring * s - 1], fill=(246, 246, 250, 255))), ((W - ring) // 2, (H - ring) // 2))
+    background.alpha_composite(disc, ((W - size) // 2, (H - size) // 2))
+    return {"background": background.convert("RGB"), "samples": samples, "music": MUSIC["path"], "radius": ring / 2 + unit * 0.012, "photos": [photos[0][0]]}
+
+
+def play_visualizer(screen, scene, W, H, rng, seconds):
+    import colorsys
+    unit, r0, samples = min(W, H), scene["radius"], scene["samples"]
+    background, reach = _surface(scene["background"]), unit * 0.22
+    edges = np.unique(np.geomspace(2, WINDOW // 2, BARS // 2 + 1).astype(int))
+    count = len(edges) - 1  # graves en bas, aigus en haut, symétrique
+    spokes = []
+    for i in range(2 * count):
+        k = i if i < count else 2 * count - 1 - i
+        angle = math.pi / 2 + (i + 0.5) * math.pi / count
+        color = tuple(int(c * 255) for c in colorsys.hsv_to_rgb((0.52 + 0.45 * k / count) % 1, 0.62, 1))
+        spokes.append((k, math.cos(angle), math.sin(angle), color))
+    half, width = int(r0 + reach) + 6, max(3, int(2 * math.pi * r0 / len(spokes) * 0.55))
+    area = pygame.Rect(W // 2 - half, H // 2 - half, 2 * half, 2 * half).clip(screen.get_rect())
+    shown, started, clock = np.zeros(count), time.time(), pygame.mixer.get_init()
+    while time.time() - started < seconds:
+        position = pygame.mixer.music.get_pos() / 1000 if clock else time.time() - started
+        if MUSIC["path"] != scene["music"] or position < 0:
+            return  # la musique a changé ou s'est arrêtée
+        shown = np.maximum(_levels(samples, position, edges), shown * 0.8)  # monte d'un coup, redescend en douceur
+        screen.blit(background, area, area)
+        for k, cos, sin, color in spokes:
+            r1 = r0 + reach * max(0.02, shown[k])
+            dx, dy = -sin * width / 2, cos * width / 2
+            x0, y0, x1, y1 = W / 2 + cos * r0, H / 2 + sin * r0, W / 2 + cos * r1, H / 2 + sin * r1
+            pygame.draw.polygon(screen, color, [(x0 - dx, y0 - dy), (x1 - dx, y1 - dy), (x1 + dx, y1 + dy), (x0 + dx, y0 + dy)])
+        yield [area]
+
+
 SCENES = {"aquarium": (aquarium, play_aquarium, 30), "fireplace": (fireplace, play_fireplace, 30), "window": (window, play_window, 25),
-          "stars": (stars, play_stars, 30), "train": (train, play_train, 24)}
+          "stars": (stars, play_stars, 30), "train": (train, play_train, 24), "visualizer": (visualizer, play_visualizer, 30)}
 
 
 def prepare(name, media, W, H, rng, t, config, asked=False):
