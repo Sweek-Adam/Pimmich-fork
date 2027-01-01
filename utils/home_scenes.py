@@ -198,8 +198,8 @@ def morning(media, W, H, rng, t, now=None):
         ImageDraw.Draw(sun).ellipse([W * 0.86 - r, H * 0.08 - r, W * 0.86 + r, H * 0.08 + r], fill=(255, 244, 200, 26 + 26 * (5 - k)))
     canvas.alpha_composite(sun)
     d = ImageDraw.Draw(canvas)
-    _center(d, t(N_("Bonjour !")), TITLE, unit * 0.13, (W * 0.05, H * 0.1), (255, 255, 255), W * 0.6, anchor="lm")
-    _center(d, f"{t(WEEKDAYS[today.weekday()])} {_long_date(today, t)}".capitalize(), BOLD, unit * 0.04, (W * 0.05, H * (0.205 if W > H else 0.165)), (70, 50, 60), W * 0.8, anchor="lm")
+    _center(d, t(N_("Bonjour !")), TITLE, unit * 0.11, (W * 0.05, H * 0.125), (255, 255, 255), W * 0.6, anchor="lm")
+    _center(d, f"{t(WEEKDAYS[today.weekday()])} {_long_date(today, t)}".capitalize(), BOLD, unit * 0.04, (W * 0.05, H * (0.215 if W > H else 0.17)), (70, 50, 60), W * 0.8, anchor="lm")
     ink, top, gap = (48, 52, 74), H * (0.28 if W > H else 0.21), unit * 0.03
     white = (255, 255, 255, 222)
     left, right, bottom = W * 0.05, W * 0.95, H * 0.95
@@ -235,7 +235,7 @@ def morning(media, W, H, rng, t, now=None):
         d = _soft_panel(canvas, [left, top, right, top + h], white, unit * 0.035)
         head = min(unit * 0.045, h * 0.2)
         _center(d, title, TITLE, head, (left + unit * 0.035, top + head * 1.05), (214, 96, 60), (right - left) * 0.8, anchor="lm")
-        line = (h - head * 2) / len(lines)
+        line = min((h - head * 2) / len(lines), unit * 0.12)
         for i, text in enumerate(lines):
             size = min(unit * 0.042, line * 0.62)
             paragraph(d, text, PLAIN, size, (left + unit * 0.035, top + head * 1.8 + i * line, right - left - unit * 0.07, line * 0.96), ink, 1.15, anchor="lm")
