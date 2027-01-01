@@ -100,12 +100,16 @@ def undo_last(who=""):
 
 # --- Ce qui a été affiché (écrit par le diaporama, en mémoire vive) ---
 
-def displayed(path):
+def displayed(path, photos=()):
+    """Note un affichage ; `photos` : celles réunies dans une composition (comptées une par une, voir utils/stats.py)."""
     try:
         items = json.loads(DISPLAYED.read_text())
     except (OSError, ValueError):
         items = []
-    items = (items + [{"path": str(path), "at": int(time.time())}])[-MAX_DISPLAYED:]
+    entry = {"path": str(path), "at": int(time.time())}
+    if photos:
+        entry["photos"] = [str(p) for p in photos]
+    items = (items + [entry])[-MAX_DISPLAYED:]
     try:
         DISPLAYED.write_text(json.dumps(items))
     except OSError:

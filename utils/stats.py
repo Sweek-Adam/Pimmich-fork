@@ -1,7 +1,7 @@
 """
 Statistiques des photos : les plus vues, les plus aimées, la répartition par source, les affichages par jour.
-Les affichages notés en mémoire vive par le diaporama sont additionnés ici toutes les 30 minutes
-(une écriture sur la carte SD par demi-heure, au lieu d'une par photo).
+Les affichages notés en mémoire vive par le diaporama sont additionnés ici toutes les 10 minutes
+(une écriture sur la carte SD toutes les 10 minutes, au lieu d'une par photo).
 """
 import json
 import time
@@ -50,14 +50,14 @@ def _add_fresh(data):
     """Ajoute à `data` les affichages encore en mémoire vive ; renvoie leur nombre."""
     fresh = [e for e in reversed(history.recently_displayed(history.MAX_DISPLAYED)) if e.get("at", 0) > data["until"]]
     for entry in fresh:
-        path = str(entry["path"])
-        if not path.startswith("prepared/") or "/messages/" in path:
-            continue
-        rel = image_of(path[len("prepared/"):])
-        data["photos"][rel] = data["photos"].get(rel, 0) + 1
-        data["last"][rel] = int(entry["at"])
-        day = datetime.fromtimestamp(entry["at"]).date().isoformat()
-        data["days"][day] = data["days"].get(day, 0) + 1
+        for path in entry.get("photos") or [str(entry["path"])]:  # composition : chacune de ses photos
+            if not path.startswith("prepared/") or "/messages/" in path:
+                continue
+            rel = image_of(path[len("prepared/"):])
+            data["photos"][rel] = data["photos"].get(rel, 0) + 1
+            data["last"][rel] = int(entry["at"])
+            day = datetime.fromtimestamp(entry["at"]).date().isoformat()
+            data["days"][day] = data["days"].get(day, 0) + 1
     if fresh:
         data["until"] = max(e["at"] for e in fresh)
     return len(fresh)
@@ -140,23 +140,3 @@ def summary(days=14):
     by_source = sources()
     return {"top": top, "per_day": per_day, "sources": by_source, "total_views": sum(data["photos"].values()),
             "viewed": len([p for p in data["photos"] if existing(p)]), "updated": data.get("until") or None}
-
-
-def forgotten_extra(relative_paths, boost=2, counts=None):
-    """Photos oubliées : passages en plus dans la liste du diaporama ({chemin relatif: n}). Une photo jamais montrée
-    reçoit `boost` passages de plus, une photo parmi le quart le moins vu en reçoit un ; les autres rien."""
-    if boost <= 0:
-        return {}
-    counts = counts if counts is not None else _load().get("photos", {})
-    views = {rel: counts.get(rel, 0) for rel in relative_paths}
-    if not views:
-        return {}
-    ordered = sorted(views.values())
-    quarter = ordered[len(ordered) // 4]
-    extra = {}
-    for rel, seen in views.items():
-        if seen == 0:
-            extra[rel] = boost
-        elif seen <= quarter and quarter < ordered[-1]:
-            extra[rel] = max(1, boost // 2)
-    return extra

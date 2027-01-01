@@ -1196,10 +1196,11 @@ def music_schedule_worker():
 
 
 def stats_worker():
-    """Additionne les photos affichées (notées en mémoire vive) toutes les 30 minutes."""
+    """Additionne les photos affichées (notées en mémoire vive) toutes les 10 minutes : après une coupure de courant,
+    le diaporama sait encore lesquelles viennent de passer."""
     from utils import stats
     while True:
-        time.sleep(1800)
+        time.sleep(600)
         try:
             stats.collect()
         except Exception as e:

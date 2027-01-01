@@ -192,9 +192,9 @@ The frame shows the game and its rules next to a QR code, and everyone answers o
 
 **A:** Yes: a reduced copy (1024 pixels) of each photo is sent to Anthropic to be described, with your API key (about 0.7 cents per photo). That's why it's off by default. The "Immich" option sends no photo out of the house. The key is never sent back to the browser.
 
-**Q: What are "forgotten photos" and video excerpts?**
+**Q: In what order are photos shown, and what are video excerpts?**
 
-**A:** The frame counts how often each photo is shown: those never or rarely shown come back more often. For videos longer than a minute, it only shows the liveliest part (20 s by default). Both are set in `Screen > Display`.
+**A:** The frame starts with the photos shown longest ago (never shown first), even after a restart, so a photo does not come back until the others have been shown. Favourites and recent photos can come back more often if you give them a boost. For videos longer than a minute, it only shows the liveliest part (20 s by default). The boosts and the excerpts are set in `Screen > Display`.
 
 ---
 

@@ -56,7 +56,7 @@ On top of everything the original Pimmich offers, this fork adds in particular (
 
 #### 🖼️ Display
 - Layouts (mosaic, wall, magazine…) prepared ahead of time, family layouts (birthdays with name and age, holidays…).
-- **Ken Burns** effect (slow zoom towards faces), **forgotten photos** brought back, **excerpts** of long videos (the liveliest part).
+- **Ken Burns** effect (slow zoom towards faces), **photos shown longest ago** come first, **excerpts** of long videos (the liveliest part).
 - Customisable clock, animated weather, sun and moon, quote of the day, family calendar, countdowns.
 - "On this day", "This week" and **"Your week on the frame"** slides (Sunday evening).
 - Evening dimming, night clock, transitions synced to the music, seasonal moods.

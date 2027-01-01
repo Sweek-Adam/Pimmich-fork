@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 32, date: "2027-01-01", icon: "fa-random", title: () => t("Moins de photos déjà vues"),
+    text: () => t("Le cadre montre d'abord les photos vues il y a le plus longtemps, même après un redémarrage, et change l'ordre à chaque tour. Les photos réunies dans une composition sont maintenant comptées aussi."), route: "/bibliotheque" },
   { id: 31, date: "2026-12-31", icon: "fa-bolt", title: () => t("Forcer l'affichage"),
     text: () => t("Sur l'accueil : un bouton garde le cadre allumé en dehors des heures, jusqu'au prochain allumage. Et une case dans Affichage permet de ne plus suivre les heures du tout."), route: "/affichage" },
   { id: 30, date: "2026-12-31", icon: "fa-eye", title: () => t("Combien de fois chaque image a été affichée"),

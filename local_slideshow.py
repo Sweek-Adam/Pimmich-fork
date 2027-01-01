@@ -1042,23 +1042,11 @@ def build_playlist(media_list, config, favorites):
     anniversary_boost_enabled = config.get("anniversary_boost_enabled", False)
     anniversary_boost_factor = int(config.get("anniversary_boost_factor", 2))
 
-    # Photos oubliées (jamais ou rarement montrées) : quelques passages de plus
-    forgotten = {}
-    if config.get("forgotten_boost_enabled", True):
-        try:
-            from utils import stats
-            relatives = [re.sub(r'(_polaroid|_postcard)\.jpg$', '.jpg', str(Path(p).relative_to(PREPARED_BASE_DIR))) for p in media_list]
-            forgotten = stats.forgotten_extra(relatives, int(config.get("forgotten_boost_factor", 2)))
-        except (ValueError, OSError) as e:
-            logger.debug(f"Photos oubliées : {e}")
-
     playlist = []
     for media_path in media_list:
         playlist.append(media_path)
         relative_path = str(Path(media_path).relative_to(PREPARED_BASE_DIR))
         normalized_relative_path = re.sub(r'(_polaroid|_postcard)\.jpg$', '.jpg', relative_path)
-        for _ in range(forgotten.get(normalized_relative_path, 0)):
-            playlist.append(media_path)
 
         if telegram_boost_enabled and 'telegram' in media_path:
             match = re.search(r'telegram_(\d+)_', Path(media_path).name)
@@ -1094,6 +1082,18 @@ def build_playlist(media_list, config, favorites):
                     except Exception as e:
                         logger.debug(f"Erreur lors de la lecture de la date pour le boost anniversaire: {e}")
     return playlist
+
+
+def arrange_playlist(playlist):
+    """Les photos vues il y a le plus longtemps d'abord (voir utils/rotation.py)."""
+    from utils import rotation, stats
+    try:
+        last = stats.per_image()["last"]
+    except Exception as e:
+        logger.warning(f"[Diaporama] Derniers affichages illisibles, ordre au hasard : {e}")
+        last = {}
+    return rotation.arrange(playlist, lambda p: last.get(stats.image_of(str(Path(p).relative_to(PREPARED_BASE_DIR))), 0),
+                            layout_engine.is_message)
 
 try:
     import RPi.GPIO as GPIO
@@ -3330,7 +3330,7 @@ def start_slideshow():
                 else:
                     prepare_memories(config, SCREEN_WIDTH, SCREEN_HEIGHT)
                     playlist = build_playlist(all_media, config, favorites)
-                random.shuffle(playlist)
+                playlist = arrange_playlist(playlist)
 
                 # Médias tout juste publiés (nouveaux messages) : affichés en premier, le plus récent d'abord
                 playlist = apply_priority(playlist, all_media, pop_priority())
@@ -3547,7 +3547,9 @@ def start_slideshow():
                         f.write(str(relative_path))
                     try:
                         from utils import history
-                        history.displayed(Path(CURRENT_PHOTO_FILE).read_text().strip())  # en mémoire vive : pas d'écriture SD
+                        shown = [playlist[(playlist_index + k) % len(playlist)] for k in range(composition_used)] if composition_path else []
+                        history.displayed(Path(CURRENT_PHOTO_FILE).read_text().strip(),
+                                          [str(Path(p).relative_to(Path(BASE_DIR) / 'static')) for p in shown])  # en mémoire vive : pas d'écriture SD
                     except Exception:
                         pass
                 except Exception as e:
@@ -3643,7 +3645,12 @@ def start_slideshow():
                     playlist_index += 1
 
                 # Gérer le bouclage de la playlist
-                if playlist_index >= len(playlist): playlist_index %= len(playlist)  # une composition peut dépasser la fin
+                if playlist_index >= len(playlist):
+                    from utils import rotation
+                    if not is_custom_run and len(playlist) >= rotation.MIN_REBUILD:
+                        logger.info("🔄 Toutes les photos sont passées : nouvel ordre pour le tour suivant")
+                        break
+                    playlist_index %= len(playlist)  # une composition peut dépasser la fin
                 if playlist_index < 0: playlist_index = len(playlist) - 1
 
             # --- Logique de fin de playlist personnalisée ---
