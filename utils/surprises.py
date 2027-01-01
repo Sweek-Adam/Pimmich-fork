@@ -19,9 +19,11 @@ from utils.platform_info import tmp_path
 logger = logging.getLogger("pimmich.slideshow")
 
 SCREENS = ("museum", "colors", "season", "newspaper", "movie", "mosaic")  # écrans composés (utils/surprise_scenes.py)
+LIVE = ("aquarium", "fireplace", "window", "stars", "train")  # scènes animées (slideshow/live.py)
+TURNS = SCREENS + LIVE  # chacun son tour, entre deux photos
 REVEALS = ("puzzle", "polaroid", "scratch", "painting", "recolor")  # photo qui se dévoile (slideshow/reveals.py)
 AMBIENT = ("daylight",)  # en continu
-ALL = SCREENS + REVEALS + AMBIENT
+ALL = TURNS + REVEALS + AMBIENT
 MIN_SLIDES = 5  # au moins autant de diapositives ordinaires entre deux écrans
 RETRY_SECONDS = 600  # une idée sans matière (pas assez de photos datées...) n'est pas retentée tout de suite
 
@@ -55,6 +57,7 @@ _media = []  # photos affichables du tour en cours
 _state = {"ready": None, "thread": None, "shown_at": None, "slides": 0, "slot": 0, "asked": None}
 _last = {}  # {idée: heure du dernier passage (ou du dernier essai sans matière)}
 _reveal = {"count": 0, "last": None}
+_scenes = {}  # {image affichée: scène animée à jouer ensuite}
 _photos = {}  # {image affichée: photos qu'elle contient}, pour les compter
 
 
@@ -66,8 +69,13 @@ def photos_of(path):
     return _photos.get(str(path), [])
 
 
+def take_scene(path):
+    """Scène animée à jouer pour cette image, sinon None (libérée aussitôt : elle prend de la mémoire)."""
+    return _scenes.pop(str(path), None)
+
+
 def _next(config, now):
-    names = [n for n in SCREENS if enabled(config, n) and now - _last.get(n, 0) > RETRY_SECONDS]
+    names = [n for n in TURNS if enabled(config, n) and now - _last.get(n, 0) > RETRY_SECONDS]
     random.shuffle(names)  # départage celles jamais passées
     return sorted(names, key=lambda n: _last.get(n, 0))
 
@@ -79,7 +87,13 @@ def _prepare(config, width, height, translate, asked=None):
         for name in [asked] if asked else _next(config, time.time()):
             try:
                 started = time.time()
-                result = surprise_scenes.render(name, media, width, height, random.Random(), translate)
+                scene = None
+                if name in LIVE:
+                    from slideshow import live
+                    scene = live.prepare(name, media, width, height, random.Random(), translate, config, asked=bool(asked))
+                    result = scene and (scene["first"], scene["photos"])
+                else:
+                    result = surprise_scenes.render(name, media, width, height, random.Random(), translate)
                 _last[name] = time.time()
                 if result is None:
                     continue
@@ -89,6 +103,9 @@ def _prepare(config, width, height, translate, asked=None):
                 path = compositions.OUTPUT_DIR / f"surprise_{_state['slot']}.jpg"
                 image.convert("RGB").save(path, "JPEG", quality=90)
                 _photos[str(path)] = [str(p) for p in photos]
+                _scenes.clear()
+                if scene:
+                    _scenes[str(path)] = scene
                 _state["ready"] = (name, str(path))
                 logger.info(f"[Surprises] « {name} » prête en {time.time() - started:.1f}s")
                 return
@@ -106,7 +123,7 @@ def pop(config, width, height, translate=lambda text: text, now=None):
     every = max(1, int(config.get("surprises_every_minutes", 20))) * 60
     if _state["shown_at"] is None:
         _state["shown_at"] = now - every * 0.75  # premier écran assez vite après le démarrage
-    asked = _asked(SCREENS)
+    asked = _asked(TURNS)
     if asked:
         _state.update(asked=asked, ready=None)
         if _state["thread"] and _state["thread"].is_alive():
@@ -120,6 +137,7 @@ def pop(config, width, height, translate=lambda text: text, now=None):
             return path
         if not enabled(config, name) or not os.path.exists(path):  # désactivée entre-temps
             _state["ready"] = None
+            _scenes.pop(path, None)
         elif now - _state["shown_at"] >= every and _state["slides"] > MIN_SLIDES:
             _state.update(ready=None, shown_at=now, slides=0)
             return path

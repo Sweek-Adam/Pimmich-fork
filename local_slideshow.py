@@ -1043,6 +1043,22 @@ def reveal_photo(screen, photo_path, config, width, height):
         return None
 
 
+def play_scene(screen, scene, width, height):
+    """Ambiance animée (aquarium, feu de cheminée...) ; s'arrête dès qu'on demande autre chose."""
+    from slideshow import live
+
+    def keep_going():
+        handle_slideshow_events(width)
+        return not (next_photo_requested or previous_photo_requested or paused or NEW_POSTCARD_FLAG.exists())
+    try:
+        fps = live.play(scene, screen, width, height, show_regions, keep_going)
+        logger.info(f"[Surprises] « {scene['name']} » : {fps:.0f} images/s")
+        return not paused  # en pause : l'image reste affichée
+    except Exception as e:
+        logger.warning(f"[Surprises] « {scene['name']} » impossible : {e}")
+        return False
+
+
 def refresh_photo_index(config=None):
     """Met l'index des photos à jour en arrière-plan (dates, GPS) : « Ce jour-là », carte, légendes..."""
     def work():
@@ -3663,7 +3679,10 @@ def start_slideshow():
                         if rhythm:  # musique de fond : la photo reste un nombre entier de mesures
                             from utils import beat
                             slide_config = dict(slide_config, display_duration=beat.snap_duration(rhythm, float(slide_config.get("display_duration", 10))))
-                        display_photo_with_pan_zoom(screen, current_pil_image, SCREEN_WIDTH, SCREEN_HEIGHT, slide_config, main_font_loaded, photo_path)
+                        from utils import surprises
+                        scene = surprises.take_scene(composition_path) if composition_path else None
+                        if not (scene and play_scene(screen, scene, SCREEN_WIDTH, SCREEN_HEIGHT)):
+                            display_photo_with_pan_zoom(screen, current_pil_image, SCREEN_WIDTH, SCREEN_HEIGHT, slide_config, main_font_loaded, photo_path)
                         previous_photo_surface = screen.copy()
                     else:
                         logger.info(f"🖼️ Skipping photo {photo_path} due to loading error.")

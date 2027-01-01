@@ -184,13 +184,23 @@ def update_index(read=None, save_every=40):
     return len(todo)
 
 
+def _step_aside():
+    """Dans le processus lancé : priorité basse, et premier arrêté si la mémoire manque (jamais le diaporama)."""
+    os.nice(15)
+    try:
+        with open("/proc/self/oom_score_adj", "w") as f:
+            f.write("800")
+    except OSError:
+        pass
+
+
 def start_index():
     """Lance la lecture des visages à part, si elle n'est pas déjà en cours ; False si rien à lancer."""
     with _lock:
         if running() or not installed():
             return False
         _process[0] = subprocess.Popen([sys.executable, "-m", "utils.family"], cwd=BASE_DIR,
-                                       preexec_fn=(lambda: os.nice(15)) if os.name == "posix" else None,
+                                       preexec_fn=_step_aside if os.name == "posix" else None,
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return True
 

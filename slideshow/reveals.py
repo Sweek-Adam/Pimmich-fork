@@ -255,6 +255,22 @@ EFFECTS = {"puzzle": (puzzle, 7), "polaroid": (polaroid, 7), "scratch": (scratch
 MAX_FPS = 24
 
 
+def run(steps, show_regions, keep_going, max_fps):
+    """Joue un générateur d'étapes jusqu'au bout, ou jusqu'à ce que `keep_going()` refuse ; images par seconde."""
+    frames, started = 0, time.time()
+    for rects in steps:
+        begin = time.time()
+        if rects is None:
+            pygame.display.flip()
+        else:
+            show_regions(pygame.display.get_surface(), rects)
+        frames += 1
+        if not keep_going():
+            break
+        time.sleep(max(0.0, 1 / max_fps - (time.time() - begin)))
+    return frames / max(0.1, time.time() - started)
+
+
 def play(name, screen, image, W, H, show_regions, keep_going, rng=None, original=None):
     """
     Joue l'effet ; renvoie (image finale, images par seconde). `keep_going()` est appelée à chaque étape et arrête
@@ -266,15 +282,4 @@ def play(name, screen, image, W, H, show_regions, keep_going, rng=None, original
     if name == "polaroid":
         source = polaroid_image(original or image, W, H, rng)
         final = source[0]
-    frames, started = 0, time.time()
-    for rects in effect(screen, source, W, H, rng, seconds):
-        begin = time.time()
-        if rects is None:
-            pygame.display.flip()
-        else:
-            show_regions(screen, rects)
-        frames += 1
-        if not keep_going():
-            break
-        time.sleep(max(0.0, 1 / MAX_FPS - (time.time() - begin)))
-    return final, frames / max(0.1, time.time() - started)
+    return final, run(effect(screen, source, W, H, rng, seconds), show_regions, keep_going, MAX_FPS)

@@ -9,7 +9,7 @@ import copy
 from web.core import *  # noqa: F401,F403 (application, constantes et utilitaires partagés)
 from web.core import _
 from web.routes_config import schedule_slideshow_restart
-from utils import surprises
+from utils import sky, surprises
 
 TIME = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 URL = re.compile(r"^https?://[^\s\x00-\x1f]+$")
@@ -379,10 +379,12 @@ def settings_save_api():
 def surprise_show_api():
     """Montre une surprise sur le cadre dès que possible, pour l'essayer (même si elle est désactivée)."""
     name = (request.get_json(silent=True) or {}).get("name")
-    if name not in surprises.SCREENS + surprises.REVEALS:
+    if name not in surprises.TURNS + surprises.REVEALS:
         return jsonify({"success": False, "message": _("Surprise inconnue.")}), 400
     if not is_slideshow_running():
         return jsonify({"success": False, "message": _("Le diaporama est arrêté : allumez d'abord le cadre.")}), 409
+    if name == "stars" and sky.location(load_config()) is None:
+        return jsonify({"success": False, "message": _("Indiquez d'abord la ville de la météo : le ciel dépend de l'endroit.")}), 409
     surprises.ask(name)
     return jsonify({"success": True, "message": _("Elle arrive sur le cadre, d'ici une minute ou deux.")})
 

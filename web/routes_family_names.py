@@ -50,7 +50,7 @@ def family_names_install_api():
         finally:
             family.INSTALL["running"] = False
     threading.Thread(target=work, daemon=True, name="family-install").start()
-    return jsonify({"success": True, "message": _("Téléchargement (37 Mo), puis lecture des visages : comptez une dizaine de minutes.")})
+    return jsonify({"success": True, "message": _("Téléchargement (37 Mo), puis lecture des visages : comptez environ 25 minutes pour 400 photos sur un Raspberry Pi 3.")})
 
 
 @app.route('/api/family_names/index', methods=['POST'])

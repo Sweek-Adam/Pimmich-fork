@@ -11,6 +11,7 @@ from utils import photo_index, surprise_scenes, surprises
 
 ROOT = Path(__file__).resolve().parent.parent
 H = {"Sec-Fetch-Site": "same-origin"}
+NO_LIVE = {f"surprise_{n}": False for n in surprises.LIVE}
 
 
 @pytest.fixture
@@ -35,6 +36,7 @@ def fresh(monkeypatch, tmp_path):
     surprises._media.clear(), surprises._last.clear(), surprises._photos.clear()
     surprises._state.update(ready=None, thread=None, shown_at=None, slides=0, slot=0, asked=None)
     surprises._reveal.update(count=0, last=None)
+    surprises._scenes.clear()
 
 
 def test_every_idea_has_a_setting_and_a_switch():
@@ -44,7 +46,8 @@ def test_every_idea_has_a_setting_and_a_switch():
         assert SETTINGS[f"surprise_{name}"] == ("bool", None, True)
         assert f'idea("{name}"' in view
     assert set(re.findall(r'idea\("(\w+)"', view)) == set(surprises.ALL)
-    assert set(surprise_scenes.SCENES) == set(surprises.SCREENS)
+    from slideshow import live
+    assert set(surprise_scenes.SCENES) == set(surprises.SCREENS) and set(live.SCENES) == set(surprises.LIVE)
 
 
 @pytest.mark.parametrize("name", surprises.SCREENS)
@@ -73,7 +76,7 @@ def test_one_rhythm_for_all_and_each_in_turn(media, monkeypatch):
     names = []
     real = surprise_scenes.render
     monkeypatch.setattr(surprise_scenes, "render", lambda name, *a: names.append(name) or real(name, *a))
-    shown = _run({"surprises_every_minutes": 20}, media, 130)
+    shown = _run(dict(NO_LIVE, surprises_every_minutes=20), media, 130)
     assert 6 <= len(shown) <= 7 and all(b[0] - a[0] >= 1200 for a, b in zip(shown, shown[1:]))
     assert set(names[:6]) == set(surprises.SCREENS)
     assert surprises.photos_of(shown[-1][1])
@@ -82,9 +85,9 @@ def test_one_rhythm_for_all_and_each_in_turn(media, monkeypatch):
 def test_disabled_ideas_prepare_nothing(media, monkeypatch):
     names = []
     monkeypatch.setattr(surprise_scenes, "render", lambda name, *a: names.append(name))
-    assert not _run(dict({f"surprise_{n}": False for n in surprises.SCREENS}), media, 120) and not names
+    assert not _run(dict({f"surprise_{n}": False for n in surprises.TURNS}), media, 120) and not names
     assert not _run({"surprises_enabled": False}, media, 120) and not names
-    _run(dict({f"surprise_{n}": n == "movie" for n in surprises.SCREENS}), media, 60)
+    _run(dict({f"surprise_{n}": n == "movie" for n in surprises.TURNS}), media, 60)
     assert set(names) == {"movie"}
     off = {f"surprise_{n}": False for n in surprises.REVEALS}
     assert all(surprises.pick_reveal(off, "a.jpg") is None for _ in range(50))
@@ -152,3 +155,72 @@ def test_show_api(admin_client, monkeypatch):
     monkeypatch.setattr(r, "is_slideshow_running", lambda: True)
     assert admin_client.post("/api/surprises/show", json={"name": "movie"}, headers=H).get_json()["success"]
     assert surprises.REQUEST.exists()
+
+
+@pytest.fixture
+def small_screen(monkeypatch):
+    monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
+    import pygame
+    from utils import sky
+    monkeypatch.setattr(sky, "location", lambda config=None: (50.63, 3.06))
+    pygame.display.init()
+    return lambda size: pygame.display.set_mode(size)
+
+
+@pytest.mark.parametrize("name", surprises.LIVE)
+@pytest.mark.parametrize("size", [(640, 360), (360, 640)])
+def test_live_scenes_play_and_only_report_what_changed(media, small_screen, name, size):
+    import pygame
+    from slideshow import live
+    screen = small_screen(size)
+    scene = live.prepare(name, media, *size, random.Random(3), lambda text: text, {}, asked=True)
+    assert scene["first"].size == size and set(scene["photos"]) <= set(media)
+    copy = pygame.Surface(size)  # ce que l'écran montre si on n'envoie que les zones annoncées
+    started = []
+
+    def show(surface, rects):
+        if not started:
+            copy.blit(pygame.image.frombytes(scene["first"].convert("RGB").tobytes(), size, "RGB"), (0, 0))
+        started.append(1)
+        for rect in rects:
+            assert surface.get_rect().contains(rect)
+            copy.blit(surface, rect, rect)
+    assert live.play(scene, screen, *size, show, lambda: len(started) < 12, random.Random(1), seconds=4) > 1
+    a, b = (Image.frombytes("RGB", size, pygame.image.tobytes(s, "RGB")) for s in (screen, copy))
+    from PIL import ImageChops
+    assert max(high for _low, high in ImageChops.difference(a, b).getextrema()) <= 8
+
+
+def test_stars_only_at_night_but_shown_when_asked(media, small_screen):
+    from slideshow import live
+    noon, night = datetime(2027, 1, 1, 12), datetime(2027, 1, 1, 22)
+    assert live.stars(media, 320, 180, random.Random(1), str, {}, now=noon) is None
+    assert live.stars(media, 320, 180, random.Random(1), str, {}, now=noon, asked=True)
+    assert live.stars(media, 320, 180, random.Random(1), str, {}, now=night)
+
+
+def test_star_positions():
+    from datetime import timezone
+    from utils import star_map
+    # Étoile polaire : à la hauteur de la latitude, plein nord, à toute heure
+    for hour in (0, 7, 15):
+        azimuth, altitude = star_map.horizontal(37.95, 89.26, 50.63, star_map.sidereal(datetime(2027, 1, 1, hour, tzinfo=timezone.utc), 3.06))
+        assert abs(altitude - 50.63) < 1 and min(azimuth, 360 - azimuth) < 2
+    # Sirius passe au sud vers 0 h (heure solaire) au Nouvel An, à 90 - 50,63 - 16,7 = 22,7 degrés
+    azimuth, altitude = star_map.horizontal(101.29, -16.72, 50.63, star_map.sidereal(datetime(2027, 1, 1, 23, 50, tzinfo=timezone.utc), 3.06))
+    assert abs(azimuth - 180) < 4 and abs(altitude - 22.7) < 0.5
+
+
+def test_live_scene_goes_through_the_common_rhythm(media, small_screen):
+    surprises.set_media(media)
+    surprises.ask("train")
+    path = surprises.pop({"surprise_train": False}, 320, 180)
+    assert path and surprises.take_scene(path)["name"] == "train"
+    assert surprises.take_scene(path) is None and surprises.photos_of(path)
+
+
+def test_stars_need_a_place(admin_client, monkeypatch):
+    from web import routes_settings as r
+    monkeypatch.setattr(r, "is_slideshow_running", lambda: True)
+    monkeypatch.setattr(r.sky, "location", lambda config=None: None)
+    assert admin_client.post("/api/surprises/show", json={"name": "stars"}, headers=H).status_code == 409
