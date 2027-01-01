@@ -18,7 +18,8 @@ from PIL import Image, ImageChops, ImageDraw
 from utils import surprises
 
 DRIFT = 1.16  # agrandissement du fond flou : la marge dans laquelle il dérive
-PERIOD = 26.0  # secondes pour un aller-retour
+PERIOD = 60.0  # secondes pour un aller-retour
+BAND_FPS = 5  # assez pour un flou qui glisse de quelques points par seconde, et léger pour un Raspberry Pi 3
 FADE = 1.5
 PET_CHANCE = 0.3  # une photo sur trois environ
 
@@ -110,7 +111,7 @@ class Alive:
     def __init__(self, path, base_surface, pil_image, config, rng=None, now=None):
         self.base, self.size, self.rng = base_surface, base_surface.get_size(), rng or random.Random()
         self.started = now or time.time()
-        self.bands, self.patches = [], None
+        self.bands, self.patches, self.bands_due = [], None, 0.0
         self.pet, self.under, self.shown = None, None, None
         W, H = self.size
         prepared = "prepared" in Path(str(path or "")).parts  # pas sur les messages ni les écrans composés
@@ -135,7 +136,7 @@ class Alive:
 
     def set_overlay(self, screen):
         """À appeler quand l'écran vient d'être redessiné : retient l'habillage posé sur les bandes (heure, légende...)."""
-        self.under, self.shown, self.patches = None, None, []
+        self.under, self.shown, self.patches, self.bands_due = None, None, [], 0.0
         for band in self.bands:
             band["at"] = None
             drawn, plain = (Image.frombytes("RGB", band["box"].size, pygame.image.tobytes(s.subsurface(band["box"]), "RGB")) for s in (screen, self.base))
@@ -165,8 +166,10 @@ class Alive:
         now = now or time.time()
         if self.patches is None:
             self.set_overlay(screen)
-        moves = [(b, p, self._offset(b, now)) for b, p in zip(self.bands, self.patches)]
-        moves = [m for m in moves if m[2] != m[0]["at"]]
+        moves = []
+        if now >= self.bands_due:
+            moves = [(b, p, at) for b, p in zip(self.bands, self.patches) if (at := self._offset(b, now)) != b["at"]]
+            self.bands_due = now + 1 / BAND_FPS
         frame = self._pet_frame(now)
         if not moves and frame == self.shown:
             return [], 0.1
