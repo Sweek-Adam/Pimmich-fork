@@ -112,7 +112,7 @@ def pop(config, width, height, translate=lambda text: text, now=None):
         if _state["thread"] and _state["thread"].is_alive():
             _state["thread"].join(60)
         _prepare(config, width, height, translate, asked)
-        _state["thread"].join(45)  # l'écran garde la photo en cours pendant ce temps
+        _state["thread"].join(10)  # plus long (mosaïque) : le diaporama continue, elle passera dès qu'elle est prête
     if _state["ready"]:
         name, path = _state["ready"]
         if name == _state["asked"] and os.path.exists(path):
