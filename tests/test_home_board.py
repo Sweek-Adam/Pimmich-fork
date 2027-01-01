@@ -102,3 +102,18 @@ def test_no_line_starts_with_a_question_mark():
 def test_morning_slot():
     at = lambda hour: datetime(2026, 7, 16, hour).timestamp()  # noqa: E731
     assert surprises.due("morning", at(7), {}) and not surprises.due("morning", at(11), {}) and not surprises.due("morning", at(7), {"morning": at(7) - 600})
+
+
+def test_show_button_says_what_is_missing(admin_client, monkeypatch):
+    from web import routes_settings as r
+    asked = []
+    monkeypatch.setattr(r, "is_slideshow_running", lambda: True)
+    monkeypatch.setattr(r, "load_config", lambda: {})
+    monkeypatch.setattr(r.surprises, "ask", asked.append)
+
+    def show(name):
+        return admin_client.post("/api/surprises/show", json={"name": name}, headers=H)
+    for name in ("growing", "firsts", "tree", "kidwords", "capsule", "menu", "whoshome", "sleeps"):
+        assert show(name).status_code == 409 and show(name).get_json()["message"], name
+    home_board.add_word("Encore !")
+    assert show("kidwords").status_code == 200 and show("museum").status_code == 200 and asked == ["kidwords", "museum"]

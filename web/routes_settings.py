@@ -374,6 +374,27 @@ def settings_save_api():
     return jsonify({"success": True, "message": _("Enregistré"), "values": current_values(config)})
 
 
+def _surprise_missing(name, config):
+    """Ce qu'il faut remplir avant de pouvoir montrer cet écran, ou None."""
+    from datetime import date
+    from utils import family, home_board, home_scenes, story_scenes
+    if name in ("growing", "firsts") and not family.people():
+        return _("Donnez d'abord des prénoms aux visages (page Prénoms).")
+    if name == "tree" and not story_scenes.generations(family.people()):
+        return _("Indiquez d'abord qui sont les parents de qui (page Prénoms, sur la fiche de chacun).")
+    if name == "kidwords" and not home_board.load()["words"]:
+        return _("Notez d'abord un mot d'enfant (page Tableau familial).")
+    if name == "capsule" and not home_board.capsules():
+        return _("Scellez d'abord une capsule (page Tableau familial).")
+    if name == "menu" and not any(home_board.menu()[date.today().weekday():]):
+        return _("Écrivez d'abord le menu des jours à venir (page Tableau familial).")
+    if name == "whoshome" and not (config.get("presence_enabled") and config.get("presence_devices")):
+        return _("Activez d'abord la détection de présence et choisissez les téléphones.")
+    if name == "sleeps" and home_scenes.next_event(config, date.today()) is None:
+        return _("Ajoutez d'abord un compte à rebours ou un anniversaire dans les deux mois à venir.")
+    return None
+
+
 @app.route('/api/surprises/show', methods=['POST'])
 @login_required
 def surprise_show_api():
@@ -387,6 +408,9 @@ def surprise_show_api():
         return jsonify({"success": False, "message": _("Indiquez d'abord la ville de la météo : le ciel dépend de l'endroit.")}), 409
     if name == "visualizer" and not load_config().get("background_music"):
         return jsonify({"success": False, "message": _("Choisissez d'abord une musique de fond (page Son) : le visualiseur ne peut pas lire Spotify ni les radios.")}), 409
+    missing = _surprise_missing(name, load_config())
+    if missing:
+        return jsonify({"success": False, "message": missing}), 409
     surprises.ask(name)
     return jsonify({"success": True, "message": _("Elle arrive sur le cadre, d'ici une minute ou deux.")})
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Pimmich\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 15:57+0100\n"
+"POT-Creation-Date: 2027-01-01 16:03+0100\n"
 "PO-Revision-Date: 2025-07-23 15:10+0200\n"
 "Last-Translator: \n"
 "Language: es\n"
@@ -5816,7 +5816,7 @@ msgstr ""
 "Temas de temporada solo durante su periodo (y más frecuentes en ese "
 "momento)"
 
-#: frontend/src/views/LayoutsView.vue:58 web/routes_settings.py:446
+#: frontend/src/views/LayoutsView.vue:58 web/routes_settings.py:470
 msgid "Gardez au moins une disposition."
 msgstr "Mantén al menos una disposición."
 
@@ -6336,7 +6336,7 @@ msgstr "Ajustes recomendados para este perfil:"
 msgid "Appliquer les réglages conseillés"
 msgstr "Aplicar los ajustes recomendados"
 
-#: frontend/src/views/MaintenanceView.vue:241 web/routes_settings.py:605
+#: frontend/src/views/MaintenanceView.vue:241 web/routes_settings.py:629
 msgid "Les réglages sont déjà ceux conseillés."
 msgstr "Los ajustes ya son los recomendados."
 
@@ -10610,9 +10610,9 @@ msgid "Enregistrement…"
 msgstr "Guardando…"
 
 #: templates/configure/scripts_app.html.jinja:139 web/routes_config.py:288
-#: web/routes_settings.py:374 web/routes_settings.py:456
-#: web/routes_settings.py:478 web/routes_settings.py:538
-#: web/routes_settings.py:562 web/routes_settings.py:572
+#: web/routes_settings.py:374 web/routes_settings.py:480
+#: web/routes_settings.py:502 web/routes_settings.py:562
+#: web/routes_settings.py:586 web/routes_settings.py:596
 msgid "Enregistré"
 msgstr "Guardado"
 
@@ -15497,7 +15497,7 @@ msgstr "En marcha: las propuestas aparecen en la biblioteca poco a poco."
 msgid "Déjà supprimé."
 msgstr "Ya eliminado."
 
-#: web/routes_board.py:33 web/routes_settings.py:478
+#: web/routes_board.py:33 web/routes_settings.py:502
 msgid "Supprimé."
 msgstr "Eliminado."
 
@@ -15628,13 +15628,13 @@ msgstr ""
 "El valor del límite de fotografías de Immich no es válido. Se mantiene el"
 " valor anterior."
 
-#: web/routes_config.py:253 web/routes_settings.py:571
+#: web/routes_config.py:253 web/routes_settings.py:595
 #, python-format
 msgid "Clé Google Drive non enregistrée : %(error)s"
 msgstr "Clave de Google Drive no guardada: %(error)s"
 
 #: web/routes_config.py:281 web/routes_settings.py:369
-#: web/routes_settings.py:454 web/routes_settings.py:536
+#: web/routes_settings.py:478 web/routes_settings.py:560
 msgid "Réglages modifiés"
 msgstr "Ajustes modificados"
 
@@ -15703,8 +15703,8 @@ msgstr "Envío imposible: %(error)s"
 msgid "Photo envoyée à %(count)s adresse(s)."
 msgstr "Foto enviada a %(count)s dirección(es)."
 
-#: web/routes_family.py:26 web/routes_settings.py:443
-#: web/routes_settings.py:556 web/routes_system.py:320
+#: web/routes_family.py:26 web/routes_settings.py:467
+#: web/routes_settings.py:580 web/routes_system.py:320
 msgid "Liste invalide."
 msgstr "Lista no válida."
 
@@ -15752,7 +15752,7 @@ msgid "Corrigé."
 msgstr "Corregido."
 
 #: web/routes_family_names.py:137 web/routes_frames.py:405
-#: web/routes_party.py:109 web/routes_settings.py:473
+#: web/routes_party.py:109 web/routes_settings.py:497
 msgid "Valeur invalide."
 msgstr "Valor no válido."
 
@@ -16415,7 +16415,7 @@ msgstr ""
 "Aún no hay datos de mareas: la presentación los obtiene, o use «Forzar "
 "actualización»."
 
-#: web/routes_media.py:74 web/routes_media.py:105 web/routes_settings.py:529
+#: web/routes_media.py:74 web/routes_media.py:105 web/routes_settings.py:553
 #: web/routes_storage.py:114
 msgid "Source inconnue."
 msgstr "Fuente desconocida."
@@ -17108,19 +17108,53 @@ msgstr "Ajuste desconocido: %(key)s"
 msgid "Valeur invalide pour « %(key)s »."
 msgstr "Valor no válido para «%(key)s»."
 
-#: web/routes_settings.py:383
+#: web/routes_settings.py:382
+msgid "Donnez d'abord des prénoms aux visages (page Prénoms)."
+msgstr "Primero ponga nombre a las caras (página Nombres)."
+
+#: web/routes_settings.py:384
+msgid ""
+"Indiquez d'abord qui sont les parents de qui (page Prénoms, sur la fiche "
+"de chacun)."
+msgstr ""
+"Primero indique quién es padre o madre de quién (página Nombres, en la "
+"ficha de cada uno)."
+
+#: web/routes_settings.py:386
+msgid "Notez d'abord un mot d'enfant (page Tableau familial)."
+msgstr "Primero anote una frase de niño (página Tablón familiar)."
+
+#: web/routes_settings.py:388
+msgid "Scellez d'abord une capsule (page Tableau familial)."
+msgstr "Primero selle una cápsula (página Tablón familiar)."
+
+#: web/routes_settings.py:390
+msgid "Écrivez d'abord le menu des jours à venir (page Tableau familial)."
+msgstr "Primero escriba el menú de los próximos días (página Tablón familiar)."
+
+#: web/routes_settings.py:392
+msgid "Activez d'abord la détection de présence et choisissez les téléphones."
+msgstr "Primero active la detección de presencia y elija los teléfonos."
+
+#: web/routes_settings.py:394
+msgid ""
+"Ajoutez d'abord un compte à rebours ou un anniversaire dans les deux mois"
+" à venir."
+msgstr "Primero añada una cuenta atrás o un cumpleaños en los próximos dos meses."
+
+#: web/routes_settings.py:404
 msgid "Surprise inconnue."
 msgstr "Sorpresa desconocida."
 
-#: web/routes_settings.py:385
+#: web/routes_settings.py:406
 msgid "Le diaporama est arrêté : allumez d'abord le cadre."
 msgstr "La presentación está detenida: encienda primero el marco."
 
-#: web/routes_settings.py:387
+#: web/routes_settings.py:408
 msgid "Indiquez d'abord la ville de la météo : le ciel dépend de l'endroit."
 msgstr "Indique primero la ciudad del tiempo: el cielo depende del lugar."
 
-#: web/routes_settings.py:389
+#: web/routes_settings.py:410
 msgid ""
 "Choisissez d'abord une musique de fond (page Son) : le visualiseur ne "
 "peut pas lire Spotify ni les radios."
@@ -17128,19 +17162,19 @@ msgstr ""
 "Elija primero una música de fondo (página Sonido): el visualizador no "
 "puede leer Spotify ni las radios."
 
-#: web/routes_settings.py:391
+#: web/routes_settings.py:415
 msgid "Elle arrive sur le cadre, d'ici une minute ou deux."
 msgstr "Aparecerá en el marco en uno o dos minutos."
 
-#: web/routes_settings.py:586
+#: web/routes_settings.py:610
 msgid "Ordinateur (pas un Raspberry Pi)"
 msgstr "Ordenador (no es una Raspberry Pi)"
 
-#: web/routes_settings.py:609
+#: web/routes_settings.py:633
 msgid "Réglages conseillés appliqués"
 msgstr "Ajustes recomendados aplicados"
 
-#: web/routes_settings.py:611
+#: web/routes_settings.py:635
 #, python-format
 msgid "%(count)s réglage(s) adapté(s) au Raspberry Pi."
 msgstr "%(count)s ajuste(s) adaptado(s) a la Raspberry Pi."
