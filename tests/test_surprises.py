@@ -7,12 +7,12 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from utils import photo_index, surprise_scenes, surprises
+from utils import family, photo_index, surprise_scenes, surprises
 
 ROOT = Path(__file__).resolve().parent.parent
 H = {"Sec-Fetch-Site": "same-origin"}
 NO_LIVE = {f"surprise_{n}": False for n in surprises.LIVE}
-WITHOUT_PHOTOS = {"question", "challenge"}
+WITHOUT_PHOTOS = {"question", "challenge", "tree"}
 ROTATING = [n for n in surprises.SCREENS if n not in surprises.PLAN]
 
 
@@ -27,6 +27,14 @@ def media(tmp_path, monkeypatch):
         Image.new("RGB", (160, 120) if i % 3 else (120, 160), color).save(path)
         paths.append(str(path))
     dates = {p: datetime(2020 + i % 5, 1 + i % 12, 3) for i, p in enumerate(paths)}
+    dates.update({paths[i]: datetime(2024, 7, 14, 9 + i - 60) for i in range(60, 68)})  # une journée bien remplie
+    dates.update({paths[i]: datetime(2023, 5, 1, 12, 0, i - 49) for i in (49, 50, 52, 53)})  # une rafale
+    monkeypatch.setattr(photo_index, "PREPARED_DIR", tmp_path / "static" / "prepared")
+    faces = {f"f{i}": {"key": f"x/p{i}.jpg", "box": [0.3, 0.2, 0.3, 0.4]} for i in range(12)}
+    people = [{"id": n, "name": n.title(), "birth": b, "faces": f, "manual": 1, "parents": p, "partner": None} for n, b, f, p in (
+        ("anna", None, ["f1", "f2"], []), ("paul", None, [], []), ("lea", "2019-06-01", [f"f{i}" for i in range(12)], ["anna", "paul"]))]
+    monkeypatch.setattr(family, "all_faces", lambda: faces)
+    monkeypatch.setattr(family, "people", lambda: [dict(p) for p in people])
     monkeypatch.setattr(photo_index, "load", lambda: {})
     monkeypatch.setattr(photo_index, "taken", lambda p, index=None: dates.get(p))
     return paths
@@ -58,7 +66,7 @@ def test_every_idea_has_a_setting_and_a_switch():
         assert f'idea("{name}"' in view
     assert set(re.findall(r'idea\("(\w+)"', view)) == set(surprises.ALL)
     from slideshow import live
-    assert set(surprise_scenes.SCENES) == set(surprises.SCREENS) and set(live.SCENES) == set(surprises.LIVE)
+    assert set(surprise_scenes.scenes()) == set(surprises.SCREENS) and set(live.SCENES) == set(surprises.LIVE)
 
 
 @pytest.mark.parametrize("name", surprises.SCREENS)
@@ -89,10 +97,11 @@ def test_one_rhythm_for_all_and_each_in_turn(media, monkeypatch):
     names = []
     real = surprise_scenes.render
     monkeypatch.setattr(surprise_scenes, "render", lambda name, *a: names.append(name) or real(name, *a))
-    shown = _run(dict(NO_LIVE, surprises_every_minutes=20), media, 130)
-    assert len(shown) in (6, 7) and all(b[0] - a[0] >= 1200 for a, b in zip(shown, shown[1:]))
+    turns = len(ROTATING) + 2
+    shown = _run(dict(NO_LIVE, surprises_every_minutes=20), media, 20 * turns)
+    assert turns - 2 <= len(shown) <= turns and all(b[0] - a[0] >= 1200 for a, b in zip(shown, shown[1:]))
     assert set([n for n in names if n in ROTATING][:len(ROTATING)]) == set(ROTATING)
-    assert surprises.photos_of(shown[-1][1])
+    assert shown[-1][1] in surprises._photos
 
 
 def test_disabled_ideas_prepare_nothing(media, monkeypatch):
@@ -254,6 +263,8 @@ def test_stars_need_a_place(admin_client, monkeypatch):
 def test_visualizer_follows_the_sound(media, small_screen, song, monkeypatch):
     import numpy
     from slideshow import live
+    import pygame
+    monkeypatch.setattr(pygame.mixer, "get_init", lambda: None)  # un autre test peut avoir ouvert le son
     screen = small_screen((640, 360))
     scene = live.prepare("visualizer", media, 640, 360, random.Random(3), str, {})
     edges = numpy.arange(2, 513, 10)

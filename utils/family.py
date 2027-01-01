@@ -348,6 +348,35 @@ def reject(person_id, face_ids):
         _write(CHOICES_FILE, data)
 
 
+def set_links(person_id, parents=None, partner=None):
+    """Parents (deux au plus) et conjoint d'une personne, pour l'arbre de famille."""
+    with _lock:
+        data = choices()
+        known = {p["id"]: p for p in data["people"]}
+        person = known[person_id]
+        parents = list(dict.fromkeys(p for p in parents or [] if p))
+        if len(parents) > 2 or any(p not in known or p == person_id for p in parents + ([partner] if partner else [])) or partner in parents:
+            raise ValueError
+        above, seen = list(parents), set()
+        while above:  # personne ne peut être son propre ancêtre
+            other = above.pop()
+            if other == person_id:
+                raise ValueError
+            if other not in seen:
+                seen.add(other)
+                above += [p for p in known[other].get("parents") or [] if p in known]
+        person["parents"] = parents
+        for other in known.values():  # le lien de couple est réciproque et unique
+            if other.get("partner") in (person_id, partner) and other["id"] not in (person_id, partner):
+                other["partner"] = None
+            elif other["id"] == person.get("partner") and other["id"] != partner:
+                other["partner"] = None
+        person["partner"] = partner or None
+        if partner:
+            known[partner]["partner"] = person_id
+        _write(CHOICES_FILE, data)
+
+
 def edit_person(person_id, name=None, birth=None):
     """Change le prénom ou la date de naissance (AAAA-MM-JJ, "" pour l'effacer). Même prénom qu'une autre : réunies."""
     with _lock:
@@ -367,6 +396,12 @@ def edit_person(person_id, name=None, birth=None):
             if twin:
                 data["faces"] = {f: twin["id"] if p == person_id else p for f, p in data["faces"].items()}
                 twin["birth"] = twin.get("birth") or person.get("birth")
+                twin["parents"] = twin.get("parents") or person.get("parents") or []
+                twin["partner"] = twin.get("partner") or person.get("partner")
+                for other in data["people"]:  # les liens de parenté suivent
+                    other["parents"] = [q for q in dict.fromkeys(twin["id"] if q == person_id else q for q in other.get("parents") or []) if q != other["id"]]
+                    if other.get("partner") == person_id:
+                        other["partner"] = twin["id"] if other is not twin else None
                 data["people"].remove(person)
             else:
                 person["name"] = name

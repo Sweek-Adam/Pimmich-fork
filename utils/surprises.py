@@ -24,8 +24,9 @@ logger = logging.getLogger("pimmich.slideshow")
 PLAN = {"photo_week": {"gap": 20 * 3600}, "question": {"hours": (17.5, 22), "gap": 75 * 60}, "challenge": {"hours": (8, 22), "gap": 8 * 3600},
         "board": {"hours": (0, 0)}}  # le tableau commun : seulement quand quelqu'un l'ouvre
 SHOWN_FILE = Path(__file__).resolve().parent.parent / "cache" / "surprises_shown.json"  # survit aux redémarrages
-SCREENS = ("museum", "colors", "season", "newspaper", "movie", "mosaic", "photo_week", "question", "challenge")  # écrans composés (utils/surprise_scenes.py)
-LIVE = ("aquarium", "fireplace", "window", "stars", "train", "visualizer", "duel", "board")  # scènes animées (slideshow/live.py)
+SCREENS = ("museum", "colors", "season", "newspaper", "movie", "mosaic", "photo_week", "question", "challenge",
+           "timeline", "story", "growing", "firsts", "tree")  # écrans composés (utils/surprise_scenes.py)
+LIVE = ("aquarium", "fireplace", "window", "stars", "train", "visualizer", "duel", "board", "flipbook", "then_now")  # scènes animées (slideshow/live.py)
 TURNS = SCREENS + LIVE  # chacun son tour, entre deux photos
 REVEALS = ("puzzle", "polaroid", "scratch", "painting", "recolor")  # photo qui se dévoile (slideshow/reveals.py)
 AMBIENT = ("daylight", "backdrop", "pet")  # en continu, sur les photos (slideshow/display.py et slideshow/alive.py)

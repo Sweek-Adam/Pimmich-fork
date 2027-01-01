@@ -24,7 +24,7 @@ def family_names_api():
     state = {"success": True, "installed": family.installed(), "install": dict(family.INSTALL), "index": family.progress(),
              "people": [], "groups": []}
     if state["installed"]:
-        state["people"] = [{"id": p["id"], "name": p["name"], "birth": p.get("birth"), "count": len(p["faces"]),
+        state["people"] = [{"id": p["id"], "name": p["name"], "birth": p.get("birth"), "parents": p.get("parents") or [], "partner": p.get("partner"), "count": len(p["faces"]),
                             "manual": p["manual"], "face": p["faces"][0] if p["faces"] else None} for p in family.people()]
         state["groups"] = family.groups()
     return jsonify(state)
@@ -122,8 +122,13 @@ def family_names_person_edit_api(person):
                 raise ValueError
             family.reject(person, faces)
             return jsonify({"success": True, "message": _("Corrigé.")})
+        if "parents" in data:
+            parents, partner = data["parents"], data.get("partner") or None
+            if not isinstance(parents, list) or not all(isinstance(p, str) for p in parents) or not isinstance(partner, (str, type(None))):
+                raise ValueError
+            family.set_links(person, parents, partner)
         name, birth = data.get("name"), data.get("birth")
-        if not all(v is None or isinstance(v, str) for v in (name, birth)) or name is birth is None:
+        if not all(v is None or isinstance(v, str) for v in (name, birth)) or (name is birth is None and "parents" not in data):
             raise ValueError
         family.edit_person(person, name, birth)
     except KeyError:

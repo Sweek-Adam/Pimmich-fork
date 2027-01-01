@@ -866,9 +866,108 @@ def play_board(screen, scene, W, H, rng, seconds):
         yield dirty
 
 
+# --- Folioscope (rafale de photos) ---
+
+def flipbook(media, W, H, rng, t, config):
+    from utils.story_scenes import bursts, spread
+    runs = bursts(media)
+    rng.shuffle(runs)
+    unit = min(W, H)
+    for run in runs:
+        pages = [(p, base.load_photo(p, int(max(W, H) * 0.7))) for p in spread(run, 12)]
+        pages = [(p, i) for p, i in pages if i is not None]
+        if len(pages) < 3 or len({i.width > i.height for _p, i in pages}) > 1:
+            continue
+        canvas = _vignette(_textured(_gradient(W, H, (104, 74, 52), (62, 42, 30)), rng, 10), 0.4).convert("RGBA")
+        photo = base.fit_inside(pages[0][1], W * 0.76, H * 0.72)
+        bw, bh = photo.width + int(unit * 0.07), photo.height + int(unit * 0.12)
+        x, y = (W - bw) // 2, int(H * 0.53 - bh / 2)
+        d = ImageDraw.Draw(canvas)
+        for k in range(9, 0, -1):  # pages du carnet, l'une sous l'autre
+            d.rectangle([x + k * 2, y + k * 2, x + bw + k * 2, y + bh + k * 2], fill=(252, 249, 240, 255) if k % 2 else (214, 206, 190, 255))
+        d.rectangle([x, y, x + bw, y + bh], fill=(253, 250, 242, 255))
+        _shrunk_text(d, t(N_("Le petit film d'un instant")), (W / 2, H * 0.06), unit * 0.06, W * 0.9, (255, 236, 200), "PermanentMarker-Regular.ttf")
+        frames = [base.cover(i, photo.width, photo.height) for _p, i in pages]
+        corner = (x + (bw - photo.width) // 2, y + int(unit * 0.035))
+        canvas.paste(frames[0], corner)
+        return {"background": canvas.convert("RGB"), "frames": frames, "corner": corner, "photos": [p for p, _i in pages]}
+    return None
+
+
+def play_flipbook(screen, scene, W, H, rng, seconds):
+    frames, started, shown = [_surface(f) for f in scene["frames"]], time.time(), None
+    area, count = pygame.Rect(scene["corner"], frames[0].get_size()), len(frames)
+    while (now := time.time() - started) < seconds:
+        step = int(now * 6) % (count + 3)  # une courte pause sur la dernière page, puis on recommence
+        number = min(step, count - 1)
+        if number != shown:
+            screen.blit(frames[number], area)
+            shown = number
+            yield [area]
+        else:
+            yield []
+
+
+# --- Avant / maintenant ---
+
+def _around(image, box, width, height):
+    """Cadrage : autour du visage (buste), sinon l'image entière recadrée."""
+    if box is None:
+        return base.cover(image, width, height)
+    x, y, w, h = box[0] * image.width, box[1] * image.height, box[2] * image.width, box[3] * image.height
+    ch = min(image.height, h * 3.4, image.width * height / width)
+    cw = ch * width / height
+    left = min(image.width - cw, max(0, x + w / 2 - cw / 2))
+    top = min(image.height - ch, max(0, y + h / 2 - ch * 0.42))
+    return image.crop((int(left), int(top), int(left + cw), int(top + ch))).resize((int(width), int(height)), Image.LANCZOS)
+
+
+def then_now(media, W, H, rng, t, config):
+    from utils.story_scenes import then_now_pairs
+    pairs = then_now_pairs(media, t)
+    rng.shuffle(pairs)
+    unit = min(W, H)
+    for before, after, title in pairs:
+        images = [base.load_photo(side[0], 1600) for side in (before, after)]
+        if None in images:
+            continue
+        views = []
+        for (_path, box, label), image, left in zip((before, after), images, (True, False)):
+            view = _around(image, box, W, H).convert("RGBA")
+            tag = _label(label, unit * 0.045)
+            view.alpha_composite(tag, (int(unit * 0.03) if left else W - tag.width - int(unit * 0.03), H - tag.height - int(unit * 0.03)))
+            head = _label(title, unit * 0.038)
+            view.alpha_composite(head, ((W - head.width) // 2, int(unit * 0.03)))
+            views.append(view.convert("RGB"))
+        return {"background": views[0], "after": views[1], "photos": [before[0], after[0]]}
+    return None
+
+
+def play_then_now(screen, scene, W, H, rng, seconds):
+    before, after, started = _surface(scene["background"]), _surface(scene["after"]), time.time()
+    line, edge = max(4, min(W, H) // 200), W
+    while (now := time.time() - started) < seconds:
+        u = min(1.0, max(0.0, (now - 2) / (seconds - 7)))  # un aller, un retour, puis on reste sur maintenant
+        place = 0.5 + 0.5 * math.cos(3 * math.pi * u)
+        x = int(W * place)
+        if x == edge:
+            yield []
+            continue
+        left, right = max(0, min(x, edge) - line), min(W, max(x, edge) + line)
+        if x > left:
+            screen.blit(before, (left, 0), (left, 0, x - left, H))
+        if right > x:
+            screen.blit(after, (x, 0), (x, 0, right - x, H))
+        if 0 < x < W:
+            pygame.draw.rect(screen, (255, 255, 255), (x - line // 2, 0, line, H))
+        edge = x
+        yield [pygame.Rect(left, 0, right - left, H)]
+
+
 SCENES = {"aquarium": (aquarium, play_aquarium, 30), "fireplace": (fireplace, play_fireplace, 30), "window": (window, play_window, 25),
           "stars": (stars, play_stars, 30), "train": (train, play_train, 24), "visualizer": (visualizer, play_visualizer, 30),
-          "duel": (duel, play_duel, 40), "board": (board, play_board, 60)}
+          "duel": (duel, play_duel, 40), "board": (board, play_board, 60),
+          "flipbook": (flipbook, play_flipbook, 15), "then_now": (then_now, play_then_now, 22)}
 
 
 def prepare(name, media, W, H, rng, t, config, asked=False):

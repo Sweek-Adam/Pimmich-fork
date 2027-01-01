@@ -6,7 +6,7 @@ import { t } from "../i18n";
 import { notify, run } from "../toast";
 
 // Prénoms : groupes de visages à nommer, personnes connues, corrections (voir utils/family.py)
-interface Person { id: string; name: string; birth: string | null; count: number; manual: number; face: string | null }
+interface Person { id: string; name: string; birth: string | null; parents: string[]; partner: string | null; count: number; manual: number; face: string | null }
 interface State {
   installed: boolean; install: { running: boolean; error: string | null };
   index: { running: boolean; done: number; total: number }; people: Person[]; groups: string[][];
@@ -18,7 +18,9 @@ const excluded = reactive(new Set<string>());  // visages retirés d'un groupe a
 const open = ref<Person | null>(null);
 const faces = ref<{ id: string; manual: boolean }[]>([]);
 const wrong = reactive(new Set<string>());
-const form = reactive({ name: "", birth: "" });
+const form = reactive({ name: "", birth: "", parent1: "", parent2: "", partner: "" });
+const links: { key: "parent1" | "parent2" | "partner"; label: () => string }[] = [  // pour l'arbre de famille
+  { key: "parent1", label: () => t("Parent (facultatif)") }, { key: "parent2", label: () => t("Autre parent (facultatif)") }, { key: "partner", label: () => t("En couple avec (facultatif)") }];
 const more = reactive(new Set<string>());
 const busy = ref(false);
 let timer: number | undefined;
@@ -54,7 +56,7 @@ async function give(group: string[]) {
 async function show(person: Person) {
   open.value = person;
   wrong.clear();
-  Object.assign(form, { name: person.name, birth: person.birth || "" });
+  Object.assign(form, { name: person.name, birth: person.birth || "", parent1: person.parents[0] || "", parent2: person.parents[1] || "", partner: person.partner || "" });
   faces.value = [];
   try { faces.value = (await get<{ faces: { id: string; manual: boolean }[] }>(`/api/family_names/people/${person.id}`)).faces; } catch (e) { notify((e as Error).message, true); }
 }
@@ -62,7 +64,7 @@ async function show(person: Person) {
 async function save() {
   const person = open.value!;
   if (wrong.size) await post(`/api/family_names/people/${person.id}`, { reject: [...wrong] }).catch((e) => notify((e as Error).message, true));
-  if (await act(() => post(`/api/family_names/people/${person.id}`, { name: form.name, birth: form.birth }))) open.value = null;
+  if (await act(() => post(`/api/family_names/people/${person.id}`, { name: form.name, birth: form.birth, parents: [form.parent1, form.parent2].filter(Boolean), partner: form.partner }))) open.value = null;
 }
 
 async function remove() {
@@ -101,6 +103,10 @@ async function forget() {
         <div class="form">
           <label>{{ t("Prénom") }}<input v-model="form.name" type="text" maxlength="40"></label>
           <label>{{ t("Date de naissance (facultatif)") }}<input v-model="form.birth" type="date"></label>
+          <label v-for="link in links" :key="link.key">{{ link.label() }}
+            <select v-model="form[link.key]"><option value="">{{ t("Non précisé") }}</option>
+              <option v-for="p in state.people.filter((o) => o.id !== open!.id)" :key="p.id" :value="p.id">{{ p.name }}</option></select>
+          </label>
         </div>
         <p class="small muted">{{ t("Touchez les visages qui ne sont pas cette personne, puis enregistrez.") }}</p>
         <div class="faces">

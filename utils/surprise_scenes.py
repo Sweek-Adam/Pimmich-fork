@@ -468,5 +468,10 @@ SCENES = {"museum": museum, "colors": colors, "season": season, "newspaper": new
           "question": question, "challenge": challenge}
 
 
+def scenes():
+    from utils import story_scenes  # importe ce module : pas en tête de fichier
+    return {**SCENES, **story_scenes.SCENES}
+
+
 def render(name, media, width, height, rng, translate=lambda text: text):
-    return SCENES[name](media, width, height, rng, translate) if media else None
+    return scenes()[name](media, width, height, rng, translate) if media else None
