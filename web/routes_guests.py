@@ -74,7 +74,8 @@ def upload_page():
     from utils import trusted_guests
     config = load_config()
     from utils import party
-    response = app.make_response(render_template('upload.html.jinja', guest_messages_enabled=config.get("guest_messages_enabled", True),
+    from utils import board
+    response = app.make_response(render_template('upload.html.jinja', board_colors=board.COLORS, board_widths=board.WIDTHS, guest_messages_enabled=config.get("guest_messages_enabled", True),
                                                  frame_width=int(config.get("display_width", 1920)), frame_height=int(config.get("display_height", 1080)),
                                                  party_name=party.state(config).get("name") if party.active(config) else None,
                                                  photobooth=party.active(config) and _photobooth_open(config)))

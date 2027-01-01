@@ -829,9 +829,46 @@ def play_duel(screen, scene, W, H, rng, seconds):
         yield []
 
 
+# --- Dessin à plusieurs ---
+
+def board(media, W, H, rng, t, config):
+    unit = min(W, H)
+    from utils import board as shared
+    canvas = Image.new("RGB", (W, H), shared.PAPER)
+    d = ImageDraw.Draw(canvas)
+    _shrunk_text(d, t(N_("Dessinez tous ensemble avec vos téléphones")), (W / 2, H * 0.03), unit * 0.026, W * 0.7, (150, 150, 160), "DejaVuSans.ttf")
+    qr = guest_qr(int(unit * 0.11))
+    if qr is not None:
+        canvas.paste(qr.convert("RGB"), (W - qr.width - int(unit * 0.015), H - qr.height - int(unit * 0.015)))
+    return {"background": canvas, "photos": []}
+
+
+def play_board(screen, scene, W, H, rng, seconds):
+    from utils import board as shared
+    unit, started = min(W, H), time.time()
+    current = shared.read()[0] if shared.active() else shared.start()  # « Voir » depuis les réglages : tableau neuf
+    drawn, pens = 0, [pygame.Color(c) for c in shared.COLORS]
+    while shared.active() and time.time() - started < shared.MAX_SECONDS:
+        found, strokes = shared.read()
+        if found != current:
+            return
+        dirty = []
+        for stroke in strokes[drawn:]:
+            size = max(2, int(shared.WIDTHS[stroke["w"]] * unit))
+            points = [(int(x * W), int(y * H)) for x, y in stroke["p"]]
+            for a, b in zip(points, points[1:] or points):
+                steps = max(1, int(math.dist(a, b) / max(1, size / 4)))
+                for k in range(steps + 1):  # pinceau rond posé tout le long : traits lisses, sans angles cassés
+                    pygame.draw.circle(screen, pens[stroke["c"]], (a[0] + (b[0] - a[0]) * k / steps, a[1] + (b[1] - a[1]) * k / steps), size / 2)
+            xs, ys = [p[0] for p in points], [p[1] for p in points]
+            dirty.append(pygame.Rect(min(xs) - size, min(ys) - size, max(xs) - min(xs) + 2 * size, max(ys) - min(ys) + 2 * size).clip(screen.get_rect()))
+        drawn = len(strokes)
+        yield dirty
+
+
 SCENES = {"aquarium": (aquarium, play_aquarium, 30), "fireplace": (fireplace, play_fireplace, 30), "window": (window, play_window, 25),
           "stars": (stars, play_stars, 30), "train": (train, play_train, 24), "visualizer": (visualizer, play_visualizer, 30),
-          "duel": (duel, play_duel, 40)}
+          "duel": (duel, play_duel, 40), "board": (board, play_board, 60)}
 
 
 def prepare(name, media, W, H, rng, t, config, asked=False):

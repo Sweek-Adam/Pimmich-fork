@@ -346,6 +346,83 @@ def photo_week(media, W, H, rng, t):
     return canvas.convert("RGB"), [path]
 
 
+# --- Question du soir, défi photo de la semaine ---
+
+def _phone_invite(canvas, W, H, t, text):
+    """QR code et invitation en bas de l'écran."""
+    from slideshow.live import guest_qr
+    unit = min(W, H)
+    qr = guest_qr(int(unit * 0.15))
+    d = ImageDraw.Draw(canvas)
+    x = W / 2 if qr is None else W / 2 - unit * 0.1
+    font = _center(d, t(text), "DejaVuSans-Bold.ttf", unit * 0.032, (x, H - unit * 0.115), (255, 255, 255), W * 0.66)
+    if qr is not None:
+        canvas.paste(qr.convert("RGB"), (int(x + d.textlength(t(text), font=font) / 2 + unit * 0.03), int(H - unit * 0.19)))
+
+
+def question(media, W, H, rng, t):
+    from utils import evening
+    unit, given = min(W, H), evening.answers()
+    canvas = _textured(_gradient(W, H, (38, 32, 84), (16, 14, 40)), rng, 6).convert("RGBA")
+    d = ImageDraw.Draw(canvas)
+    for _ in range(70):  # nuit étoilée
+        x, y, r = rng.uniform(0, W), rng.uniform(0, H * 0.6), rng.choice([1, 1, 2]) * unit / 1080
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(220, 224, 255, 150))
+    _center(d, t(N_("La question du soir")), "DejaVuSans-Bold.ttf", unit * 0.034, (W / 2, H * 0.08), (255, 210, 120), W * 0.9)
+    size = unit * (0.085 if not given else 0.066)
+    font = _font("Caveat-Regular.ttf", int(size * 1.15))
+    lines = _wrap(d, t(evening.question()), font, W * 0.84)
+    y = H * (0.17 if given else 0.42 - 0.05 * len(lines))
+    for line in lines:
+        d.text((W / 2, y), line, font=font, fill=(255, 255, 255), anchor="mm")
+        y += size * 1.2
+    shown = given[-(6 if W > H else 7):]
+    columns = 1 if H > W or len(shown) < 3 else 2
+    rows = math.ceil(len(shown) / columns)
+    top, bottom = y + unit * 0.02, H - unit * 0.24
+    for i, item in enumerate(shown):
+        cw = W * (0.84 if columns == 1 else 0.43)
+        cx = W / 2 if columns == 1 else W * (0.27 if i % 2 == 0 else 0.73)
+        cy = top + (bottom - top) * (i // columns + 0.5) / rows
+        ch = min(unit * 0.16, (bottom - top) / rows * 0.88)
+        color = [(255, 236, 170), (196, 232, 255), (212, 246, 206), (255, 212, 222), (230, 218, 255)][i % 5]
+        d.rounded_rectangle([cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2], ch * 0.3, fill=color + (255,))
+        text_font = _font("DejaVuSans.ttf", int(ch * 0.25))
+        parts = _wrap(d, item["text"], text_font, cw * 0.9)[:2]
+        if item["name"]:
+            _center(d, item["name"], "DejaVuSans-Bold.ttf", ch * 0.2, (cx - cw * 0.45, cy - ch * 0.3), (96, 70, 40), cw * 0.9, anchor="lm")
+        for k, part in enumerate(parts):
+            d.text((cx - cw * 0.45, cy + ch * (0.02 + 0.28 * k if len(parts) > 1 else 0.14)), part, font=text_font, fill=(40, 36, 50), anchor="lm")
+    _phone_invite(canvas, W, H, t, N_("Répondez avec votre téléphone"))
+    return canvas.convert("RGB"), []
+
+
+def challenge(media, W, H, rng, t):
+    from utils import evening
+    unit = min(W, H)
+    entries = [(p, n, i) for p, n, i in ((p, n, base.load_photo(p, max(W, H) // 2)) for p, n in evening.entries()[:6]) if i is not None]
+    canvas = _vignette(_textured(_gradient(W, H, (20, 120, 118), (10, 58, 76)), rng, 7), 0.35).convert("RGBA")
+    d = ImageDraw.Draw(canvas)
+    _center(d, t(N_("Le défi photo de la semaine")), "DejaVuSans-Bold.ttf", unit * 0.036, (W / 2, H * 0.075), (255, 222, 130), W * 0.9)
+    _center(d, t(evening.challenge()), "PermanentMarker-Regular.ttf", unit * (0.07 if entries else 0.12), (W / 2, H * (0.155 if entries else 0.42)), (255, 255, 255), W * 0.9)
+    if entries:
+        columns = min(len(entries), 2 if H > W else 3)
+        rows = math.ceil(len(entries) / columns)
+        top, bottom = H * 0.215, H - unit * 0.22
+        cw, ch = W * 0.92 / columns, (bottom - top) / rows
+        for i, (_path, name, image) in enumerate(entries):
+            in_row = columns if i // columns < rows - 1 or len(entries) % columns == 0 else len(entries) % columns
+            cx, cy = W / 2 + (i % columns - (in_row - 1) / 2) * cw, top + (i // columns + 0.5) * ch
+            photo = base.framed(base.fit_inside(image, cw * 0.84, ch * (0.78 if name else 0.88)), max(5, unit // 110))
+            _paste_with_shadow(canvas, photo, (int(cx), int(cy - (ch * 0.04 if name else 0))))
+            if name:
+                _center(ImageDraw.Draw(canvas), name, "Caveat-Regular.ttf", unit * 0.042, (cx, cy + photo.height / 2 + unit * 0.012), (255, 255, 255), cw * 0.8)
+    else:
+        _center(d, t(N_("Personne n'a encore osé : qui commence ?")), "DejaVuSans.ttf", unit * 0.036, (W / 2, H * 0.57), (220, 244, 240), W * 0.86)
+    _phone_invite(canvas, W, H, t, N_("Envoyez votre photo"))
+    return canvas.convert("RGB"), [p for p, _n, _i in entries]
+
+
 # --- Mosaïque géante ---
 
 def mosaic(media, W, H, rng, t):
@@ -387,7 +464,8 @@ def mosaic(media, W, H, rng, t):
     return Image.blend(canvas.crop((0, 0, W, H)), goal, 0.3), [path]
 
 
-SCENES = {"museum": museum, "colors": colors, "season": season, "newspaper": newspaper, "movie": movie, "mosaic": mosaic, "photo_week": photo_week}
+SCENES = {"museum": museum, "colors": colors, "season": season, "newspaper": newspaper, "movie": movie, "mosaic": mosaic, "photo_week": photo_week,
+          "question": question, "challenge": challenge}
 
 
 def render(name, media, width, height, rng, translate=lambda text: text):

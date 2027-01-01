@@ -18,8 +18,8 @@ from PIL import Image, ImageChops, ImageDraw
 from utils import surprises
 
 DRIFT = 1.16  # agrandissement du fond flou : la marge dans laquelle il dérive
-PERIOD = 60.0  # secondes pour un aller-retour
-BAND_FPS = 5  # assez pour un flou qui glisse de quelques points par seconde, et léger pour un Raspberry Pi 3
+PERIOD = 100.0  # secondes pour un aller-retour
+BAND_FPS = 3  # assez pour un flou qui glisse de un ou deux points par seconde, et léger pour un Raspberry Pi 3
 FADE = 1.5
 PET_CHANCE = 0.3  # une photo sur trois environ
 

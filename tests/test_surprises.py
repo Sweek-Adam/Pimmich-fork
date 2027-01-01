@@ -12,6 +12,7 @@ from utils import photo_index, surprise_scenes, surprises
 ROOT = Path(__file__).resolve().parent.parent
 H = {"Sec-Fetch-Site": "same-origin"}
 NO_LIVE = {f"surprise_{n}": False for n in surprises.LIVE}
+WITHOUT_PHOTOS = {"question", "challenge"}
 ROTATING = [n for n in surprises.SCREENS if n not in surprises.PLAN]
 
 
@@ -37,7 +38,9 @@ def fresh(monkeypatch, tmp_path):
     monkeypatch.setattr(compositions, "OUTPUT_DIR", tmp_path / "out")
     monkeypatch.setattr(surprises, "REQUEST", tmp_path / "ask.json")
     monkeypatch.setattr(surprises, "SHOWN_FILE", tmp_path / "shown.json")
-    from utils import duel, reactions
+    from utils import board, duel, evening, reactions
+    monkeypatch.setattr(evening, "STORE", tmp_path / "evening.json")
+    monkeypatch.setattr(board, "FILE", tmp_path / "board.jsonl")
     monkeypatch.setattr(duel, "STATE", tmp_path / "duel.json")
     monkeypatch.setattr(duel, "RESULTS", tmp_path / "duels.json")
     monkeypatch.setattr(reactions, "STORE", tmp_path / "reactions.json")
@@ -64,7 +67,7 @@ def test_screens(media, name, size):
     from utils import reactions
     reactions.add("prepared/x/p3.jpg", "love")
     image, photos = surprise_scenes.render(name, media, *size, random.Random(2))
-    assert image.size == size and photos and set(photos) <= set(media)
+    assert image.size == size and (photos or name in WITHOUT_PHOTOS) and set(photos) <= set(media)
     assert surprise_scenes.render(name, [], *size, random.Random(2)) is None
 
 

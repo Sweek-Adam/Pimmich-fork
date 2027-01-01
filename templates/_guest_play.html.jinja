@@ -1,10 +1,16 @@
-{# Activités à plusieurs (web/routes_play.py) : duel de photos #}
+{# Activités à plusieurs (web/routes_play.py) : duel, question du soir, défi photo, dessin commun #}
 <style>
   .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .duel button { position: relative; padding: 0; border: 4px solid transparent; border-radius: 16px; overflow: hidden; background: var(--surface-2); aspect-ratio: 1; cursor: pointer; }
   .duel img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .duel button[aria-pressed=true] { border-color: var(--accent); }
   .duel .part { position: absolute; inset: auto 0 0 0; padding: 8px; background: rgba(0,0,0,.6); color: #fff; font-weight: 700; font-size: 1.1rem; }
+  .answers { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .answers li { padding: 8px 12px; border-radius: 12px; background: var(--surface-2); }
+  #board-canvas { width: 100%; display: block; border: 1px solid var(--border); border-radius: 12px; touch-action: none; cursor: crosshair; }
+  .pens { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pens button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; display: grid; place-items: center; background: var(--surface); }
+  .pens button[aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
 </style>
 <section id="duel-box" class="card hidden">
   <div class="card-title"><span class="emoji">⚔️</span>{{ _('Duel de photos') }}</div>
@@ -48,5 +54,127 @@
       setTimeout(() => { event.target.disabled = false; }, 15000);
     });
     refresh(); setInterval(refresh, 4000);
+  })();
+</script>
+
+<section id="question-box" class="card hidden">
+  <div class="card-title"><span class="emoji">🌙</span>{{ _('La question du soir') }}</div>
+  <p id="question-text"></p>
+  <form id="question-form" class="comment">
+    <input id="question-answer" type="text" maxlength="120" aria-label="{{ _('Votre réponse') }}" placeholder="{{ _('Votre réponse') }}">
+    <input id="question-name" type="text" maxlength="30" aria-label="{{ _('Votre prénom') }}" placeholder="{{ _('Votre prénom') }}">
+    <button class="btn" type="submit">💬 {{ _('Répondre') }}</button>
+  </form>
+  <p class="small muted" id="question-status" role="status"></p>
+  <ul class="answers" id="question-answers"></ul>
+</section>
+
+<section id="challenge-box" class="card hidden">
+  <div class="card-title"><span class="emoji">📸</span>{{ _('Le défi photo de la semaine') }}</div>
+  <p id="challenge-text"></p>
+  <input id="challenge-file" type="file" accept="image/*" class="hidden">
+  <button type="button" class="btn" id="challenge-send">📷 {{ _('Envoyer ma photo du défi') }}</button>
+  <p class="small muted" id="challenge-status" role="status"></p>
+</section>
+
+<section id="board-box" class="card hidden">
+  <div class="card-title"><span class="emoji">🖍️</span>{{ _('Dessin à plusieurs') }}</div>
+  <p class="small muted">{{ _('Ouvrez le tableau : tout ce que vous dessinez apparaît en direct sur le cadre et sur les autres téléphones.') }}</p>
+  <button type="button" class="btn" id="board-start">🖍️ {{ _('Ouvrir le tableau') }}</button>
+  <div id="board-tools" class="hidden" style="display:grid;gap:10px">
+    <canvas id="board-canvas" width="960" height="{{ (960 * frame_height / frame_width)|int }}" aria-label="{{ _('Zone de dessin commune') }}"></canvas>
+    <div class="pens" id="board-colors"></div>
+    <div class="pens" id="board-widths"></div>
+    <button type="button" class="btn" id="board-keep">💾 {{ _('Garder ce dessin sur le cadre') }}</button>
+  </div>
+  <p class="small" id="board-status" role="status"></p>
+</section>
+<script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const send = async (url, body) => (await fetch(url, body instanceof FormData ? { method: "POST", body } : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })).json();
+    const get = async (url) => (await fetch(url)).json();
+    const myName = $("question-name"); try { myName.value = localStorage.getItem("pimmich_name") || ""; } catch (e) { /* stockage refusé */ }
+
+    async function question() {
+      let d; try { d = await get("{{ url_for('guest_question') }}"); } catch (e) { return; }
+      $("question-box").classList.toggle("hidden", !d.question);
+      if (!d.question) return;
+      $("question-text").textContent = d.question;
+      if (d.mine && document.activeElement !== $("question-answer")) $("question-answer").value = d.mine;
+      const list = $("question-answers"); list.textContent = "";
+      (d.answers || []).forEach((a) => { const li = document.createElement("li"); if (a.name) { const b = document.createElement("strong"); b.textContent = a.name + " : "; li.append(b); } li.append(a.text); list.append(li); });
+      if (!d.answers && d.count) $("question-status").textContent = {{ _("Répondez pour voir les réponses des autres.")|tojson }};
+    }
+    $("question-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try { localStorage.setItem("pimmich_name", myName.value); } catch (e) { /* stockage refusé */ }
+      try { $("question-status").textContent = (await send("{{ url_for('guest_question') }}", { text: $("question-answer").value, name: myName.value })).message || ""; } catch (e) { return; }
+      $("question-answer").blur(); question();
+    });
+
+    async function challenge() {
+      let d; try { d = await get("{{ url_for('guest_challenge') }}"); } catch (e) { return; }
+      $("challenge-box").classList.toggle("hidden", !d.challenge); $("challenge-text").textContent = d.challenge || "";
+    }
+    $("challenge-send").addEventListener("click", () => $("challenge-file").click());
+    $("challenge-file").addEventListener("change", async () => {
+      const file = $("challenge-file").files[0]; if (!file) return;
+      const form = new FormData(); form.append("photo", file); form.append("name", myName.value);
+      $("challenge-status").textContent = {{ _("Envoi en cours…")|tojson }}; $("challenge-send").disabled = true;
+      try { $("challenge-status").textContent = (await send("{{ url_for('guest_challenge') }}", form)).message || ""; }
+      catch (e) { $("challenge-status").textContent = {{ _("Envoi impossible : réessayez.")|tojson }}; }
+      $("challenge-send").disabled = false; $("challenge-file").value = "";
+    });
+
+    const COLORS = {{ board_colors|tojson }}, WIDTHS = {{ board_widths|tojson }};
+    const canvas = $("board-canvas"), ctx = canvas.getContext("2d"), unit = Math.min(canvas.width, canvas.height);
+    let board = null, known = 0, color = 0, width = 1, stroke = null, queue = [], opened = false, sending = false;
+    ctx.lineCap = ctx.lineJoin = "round";
+    function wipe() { ctx.fillStyle = COLORS[COLORS.length - 1]; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    function trace(s, from = 0) {
+      ctx.strokeStyle = COLORS[s.c]; ctx.lineWidth = Math.max(2, WIDTHS[s.w] * unit); ctx.beginPath();
+      s.p.slice(from).forEach(([x, y], i) => ctx[i ? "lineTo" : "moveTo"](x * canvas.width, y * canvas.height));
+      if (s.p.length - from === 1) ctx.lineTo(s.p[from][0] * canvas.width + 0.1, s.p[from][1] * canvas.height);
+      ctx.stroke();
+    }
+    function buttons(box, items, pick, paint) {
+      items.forEach((item, i) => {
+        const b = document.createElement("button"); b.type = "button"; paint(b, item, i);
+        b.addEventListener("click", () => { pick(i); [...box.children].forEach((o, k) => o.setAttribute("aria-pressed", String(k === i))); }); box.append(b);
+      });
+    }
+    buttons($("board-colors"), COLORS, (i) => { color = i; }, (b, c, i) => { const eraser = i === COLORS.length - 1; b.style.background = c; if (eraser) b.textContent = "🧽"; b.setAttribute("aria-label", eraser ? {{ _("Gomme")|tojson }} : {{ _("Couleur")|tojson }} + " " + (i + 1)); b.setAttribute("aria-pressed", String(i === 0)); });
+    buttons($("board-widths"), WIDTHS, (i) => { width = i; }, (b, w, i) => { const dot = document.createElement("span"); dot.style.cssText = `width:${6 + i * 8}px;height:${6 + i * 8}px;border-radius:50%;background:currentColor`; b.append(dot); b.setAttribute("aria-label", {{ _("Épaisseur")|tojson }} + " " + (i + 1)); b.setAttribute("aria-pressed", String(i === 1)); });
+    const at = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height].map((v) => Math.round(Math.min(1, Math.max(0, v)) * 1e4) / 1e4); };
+    canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture(e.pointerId); stroke = { c: color, w: width, p: [at(e)] }; trace(stroke); });
+    canvas.addEventListener("pointermove", (e) => { if (!stroke) return; stroke.p.push(at(e)); trace(stroke, stroke.p.length - 2); if (stroke.p.length >= 25) cut(); });
+    const cut = () => { queue.push(stroke); stroke = { c: stroke.c, w: stroke.w, p: [stroke.p[stroke.p.length - 1]] }; };  // long trait : envoyé par morceaux, en direct
+    ["pointerup", "pointercancel"].forEach((n) => canvas.addEventListener(n, () => { if (stroke) queue.push(stroke); stroke = null; }));
+    async function sync() {
+      if (sending || document.hidden) return;
+      sending = true;
+      try {
+        if (queue.length && board) {
+          const batch = queue.slice(0, 50), r = await send("{{ url_for('guest_board') }}", { id: board, strokes: batch });
+          queue = r.success ? queue.slice(batch.length) : [];
+          if (!r.success) { $("board-status").textContent = r.message || ""; opened = false; }
+        }
+        const d = await get(`{{ url_for('guest_board') }}?id=${board || ""}&from=${known}`);
+        if (d.id !== board) { board = d.id; known = 0; if (d.from) return; wipe(); }
+        d.strokes.forEach((s) => trace(s)); known += d.strokes.length;
+        if (d.live) opened = true;
+        $("board-box").classList.toggle("hidden", !d.can_start && !d.live);
+        $("board-start").classList.toggle("hidden", d.live);
+        $("board-tools").style.display = opened && board ? "grid" : "none";
+        if (!d.live) opened = opened && known > 0;
+      } catch (e) { /* cadre injoignable : nouvel essai */ } finally { sending = false; }
+    }
+    $("board-tools").classList.remove("hidden"); $("board-tools").style.display = "none"; wipe();
+    $("board-start").addEventListener("click", async () => { try { $("board-status").textContent = (await send("{{ url_for('guest_board_start') }}")).message || ""; } catch (e) { return; } sync(); });
+    $("board-keep").addEventListener("click", async (event) => { event.target.disabled = true; try { $("board-status").textContent = (await send("{{ url_for('guest_board_keep') }}")).message || ""; } catch (e) { /* réseau */ } setTimeout(() => { event.target.disabled = false; }, 4000); });
+    question(); challenge(); sync();
+    setInterval(question, 30000);
+    let tick = 0; setInterval(() => { tick += 1; if (opened || tick % 12 === 0) sync(); }, 400);
   })();
 </script>

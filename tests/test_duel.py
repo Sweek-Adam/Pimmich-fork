@@ -96,7 +96,8 @@ def test_time_slots(monkeypatch):
     at = lambda day, hour: datetime(2027, 1, day, hour, 30).timestamp()  # noqa: E731  (le 1er janvier 2027 est un vendredi)
     assert surprises.due("movie", at(1, 19), {}) and not surprises.due("movie", at(1, 17), {}) and not surprises.due("movie", at(2, 19), {})
     assert not surprises.due("movie", at(1, 21), {"movie": at(1, 19)})
-    assert surprises._next({}, at(1, 19))[0] in ("movie", "photo_week") and "movie" not in surprises._next({}, at(1, 12))
+    names = surprises._next({}, at(1, 19))
+    assert names.index("movie") < names.index("museum") and "movie" not in surprises._next({}, at(1, 12))  # les créneaux d'abord
     surprises._mark_shown("movie", at(1, 19))
     surprises._mark_shown("museum", at(1, 19))  # sans créneau : rien à retenir
     assert surprises._shown() == {"movie": at(1, 19)}

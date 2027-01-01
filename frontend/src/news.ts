@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 37, date: "2027-01-01", icon: "fa-comments", title: () => t("Question du soir, défi photo et dessin à plusieurs"),
+    text: () => t("Sur la page des invités : répondez à la question du soir, envoyez une photo pour le défi de la semaine, ou dessinez tous ensemble sur le cadre, en direct."), route: "/surprises" },
   { id: 36, date: "2027-01-01", icon: "fa-balance-scale", title: () => t("Duel de photos"),
     text: () => t("Deux photos à l'écran, et chacun vote depuis son téléphone sur la page des invités. Les votes et les réactions désignent ensuite la photo de la semaine."), route: "/surprises" },
   { id: 35, date: "2027-01-01", icon: "fa-fire", title: () => t("Des ambiances animées"),
