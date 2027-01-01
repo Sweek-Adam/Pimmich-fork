@@ -32,6 +32,7 @@ export const groups: NavGroup[] = [
     { label: () => t("À suivre"), icon: "fa-stream", tab: "tab-queue", route: "/a-suivre" },
     { label: () => t("Playlists"), icon: "fa-list-ul", tab: "tab-playlists", route: "/playlists" },
     { label: () => t("Favoris"), icon: "fa-star", tab: "tab-favoris", route: "/favoris" },
+    { label: () => t("Prénoms"), icon: "fa-user-tag", tab: "tab-prenoms", route: "/prenoms" },
     { label: () => t("Carte"), icon: "fa-globe-europe", tab: "tab-carte", route: "/carte" },
     { label: () => t("Messages"), icon: "fa-comment-alt", tab: "tab-messages", route: "/messages" },
   ] },

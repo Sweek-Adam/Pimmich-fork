@@ -1207,6 +1207,19 @@ def stats_worker():
             logger.debug(f"[Stats] {e}")
 
 
+def family_names_worker():
+    """Prénoms : lit les visages des photos arrivées depuis la dernière fois (rien tant que ce n'est pas installé)."""
+    from utils import family
+    time.sleep(420)
+    while True:
+        try:
+            if family.installed() and not any(i.get("active") for i in import_progress.snapshot()) and family.new_photos():
+                family.start_index()
+        except Exception as e:
+            logger.warning(f"[Prénoms] {e}")
+        time.sleep(1800)
+
+
 def reliability_worker():
     """Surveillance : relance le diaporama s'il se fige ; fait tourner les journaux une fois par heure."""
     from utils import reliability

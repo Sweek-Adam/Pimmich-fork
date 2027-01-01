@@ -95,8 +95,10 @@ def matches(item, rules):
 
 def library(favorites=()):
     """Toutes les photos et vidéos préparées : [{path, source, date, video, favorite, people, place}]."""
-    from utils import geocode, people, photo_index
+    from utils import family, geocode, people, photo_index
     index, who, favorites = photo_index.load(), people.by_photo(), set(favorites)
+    for rel, names in family.names_by_photo().items():  # prénoms donnés sur le cadre, en plus de ceux d'Immich
+        who[rel] = sorted({*who.get(rel, []), *names})
     places = geocode._load()
     items = []
     for source in sorted(PREPARED_DIR.iterdir()) if PREPARED_DIR.is_dir() else []:

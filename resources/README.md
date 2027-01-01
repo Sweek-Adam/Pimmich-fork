@@ -4,6 +4,10 @@
   https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet). Sert au recadrage
   intelligent qui garde les visages entiers (`utils/faces.py`).
 
+- SFace (`face_recognition_sface_2021dec.onnx`, 37 Mo, OpenCV Zoo, licence Apache 2.0,
+  https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface) n'est pas dans le dépôt : la page
+  Prénoms le télécharge à la demande et vérifie son empreinte (`utils/family.py`).
+
 # Cartes
 
 - `world_countries.json` : contours des pays, Natural Earth 1:50m (domaine public, https://www.naturalearthdata.com/),

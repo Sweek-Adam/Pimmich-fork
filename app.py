@@ -42,6 +42,7 @@ from web import routes_simple  # noqa: F401 (enregistre les routes)
 from web import routes_monthly_report  # noqa: F401 (enregistre les routes)
 from web import routes_auto_captions  # noqa: F401 (enregistre les routes)
 from web import routes_chromecast  # noqa: F401 (enregistre les routes)
+from web import routes_family_names  # noqa: F401 (enregistre les routes)
 from web import routes_colorize  # noqa: F401 (enregistre les routes)
 from web import routes_game  # noqa: F401 (enregistre les routes)
 from web.workers import *  # noqa: F401,F403
@@ -62,7 +63,7 @@ if __name__ == '__main__':
     telegram_thread.start()
     maintenance_thread = threading.Thread(target=maintenance_worker, daemon=True)
     maintenance_thread.start()
-    from web.workers import presence_worker, cloud_update_worker, icloud_update_worker, email_worker, people_worker, rotation_worker, storage_worker, quote_worker, message_schedule_worker, hdmi_audio_worker, music_schedule_worker, stats_worker, reliability_worker, trips_worker, button_worker, hotspot_worker, tv_remote_worker, touch_worker, motion_worker
+    from web.workers import presence_worker, cloud_update_worker, icloud_update_worker, email_worker, people_worker, rotation_worker, storage_worker, quote_worker, message_schedule_worker, hdmi_audio_worker, music_schedule_worker, stats_worker, family_names_worker, reliability_worker, trips_worker, button_worker, hotspot_worker, tv_remote_worker, touch_worker, motion_worker
     from utils.platform_info import desktop, web_port
     on_pi = not desktop()  # édition ordinateur : pas de matériel du Raspberry Pi (GPIO, capteur, disques, Wi-Fi de secours)
     if on_pi:
@@ -82,6 +83,7 @@ if __name__ == '__main__':
         threading.Thread(target=hdmi_audio_worker, daemon=True).start()
     threading.Thread(target=music_schedule_worker, daemon=True).start()
     threading.Thread(target=stats_worker, daemon=True).start()
+    threading.Thread(target=family_names_worker, daemon=True).start()
     threading.Thread(target=reliability_worker, daemon=True).start()
     from web.workers import night_work_worker
     threading.Thread(target=night_work_worker, daemon=True, name="night-work").start()

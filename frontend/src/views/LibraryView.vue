@@ -44,6 +44,12 @@ function viewsLabel(item: Item) {
   return last ? `${count} · ${t("dernier : {date}", { date: last })}` : count;
 }
 
+/** Personnes d'Immich et prénoms donnés sur le cadre, chaque nom une seule fois. */
+function addPeople(found: { id: string; name: string }[]) {
+  const known = new Set(people.value.map((p) => p.name));
+  people.value = [...people.value, ...found.filter((p) => !known.has(p.name))].sort((a, b) => a.name.localeCompare(b.name));
+}
+
 async function search() {
   loading.value = true;
   const params = new URLSearchParams();
@@ -111,7 +117,8 @@ onMounted(async () => {
   search();
   window.addEventListener("keydown", onKey);
   get<{ sources: Record<string, unknown> }>("/api/stats/photos").then((d) => (sources.value = Object.keys(d.sources).sort())).catch(() => {});
-  get<{ people: { id: string; name: string }[] }>("/api/people").then((d) => (people.value = d.people)).catch(() => {});
+  get<{ people: { id: string; name: string }[] }>("/api/people").then((d) => addPeople(d.people)).catch(() => {});
+  get<{ people: { id: string; name: string }[] }>("/api/family_names").then((d) => addPeople(d.people)).catch(() => {});
 });
 onUnmounted(() => window.removeEventListener("keydown", onKey));
 </script>
