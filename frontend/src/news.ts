@@ -4,6 +4,8 @@ import { t } from "./i18n";
 export interface News { id: number; date: string; icon: string; title: () => string; text: () => string; route?: string }
 
 export const NEWS: News[] = [
+  { id: 36, date: "2027-01-01", icon: "fa-balance-scale", title: () => t("Duel de photos"),
+    text: () => t("Deux photos à l'écran, et chacun vote depuis son téléphone sur la page des invités. Les votes et les réactions désignent ensuite la photo de la semaine."), route: "/surprises" },
   { id: 35, date: "2027-01-01", icon: "fa-fire", title: () => t("Des ambiances animées"),
     text: () => t("Aquarium, feu de cheminée, fenêtre sur un paysage, ciel de ce soir et petit train s'invitent entre les photos. Et un chat vient parfois vous saluer : envoyez un ❤️ pour le voir sauter. Chaque idée a son interrupteur."), route: "/surprises" },
   { id: 34, date: "2027-01-01", icon: "fa-user-tag", title: () => t("Qui est sur les photos ?"),

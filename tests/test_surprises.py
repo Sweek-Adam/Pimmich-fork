@@ -12,13 +12,16 @@ from utils import photo_index, surprise_scenes, surprises
 ROOT = Path(__file__).resolve().parent.parent
 H = {"Sec-Fetch-Site": "same-origin"}
 NO_LIVE = {f"surprise_{n}": False for n in surprises.LIVE}
+ROTATING = [n for n in surprises.SCREENS if n not in surprises.PLAN]
 
 
 @pytest.fixture
 def media(tmp_path, monkeypatch):
     rng, paths = random.Random(1), []
+    folder = tmp_path / "static" / "prepared" / "x"
+    folder.mkdir(parents=True)
     for i in range(70):
-        path = tmp_path / f"p{i}.jpg"
+        path = folder / f"p{i}.jpg"
         color = (200, rng.randrange(60), rng.randrange(60)) if i % 2 else (rng.randrange(60), 90, 210)
         Image.new("RGB", (160, 120) if i % 3 else (120, 160), color).save(path)
         paths.append(str(path))
@@ -33,6 +36,11 @@ def fresh(monkeypatch, tmp_path):
     from utils import compositions
     monkeypatch.setattr(compositions, "OUTPUT_DIR", tmp_path / "out")
     monkeypatch.setattr(surprises, "REQUEST", tmp_path / "ask.json")
+    monkeypatch.setattr(surprises, "SHOWN_FILE", tmp_path / "shown.json")
+    from utils import duel, reactions
+    monkeypatch.setattr(duel, "STATE", tmp_path / "duel.json")
+    monkeypatch.setattr(duel, "RESULTS", tmp_path / "duels.json")
+    monkeypatch.setattr(reactions, "STORE", tmp_path / "reactions.json")
     surprises._media.clear(), surprises._last.clear(), surprises._photos.clear()
     surprises._state.update(ready=None, thread=None, shown_at=None, slides=0, slot=0, asked=None)
     surprises._reveal.update(count=0, last=None)
@@ -53,6 +61,8 @@ def test_every_idea_has_a_setting_and_a_switch():
 @pytest.mark.parametrize("name", surprises.SCREENS)
 @pytest.mark.parametrize("size", [(640, 360), (360, 640)])
 def test_screens(media, name, size):
+    from utils import reactions
+    reactions.add("prepared/x/p3.jpg", "love")
     image, photos = surprise_scenes.render(name, media, *size, random.Random(2))
     assert image.size == size and photos and set(photos) <= set(media)
     assert surprise_scenes.render(name, [], *size, random.Random(2)) is None
@@ -77,8 +87,8 @@ def test_one_rhythm_for_all_and_each_in_turn(media, monkeypatch):
     real = surprise_scenes.render
     monkeypatch.setattr(surprise_scenes, "render", lambda name, *a: names.append(name) or real(name, *a))
     shown = _run(dict(NO_LIVE, surprises_every_minutes=20), media, 130)
-    assert 6 <= len(shown) <= 7 and all(b[0] - a[0] >= 1200 for a, b in zip(shown, shown[1:]))
-    assert set(names[:6]) == set(surprises.SCREENS)
+    assert len(shown) in (6, 7) and all(b[0] - a[0] >= 1200 for a, b in zip(shown, shown[1:]))
+    assert set([n for n in names if n in ROTATING][:len(ROTATING)]) == set(ROTATING)
     assert surprises.photos_of(shown[-1][1])
 
 

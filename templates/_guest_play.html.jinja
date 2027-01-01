@@ -1,0 +1,52 @@
+{# Activités à plusieurs (web/routes_play.py) : duel de photos #}
+<style>
+  .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .duel button { position: relative; padding: 0; border: 4px solid transparent; border-radius: 16px; overflow: hidden; background: var(--surface-2); aspect-ratio: 1; cursor: pointer; }
+  .duel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .duel button[aria-pressed=true] { border-color: var(--accent); }
+  .duel .part { position: absolute; inset: auto 0 0 0; padding: 8px; background: rgba(0,0,0,.6); color: #fff; font-weight: 700; font-size: 1.1rem; }
+</style>
+<section id="duel-box" class="card hidden">
+  <div class="card-title"><span class="emoji">⚔️</span>{{ _('Duel de photos') }}</div>
+  <p class="small muted" id="duel-help"></p>
+  <div class="duel hidden" id="duel-photos">
+    {% for n in (0, 1) %}<button type="button" data-side="{{ n }}" aria-pressed="false" aria-label="{{ _('Voter pour la photo %(n)s', n=n + 1) }}"><img alt=""><span class="part hidden"></span></button>{% endfor %}
+  </div>
+  <button type="button" class="btn" id="duel-start">⚔️ {{ _('Lancer un nouveau duel') }}</button>
+  <p class="small" id="duel-status" role="status"></p>
+</section>
+<script>
+  (() => {
+    const $ = (id) => document.getElementById(id), URL_DUEL = "{{ url_for('guest_duel') }}";
+    const T = { ask: {{ _('Touchez votre préférée. Les résultats apparaissent après votre vote.')|tojson }}, done: {{ _('Vous pouvez encore changer d\'avis.')|tojson }}, none: {{ _('Deux photos s\'affrontent sur le cadre, et chacun vote ici.')|tojson }} };
+    const post = async (url, body) => (await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })).json();
+    let duel = null;
+    function render(d) {
+      duel = d.duel;
+      $("duel-box").classList.toggle("hidden", !duel && !d.can_start);
+      $("duel-photos").classList.toggle("hidden", !duel);
+      $("duel-start").classList.toggle("hidden", !d.can_start);
+      $("duel-help").textContent = !duel ? T.none : duel.votes ? T.done : T.ask;
+      if (!duel) return;
+      const total = duel.votes ? duel.votes[0] + duel.votes[1] : 0;
+      document.querySelectorAll("#duel-photos button").forEach((b, i) => {
+        const img = b.querySelector("img"), part = b.querySelector(".part");
+        if (img.getAttribute("src") !== duel.photos[i]) img.src = duel.photos[i];
+        b.setAttribute("aria-pressed", String(duel.mine === i));
+        part.classList.toggle("hidden", !duel.votes);
+        if (duel.votes) part.textContent = `${Math.round(100 * duel.votes[i] / total)} % · ${duel.votes[i]}`;
+      });
+    }
+    async function refresh() { if (document.hidden) return; try { render(await (await fetch(URL_DUEL)).json()); } catch (e) { /* cadre injoignable : nouvel essai bientôt */ } }
+    document.querySelectorAll("#duel-photos button").forEach((b) => b.addEventListener("click", async () => {
+      if (!duel) return;
+      try { const r = await post(URL_DUEL, { id: duel.id, side: Number(b.dataset.side) }); $("duel-status").textContent = r.message || ""; if ("duel" in r) render(r); } catch (e) { /* réseau */ }
+    }));
+    $("duel-start").addEventListener("click", async (event) => {
+      event.target.disabled = true;
+      try { $("duel-status").textContent = (await post("{{ url_for('guest_duel_start') }}")).message || ""; } catch (e) { /* réseau */ }
+      setTimeout(() => { event.target.disabled = false; }, 15000);
+    });
+    refresh(); setInterval(refresh, 4000);
+  })();
+</script>

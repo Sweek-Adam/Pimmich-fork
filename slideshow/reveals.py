@@ -11,6 +11,8 @@ import random
 import time
 
 import pygame
+
+from slideshow.display import _heartbeat
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 
@@ -260,6 +262,8 @@ def run(steps, show_regions, keep_going, max_fps):
     frames, started = 0, time.time()
     for rects in steps:
         begin = time.time()
+        if not rects and rects is not None:  # rien de neuf à l'écran, mais le diaporama est bien vivant
+            _heartbeat()
         if rects is None:
             pygame.display.flip()
         else:

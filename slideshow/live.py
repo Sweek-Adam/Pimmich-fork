@@ -9,6 +9,7 @@ import math
 import random
 import time
 from datetime import datetime
+from pathlib import Path
 
 import numpy as np
 import pygame
@@ -727,8 +728,110 @@ def play_visualizer(screen, scene, W, H, rng, seconds):
         yield [area]
 
 
+# --- Duel de photos ---
+
+DUEL_COLORS = ((236, 86, 92), (72, 142, 236))
+
+
+def guest_qr(size):
+    """QR code vers la page des invités, ou None si le cadre n'a pas d'adresse sur le réseau."""
+    from utils.boot_screen import _qr
+    from utils.platform_info import guest_base_url, local_ip
+    ip = local_ip()
+    return _qr(f"{guest_base_url(ip)}/upload", size) if ip else None
+
+
+def _static_path(path):
+    """Chemin relatif à static/ (comme dans les réactions), ou None."""
+    parts = Path(path).parts
+    return "/".join(parts[len(parts) - parts[::-1].index("static"):]) if "static" in parts else None
+
+
+def duel(media, W, H, rng, t, config):
+    photos = [(p, i) for p, i in _photos([m for m in media if _static_path(m)], rng, 8, 1000)]
+    pair = next(((a, b) for n, a in enumerate(photos) for b in photos[n + 1:] if (a[1].width > a[1].height) == (b[1].width > b[1].height)), None)
+    if pair is None:
+        return None
+    unit, tall = min(W, H), H > W
+    canvas = Image.new("RGB", (W, H))
+    halves = ((0, 0, W, H // 2), (0, H // 2, W, H)) if tall else ((0, 0, W // 2, H), (W // 2, 0, W, H))
+    for box, color in zip(halves, DUEL_COLORS):
+        canvas.paste(_gradient(box[2] - box[0], box[3] - box[1], tuple(int(c * 0.62) for c in color), tuple(int(c * 0.2) for c in color)), box[:2])
+    canvas = _vignette(canvas, 0.4).convert("RGBA")
+    centers, counters = [], []
+    for n, ((_path, image), box) in enumerate(zip(pair, halves)):
+        bw, bh = box[2] - box[0], box[3] - box[1]
+        photo = base.fit_inside(image, bw * 0.78, bh * (0.54 if tall else 0.6))
+        center = (box[0] + bw // 2, box[1] + int(bh * (0.5 if tall and n else 0.44)))
+        _paste_with_shadow(canvas, base.framed(photo, max(6, unit // 90)), center)
+        centers.append((center[0], center[1] - photo.height // 2))
+        counters.append((box[0] + bw // 2, box[1] + int(bh * (0.9 if not tall or n else 0.82))))
+    d = ImageDraw.Draw(canvas)
+    r = unit * 0.075
+    d.ellipse([W / 2 - r, H * (0.5 if tall else 0.4) - r, W / 2 + r, H * (0.5 if tall else 0.4) + r], fill=(250, 246, 236, 255))
+    d.text((W / 2, H * (0.5 if tall else 0.4)), "VS", font=_font("PermanentMarker-Regular.ttf", int(r * 0.95)), fill=(40, 34, 44, 255), anchor="mm")
+    _shrunk_text(d, t(N_("Votez avec votre téléphone")), (W / 2, H * 0.045), unit * 0.05, W * 0.8, (255, 255, 255, 255))
+    qr = guest_qr(int(unit * 0.17))
+    if qr is not None:
+        x, y = (W - qr.width - int(unit * 0.03), H // 2 - qr.height // 2) if tall else ((W - qr.width) // 2, H - qr.height - int(unit * 0.03))
+        canvas.paste(qr.convert("RGB"), (x, y))
+    return {"background": canvas.convert("RGB"), "keys": [_static_path(p) for p, _i in pair], "photos": [p for p, _i in pair],
+            "tops": centers, "counters": counters, "labels": (t(N_("Gagnante !")), t(N_("Égalité parfaite !")), t(N_("Le vote reste ouvert sur vos téléphones")))}
+
+
+def _shrunk_text(draw, text, xy, size, width, fill, font="DejaVuSans-Bold.ttf"):
+    while draw.textlength(text, font=_font(font, int(size))) > width and size > 10:
+        size *= 0.94
+    draw.text(xy, text, font=_font(font, int(size)), fill=fill, anchor="mm")
+
+
+def _label(text, size, color=(255, 255, 255), back=(0, 0, 0, 150)):
+    """Étiquette arrondie prête à poser."""
+    font = _font("DejaVuSans-Bold.ttf", int(size))
+    x0, y0, x1, y1 = font.getbbox(text)
+    image = Image.new("RGBA", (int(x1 - x0 + size * 1.4), int(size * 1.7)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(image)
+    d.rounded_rectangle([0, 0, image.width - 1, image.height - 1], image.height // 2, fill=back)
+    d.text((image.width / 2, image.height / 2), text, font=font, fill=color, anchor="mm")
+    return image
+
+
+def play_duel(screen, scene, W, H, rng, seconds):
+    from utils import duel as game
+    state = game.start(scene["keys"])
+    unit, background, sprites = min(W, H), _surface(scene["background"]), None
+    sprites, started, last_vote, shown, checked, items = Sprites(screen, background), time.time(), 0.0, None, 0.0, []
+    while True:
+        now = time.time()
+        end = max(started + seconds, min(last_vote + 15, started + 3 * seconds))  # on vote encore : le duel continue
+        if now >= end:
+            return
+        if now - checked >= 0.5:
+            checked, fresh = now, game.current()
+            if not fresh or fresh["id"] != state["id"]:
+                return
+            votes, over = game.counts(fresh), end - now < 6
+            if votes != (shown or [[0, 0]])[0]:
+                last_vote = now
+            if (votes, over) != shown:
+                shown, items = (votes, over), []
+                for (x, y), count, color in zip(scene["counters"], votes, DUEL_COLORS):
+                    label = _surface(_label(str(count), unit * 0.06, back=color + (255,)))
+                    items.append((label, x - label.get_width() / 2, y - label.get_height() / 2))
+                if over:
+                    best = game.winner(fresh)
+                    text = scene["labels"][0 if best is not None else 1 if sum(votes) else 2]
+                    x, y = scene["tops"][best] if best is not None else (W / 2, H * 0.58)
+                    label = _surface(_label(text, unit * 0.045, (40, 30, 10), (255, 208, 84, 255)))
+                    items.append((label, x - label.get_width() / 2, y - label.get_height() / 2))
+                yield sprites.draw(items)
+                continue
+        yield []
+
+
 SCENES = {"aquarium": (aquarium, play_aquarium, 30), "fireplace": (fireplace, play_fireplace, 30), "window": (window, play_window, 25),
-          "stars": (stars, play_stars, 30), "train": (train, play_train, 24), "visualizer": (visualizer, play_visualizer, 30)}
+          "stars": (stars, play_stars, 30), "train": (train, play_train, 24), "visualizer": (visualizer, play_visualizer, 30),
+          "duel": (duel, play_duel, 40)}
 
 
 def prepare(name, media, W, H, rng, t, config, asked=False):

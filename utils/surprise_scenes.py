@@ -301,6 +301,51 @@ def movie(media, W, H, rng, t):
     return canvas.convert("RGB"), [path]
 
 
+# --- La photo de la semaine ---
+
+def week_scores(now=None):
+    """{photo (chemin relatif à static/): points} des sept derniers jours : réactions et votes des duels."""
+    import time
+    from utils import duel, reactions
+    since = (now or time.time()) - 7 * 86400
+    scores = duel.points(since)
+    for event in reactions.recent(reactions.RECENT):
+        if event["at"] >= since:
+            scores[event["photo"]] = scores.get(event["photo"], 0) + 1
+    return scores
+
+
+def photo_week(media, W, H, rng, t):
+    scores = week_scores()
+    known = {}
+    for path in media:
+        parts = str(path).split("static/", 1)
+        if len(parts) == 2 and parts[1] in scores:
+            known[path] = scores[parts[1]]
+    if not known:
+        return None
+    path = max(known, key=known.get)
+    photo = base.load_photo(path, int(max(W, H) * 0.8))
+    if photo is None:
+        return None
+    unit, points = min(W, H), known[path]
+    canvas = _vignette(_textured(_gradient(W, H, (66, 30, 84), (24, 12, 44)), rng, 7), 0.5).convert("RGBA")
+    rays = Image.new("L", (W, H), 0)  # rayons de fête derrière la photo
+    d = ImageDraw.Draw(rays)
+    for k in range(18):
+        a = k * math.pi / 9
+        reach = max(W, H)
+        d.polygon([(W / 2, H * 0.52), (W / 2 + math.cos(a) * reach, H * 0.52 + math.sin(a) * reach), (W / 2 + math.cos(a + 0.17) * reach, H * 0.52 + math.sin(a + 0.17) * reach)], fill=46)
+    canvas.paste((255, 214, 120, 255), (0, 0), soft_blur(rays, unit * 0.006))
+    photo = base.fit_inside(photo, W * 0.8, H * 0.64)
+    _paste_with_shadow(canvas, base.framed(photo, max(8, unit // 60), (244, 204, 104)), (W // 2, int(H * 0.52)))
+    d = ImageDraw.Draw(canvas)
+    _center(d, t(N_("La photo de la semaine")), "PermanentMarker-Regular.ttf", unit * 0.085, (W / 2, H * 0.095), (255, 226, 150), W * 0.9)
+    text = t(N_("Votre préférée, avec 1 voix")) if points == 1 else t(N_("Votre préférée, avec {n} voix")).replace("{n}", str(points))
+    _center(d, text, "DejaVuSans-Bold.ttf", unit * 0.036, (W / 2, H * 0.935), (255, 255, 255), W * 0.9)
+    return canvas.convert("RGB"), [path]
+
+
 # --- Mosaïque géante ---
 
 def mosaic(media, W, H, rng, t):
@@ -342,7 +387,7 @@ def mosaic(media, W, H, rng, t):
     return Image.blend(canvas.crop((0, 0, W, H)), goal, 0.3), [path]
 
 
-SCENES = {"museum": museum, "colors": colors, "season": season, "newspaper": newspaper, "movie": movie, "mosaic": mosaic}
+SCENES = {"museum": museum, "colors": colors, "season": season, "newspaper": newspaper, "movie": movie, "mosaic": mosaic, "photo_week": photo_week}
 
 
 def render(name, media, width, height, rng, translate=lambda text: text):

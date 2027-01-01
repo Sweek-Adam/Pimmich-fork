@@ -354,33 +354,9 @@ def load_favorites():
         return set()
 
 def get_local_ip():
-    """Tente de récupérer l'adresse IP locale de la machine de manière robuste."""
-    # Méthode 1: Utiliser `hostname -I` (plus fiable sur Linux/RPi ; sous Windows, hostname donne le nom de la machine)
-    try:
-        if not sys.platform.startswith("linux"):
-            raise FileNotFoundError
-        result = subprocess.run(
-            ['hostname', '-I'],
-            capture_output=True, text=True, check=True, timeout=2
-        )
-        # Prend la première adresse IP de la liste
-        ip = result.stdout.strip().split()[0]
-        if ip:
-            return ip
-    except (FileNotFoundError, subprocess.CalledProcessError, IndexError, subprocess.TimeoutExpired):
-        pass # La commande a échoué, on passe à la méthode suivante
-
-    # Méthode 2: Méthode socket (fallback)
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try:
-        # Cette IP n'a pas besoin d'être joignable
-        s.connect(("8.8.8.8", 80))
-        ip = s.getsockname()[0]
-    except Exception:
-        ip = "xxx.xxx.xxx.xxx" # Fallback
-    finally:
-        s.close()
-    return ip
+    """Adresse du cadre sur le réseau de la maison (texte de remplacement s'il n'y en a pas)."""
+    from utils.platform_info import local_ip
+    return local_ip() or "xxx.xxx.xxx.xxx"
 
 # NOUVELLE FONCTION
 def get_pi_model():

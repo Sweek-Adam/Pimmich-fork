@@ -12,14 +12,19 @@ import os
 import random
 import threading
 import time
+from datetime import datetime
 from pathlib import Path
 
 from utils.platform_info import tmp_path
 
 logger = logging.getLogger("pimmich.slideshow")
 
-SCREENS = ("museum", "colors", "season", "newspaper", "movie", "mosaic")  # écrans composés (utils/surprise_scenes.py)
-LIVE = ("aquarium", "fireplace", "window", "stars", "train", "visualizer")  # scènes animées (slideshow/live.py)
+# Idées liées à un moment : heures (début, fin), jours (0 = lundi) et délai minimal entre deux passages. Pendant leur
+# créneau, elles passent avant les autres ; en dehors, jamais. Une idée absente d'ici passe simplement à son tour.
+PLAN = {"photo_week": {"gap": 20 * 3600}}
+SHOWN_FILE = Path(__file__).resolve().parent.parent / "cache" / "surprises_shown.json"  # survit aux redémarrages
+SCREENS = ("museum", "colors", "season", "newspaper", "movie", "mosaic", "photo_week")  # écrans composés (utils/surprise_scenes.py)
+LIVE = ("aquarium", "fireplace", "window", "stars", "train", "visualizer", "duel")  # scènes animées (slideshow/live.py)
 TURNS = SCREENS + LIVE  # chacun son tour, entre deux photos
 REVEALS = ("puzzle", "polaroid", "scratch", "painting", "recolor")  # photo qui se dévoile (slideshow/reveals.py)
 AMBIENT = ("daylight", "backdrop", "pet")  # en continu, sur les photos (slideshow/display.py et slideshow/alive.py)
@@ -74,10 +79,34 @@ def take_scene(path):
     return _scenes.pop(str(path), None)
 
 
+def _shown():
+    try:
+        return json.loads(SHOWN_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _mark_shown(name, now):
+    if name in PLAN:  # quelques écritures par jour seulement
+        SHOWN_FILE.parent.mkdir(parents=True, exist_ok=True)
+        SHOWN_FILE.write_text(json.dumps(dict(_shown(), **{name: now})))
+
+
+def due(name, now, shown):
+    """L'idée peut-elle passer maintenant ? (celles de PLAN : dans leur créneau, et pas déjà vues)"""
+    plan = PLAN.get(name)
+    if plan is None:
+        return True
+    at = datetime.fromtimestamp(now)
+    start, end = plan.get("hours", (0, 24))
+    return start <= at.hour + at.minute / 60 < end and at.weekday() in plan.get("days", range(7)) and now - shown.get(name, 0) >= plan.get("gap", 0)
+
+
 def _next(config, now):
-    names = [n for n in TURNS if enabled(config, n) and now - _last.get(n, 0) > RETRY_SECONDS]
+    shown = _shown()
+    names = [n for n in TURNS if enabled(config, n) and now - _last.get(n, 0) > RETRY_SECONDS and due(n, now, shown)]
     random.shuffle(names)  # départage celles jamais passées
-    return sorted(names, key=lambda n: _last.get(n, 0))
+    return sorted(names, key=lambda n: (n not in PLAN, _last.get(n, 0)))
 
 
 def _prepare(config, width, height, translate, asked=None):
@@ -134,12 +163,14 @@ def pop(config, width, height, translate=lambda text: text, now=None):
         name, path = _state["ready"]
         if name == _state["asked"] and os.path.exists(path):
             _state.update(ready=None, asked=None, shown_at=now, slides=0)
+            _mark_shown(name, now)
             return path
         if not enabled(config, name) or not os.path.exists(path):  # désactivée entre-temps
             _state["ready"] = None
             _scenes.pop(path, None)
         elif now - _state["shown_at"] >= every and _state["slides"] > MIN_SLIDES:
             _state.update(ready=None, shown_at=now, slides=0)
+            _mark_shown(name, now)
             return path
         return None
     busy = _state["thread"] and _state["thread"].is_alive()

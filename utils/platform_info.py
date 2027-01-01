@@ -8,6 +8,8 @@ un portable qui affiche le diaporama sur un écran ou un vidéoprojecteur, pour 
   - web_port() / guest_base_url() : adresse donnée aux invités (avec le port sur un ordinateur).
 """
 import os
+import socket
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -49,3 +51,20 @@ def guest_base_url(host):
     """« http://adresse » pour les invités (QR codes), avec le port quand ce n'est pas 80."""
     port = web_port()
     return f"http://{host}" + ("" if port == 80 else f":{port}")
+
+
+def local_ip():
+    """Adresse de cet appareil sur le réseau local, ou None."""
+    if LINUX:
+        try:
+            out = subprocess.run(["hostname", "-I"], capture_output=True, text=True, check=True, timeout=2).stdout.split()
+            if out:
+                return out[0]
+        except (OSError, subprocess.SubprocessError):
+            pass
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        try:
+            s.connect(("8.8.8.8", 80))  # rien n'est envoyé : le système choisit seulement l'adresse de départ
+            return s.getsockname()[0]
+        except OSError:
+            return None
