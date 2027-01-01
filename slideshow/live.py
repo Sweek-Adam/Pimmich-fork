@@ -1006,19 +1006,19 @@ def relief_layers(image, faces, W, H):
         return None
     small = image.convert("RGB").resize(mask.size)
     hole = cv2.dilate((np.asarray(mask) > 20).astype(np.uint8), np.ones((13, 13), np.uint8))
-    filled = Image.fromarray(cv2.inpaint(np.asarray(small).copy(), hole, 5, cv2.INPAINT_TELEA))
+    filled = Image.fromarray(cv2.inpaint(np.asarray(small).copy(), hole, 5, cv2.INPAINT_TELEA)).filter(ImageFilter.GaussianBlur(1))
     size = (int(W * (1 + 2 * RELIEF)) + 2, int(H * (1 + 2 * RELIEF)) + 2)
     left, top, right, bottom = _cover_box(image, size, faces)
 
     def view(picture):
         kx, ky = picture.width / image.width, picture.height / image.height
-        return picture.resize(size, Image.LANCZOS, box=(max(0, left * kx), max(0, top * ky), min(picture.width, right * kx), min(picture.height, bottom * ky)))
-    front, alpha = view(image.convert("RGB")), view(mask)
-    wide = view(Image.fromarray(hole * 255).filter(ImageFilter.GaussianBlur(2)))
-    back = Image.composite(view(filled).filter(ImageFilter.GaussianBlur(W / 480)), front, wide)
+        return picture.resize(size, Image.BICUBIC, box=(max(0, left * kx), max(0, top * ky), min(picture.width, right * kx), min(picture.height, bottom * ky)))
+    back, alpha = view(image), view(mask)  # le moins de grandes images à la fois : le Pi 3 a peu de mémoire
     box = alpha.getbbox()
-    people = front.crop(box).convert("RGBA")
+    people = back.crop(box).convert("RGBA")
     people.putalpha(alpha.crop(box))
+    del alpha
+    back.paste(view(filled), (0, 0), view(Image.fromarray(hole * 255).filter(ImageFilter.GaussianBlur(2))))
     return back, people, box[:2]
 
 
@@ -1036,7 +1036,7 @@ RELIEF = 0.014  # amplitude du mouvement, en proportion de l'écran
 def relief(media, W, H, rng, t, config):
     from utils import faces as smart
     for path in rng.sample(media, min(14, len(media))):
-        image = base.load_photo(path, 1920)
+        image = base.load_photo(path, 1600)
         if image is None or (image.width > image.height) != (W > H):
             continue
         faces = smart.for_file(path, image)
@@ -1045,6 +1045,7 @@ def relief(media, W, H, rng, t, config):
         layers = relief_layers(image, faces, W, H)
         if layers is None:
             continue
+        del image
         back, people, place = layers
         scene = {"back": back, "people": people, "place": place, "photos": [path]}
         mx, my = (back.width - W) // 2, (back.height - H) // 2
